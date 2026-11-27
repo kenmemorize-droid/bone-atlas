@@ -1,0 +1,18 @@
+{
+  "name": "bone-atlas",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D atlas of the 206 bones of the human skeleton. Static site; these scripts only rebuild the data and model.",
+  "scripts": {
+    "manifest": "node tools/build-manifest.mjs",
+    "optimize": "node tools/optimize-model.mjs skeleton-raw.glb models/skeleton.glb",
+    "test": "node --test tools/quiz.test.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.2.0"
+  }
+}

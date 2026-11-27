@@ -1,0 +1,2706 @@
+{
+ "regions": [
+  {
+   "id": "head-neck",
+   "label": "Head and neck"
+  },
+  {
+   "id": "spine",
+   "label": "Spine"
+  },
+  {
+   "id": "thorax",
+   "label": "Thorax"
+  },
+  {
+   "id": "upper-limb",
+   "label": "Upper limb"
+  },
+  {
+   "id": "lower-limb",
+   "label": "Lower limb"
+  }
+ ],
+ "bones": [
+  {
+   "id": "frontal-bone",
+   "name": "Frontal bone",
+   "side": "midline",
+   "region": "head-neck",
+   "meshes": [
+    "Frontal_bone"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "Forms the forehead and the roofs of the orbits.",
+   "note": "An unpaired cranial bone that meets the two parietal bones at the coronal suture. It contains the frontal sinuses."
+  },
+  {
+   "id": "parietal-bone-l",
+   "name": "Parietal bone",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Parietal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "Forms most of the roof and upper side wall of the skull.",
+   "note": "The two parietal bones meet each other at the sagittal suture, the frontal bone at the coronal suture and the occipital bone at the lambdoid suture."
+  },
+  {
+   "id": "parietal-bone-r",
+   "name": "Parietal bone",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Parietal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "Forms most of the roof and upper side wall of the skull.",
+   "note": "The two parietal bones meet each other at the sagittal suture, the frontal bone at the coronal suture and the occipital bone at the lambdoid suture."
+  },
+  {
+   "id": "occipital-bone",
+   "name": "Occipital bone",
+   "side": "midline",
+   "region": "head-neck",
+   "meshes": [
+    "Occipital_bone"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "Forms the back and much of the base of the skull.",
+   "note": "Contains the foramen magnum, where the brainstem continues into the spinal cord. Its occipital condyles articulate with the atlas (C1)."
+  },
+  {
+   "id": "temporal-bone-l",
+   "name": "Temporal bone",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Temporal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "Forms the lower side wall of the skull, around the ear.",
+   "note": "Houses the middle and inner ear and carries the mastoid and styloid processes. Its mandibular fossa forms the temporomandibular joint with the mandible."
+  },
+  {
+   "id": "temporal-bone-r",
+   "name": "Temporal bone",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Temporal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "Forms the lower side wall of the skull, around the ear.",
+   "note": "Houses the middle and inner ear and carries the mastoid and styloid processes. Its mandibular fossa forms the temporomandibular joint with the mandible."
+  },
+  {
+   "id": "sphenoid-bone",
+   "name": "Sphenoid bone",
+   "side": "midline",
+   "region": "head-neck",
+   "meshes": [
+    "Sphenoid_bone"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "A butterfly-shaped bone in the middle of the skull base.",
+   "note": "Articulates with every other cranial bone. Its sella turcica holds the pituitary gland."
+  },
+  {
+   "id": "ethmoid-bone",
+   "name": "Ethmoid bone",
+   "side": "midline",
+   "region": "head-neck",
+   "meshes": [
+    "Ethmoid_bone"
+   ],
+   "core": true,
+   "deep": true,
+   "hint": "A light, spongy bone between the orbits, at the roof of the nasal cavity.",
+   "note": "Its cribriform plate transmits the olfactory nerve fibres and its perpendicular plate forms the upper part of the nasal septum. The superior and middle nasal conchae are parts of it."
+  },
+  {
+   "id": "nasal-bone-l",
+   "name": "Nasal bone",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Nasal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "A small bone forming half of the bridge of the nose.",
+   "note": "The two nasal bones meet in the midline. Each articulates with the frontal bone above and the maxilla at the side."
+  },
+  {
+   "id": "nasal-bone-r",
+   "name": "Nasal bone",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Nasal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "A small bone forming half of the bridge of the nose.",
+   "note": "The two nasal bones meet in the midline. Each articulates with the frontal bone above and the maxilla at the side."
+  },
+  {
+   "id": "lacrimal-bone-l",
+   "name": "Lacrimal bone",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Lacrimal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The smallest bone of the face, at the front of the inner wall of the orbit.",
+   "note": "With the maxilla it forms the fossa for the lacrimal sac, from which tears drain toward the nasal cavity."
+  },
+  {
+   "id": "lacrimal-bone-r",
+   "name": "Lacrimal bone",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Lacrimal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The smallest bone of the face, at the front of the inner wall of the orbit.",
+   "note": "With the maxilla it forms the fossa for the lacrimal sac, from which tears drain toward the nasal cavity."
+  },
+  {
+   "id": "zygomatic-bone-l",
+   "name": "Zygomatic bone",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Zygomatic_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The cheekbone.",
+   "note": "Forms the prominence of the cheek and part of the lateral wall and floor of the orbit. It joins the zygomatic process of the temporal bone to form the zygomatic arch."
+  },
+  {
+   "id": "zygomatic-bone-r",
+   "name": "Zygomatic bone",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Zygomatic_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The cheekbone.",
+   "note": "Forms the prominence of the cheek and part of the lateral wall and floor of the orbit. It joins the zygomatic process of the temporal bone to form the zygomatic arch."
+  },
+  {
+   "id": "maxilla-l",
+   "name": "Maxilla",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Maxilla_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The upper jaw bone; it holds the upper teeth.",
+   "note": "The two maxillae form the upper jaw, most of the hard palate and part of the floor of each orbit. Each contains a maxillary sinus."
+  },
+  {
+   "id": "maxilla-r",
+   "name": "Maxilla",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Maxilla_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The upper jaw bone; it holds the upper teeth.",
+   "note": "The two maxillae form the upper jaw, most of the hard palate and part of the floor of each orbit. Each contains a maxillary sinus."
+  },
+  {
+   "id": "palatine-bone-l",
+   "name": "Palatine bone",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Palatine_bone_L"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "An L-shaped bone forming the back of the hard palate.",
+   "note": "Its horizontal plate forms the posterior part of the hard palate and its perpendicular plate forms part of the lateral wall of the nasal cavity."
+  },
+  {
+   "id": "palatine-bone-r",
+   "name": "Palatine bone",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Palatine_bone_R"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "An L-shaped bone forming the back of the hard palate.",
+   "note": "Its horizontal plate forms the posterior part of the hard palate and its perpendicular plate forms part of the lateral wall of the nasal cavity."
+  },
+  {
+   "id": "inferior-nasal-concha-l",
+   "name": "Inferior nasal concha",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Inferior_nasal_concha_bone_L"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "A scroll-shaped bone on the lateral wall of the nasal cavity.",
+   "note": "A separate bone, unlike the superior and middle conchae, which are parts of the ethmoid. It increases the surface area of the nasal cavity."
+  },
+  {
+   "id": "inferior-nasal-concha-r",
+   "name": "Inferior nasal concha",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Inferior_nasal_concha_bone_R"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "A scroll-shaped bone on the lateral wall of the nasal cavity.",
+   "note": "A separate bone, unlike the superior and middle conchae, which are parts of the ethmoid. It increases the surface area of the nasal cavity."
+  },
+  {
+   "id": "vomer",
+   "name": "Vomer",
+   "side": "midline",
+   "region": "head-neck",
+   "meshes": [
+    "Vomer"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "A thin, plough-shaped bone in the midline of the nasal cavity.",
+   "note": "Forms the lower and back part of the nasal septum, below the perpendicular plate of the ethmoid."
+  },
+  {
+   "id": "mandible",
+   "name": "Mandible",
+   "side": "midline",
+   "region": "head-neck",
+   "meshes": [
+    "Mandible"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The lower jaw bone; it holds the lower teeth.",
+   "note": "The largest and strongest bone of the face. Its condylar processes articulate with the temporal bones at the temporomandibular joints."
+  },
+  {
+   "id": "malleus-l",
+   "name": "Malleus",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Malleus_L"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "The hammer-shaped ossicle of the middle ear, attached to the eardrum.",
+   "note": "The most lateral of the three auditory ossicles. Its handle is attached to the tympanic membrane and its head articulates with the incus."
+  },
+  {
+   "id": "malleus-r",
+   "name": "Malleus",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Malleus_R"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "The hammer-shaped ossicle of the middle ear, attached to the eardrum.",
+   "note": "The most lateral of the three auditory ossicles. Its handle is attached to the tympanic membrane and its head articulates with the incus."
+  },
+  {
+   "id": "incus-l",
+   "name": "Incus",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Incus_L"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "The anvil-shaped ossicle, the middle one of the three.",
+   "note": "Lies between the malleus and the stapes and passes vibrations from one to the other."
+  },
+  {
+   "id": "incus-r",
+   "name": "Incus",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Incus_R"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "The anvil-shaped ossicle, the middle one of the three.",
+   "note": "Lies between the malleus and the stapes and passes vibrations from one to the other."
+  },
+  {
+   "id": "stapes-l",
+   "name": "Stapes",
+   "side": "left",
+   "region": "head-neck",
+   "meshes": [
+    "Stapes_L"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "The stirrup-shaped ossicle; the smallest bone in the body.",
+   "note": "Its base (footplate) sits in the oval window and passes vibrations to the inner ear."
+  },
+  {
+   "id": "stapes-r",
+   "name": "Stapes",
+   "side": "right",
+   "region": "head-neck",
+   "meshes": [
+    "Stapes_R"
+   ],
+   "core": false,
+   "deep": true,
+   "hint": "The stirrup-shaped ossicle; the smallest bone in the body.",
+   "note": "Its base (footplate) sits in the oval window and passes vibrations to the inner ear."
+  },
+  {
+   "id": "hyoid-bone",
+   "name": "Hyoid bone",
+   "side": "midline",
+   "region": "head-neck",
+   "meshes": [
+    "Hyoid_bone"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "A U-shaped bone in the front of the neck, between the mandible and the larynx.",
+   "note": "It does not articulate with any other bone: it is suspended by muscles and ligaments and supports the tongue and larynx."
+  },
+  {
+   "id": "atlas-c1",
+   "name": "Atlas (C1)",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Atlas_C1"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The first cervical vertebra: a ring with no body.",
+   "note": "Supports the skull at the atlanto-occipital joints, where nodding takes place. It has no vertebral body and no spinous process."
+  },
+  {
+   "id": "axis-c2",
+   "name": "Axis (C2)",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Axis_C2"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The second cervical vertebra, with a peg that points upward.",
+   "note": "Its dens (odontoid process) projects up into the ring of the atlas and is the pivot around which the atlas and head rotate."
+  },
+  {
+   "id": "c3-vertebra",
+   "name": "C3 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_C3"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The third cervical vertebra, just below the axis.",
+   "note": "The highest typical cervical vertebra, with a small body, a short bifid spinous process and a foramen in each transverse process. It lies at about the level of the hyoid bone."
+  },
+  {
+   "id": "c4-vertebra",
+   "name": "C4 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_C4"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fourth cervical vertebra, in the middle of the neck.",
+   "note": "A typical cervical vertebra. The foramina in its transverse processes transmit the vertebral arteries."
+  },
+  {
+   "id": "c5-vertebra",
+   "name": "C5 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_C5"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fifth cervical vertebra.",
+   "note": "A typical cervical vertebra: small body, large triangular vertebral foramen and a short bifid spinous process."
+  },
+  {
+   "id": "c6-vertebra",
+   "name": "C6 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_C6"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The sixth cervical vertebra, second from the bottom of the neck.",
+   "note": "The anterior tubercle of its transverse process is the carotid tubercle. The cricoid cartilage lies at about this level."
+  },
+  {
+   "id": "c7-vertebra",
+   "name": "C7 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_C7"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The lowest cervical vertebra, whose spinous process can be felt at the base of the neck.",
+   "note": "Called the vertebra prominens because of its long spinous process, which is not bifid. The vertebral artery usually does not pass through its transverse foramina."
+  },
+  {
+   "id": "t1-vertebra",
+   "name": "T1 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T1"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The first thoracic vertebra; the first pair of ribs attaches to it.",
+   "note": "Has a complete facet for the head of the first rib and a demifacet for the second. Thoracic vertebrae are recognised by their costal facets."
+  },
+  {
+   "id": "t2-vertebra",
+   "name": "T2 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T2"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The second thoracic vertebra; the second pair of ribs attaches to it.",
+   "note": "A typical thoracic vertebra: heart-shaped body, demifacets for the heads of two ribs on each side and a long spinous process that slopes downward."
+  },
+  {
+   "id": "t3-vertebra",
+   "name": "T3 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T3"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The third thoracic vertebra; the third pair of ribs attaches to it.",
+   "note": "A typical thoracic vertebra. Its spinous process lies at about the level of the root of the spine of the scapula."
+  },
+  {
+   "id": "t4-vertebra",
+   "name": "T4 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T4"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fourth thoracic vertebra; the fourth pair of ribs attaches to it.",
+   "note": "A typical thoracic vertebra. The sternal angle lies at the level of the disc between T4 and T5."
+  },
+  {
+   "id": "t5-vertebra",
+   "name": "T5 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T5"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fifth thoracic vertebra; the fifth pair of ribs attaches to it.",
+   "note": "A typical thoracic vertebra. Its spinous process slopes steeply downward and overlaps the vertebra below."
+  },
+  {
+   "id": "t6-vertebra",
+   "name": "T6 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T6"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The sixth thoracic vertebra; the sixth pair of ribs attaches to it.",
+   "note": "A typical thoracic vertebra. Each transverse process carries a facet for the tubercle of the rib of the same number."
+  },
+  {
+   "id": "t7-vertebra",
+   "name": "T7 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T7"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The seventh thoracic vertebra; the seventh pair of ribs attaches to it.",
+   "note": "A typical thoracic vertebra. The inferior angle of the scapula lies at about this level."
+  },
+  {
+   "id": "t8-vertebra",
+   "name": "T8 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T8"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The eighth thoracic vertebra; the eighth pair of ribs attaches to it.",
+   "note": "A typical thoracic vertebra. The inferior vena cava passes through the diaphragm at about this level."
+  },
+  {
+   "id": "t9-vertebra",
+   "name": "T9 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T9"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The ninth thoracic vertebra; the ninth pair of ribs attaches to it.",
+   "note": "A typical thoracic vertebra. The joint between the body of the sternum and the xiphoid process lies at about this level."
+  },
+  {
+   "id": "t10-vertebra",
+   "name": "T10 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T10"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The tenth thoracic vertebra; the tenth pair of ribs attaches to it.",
+   "note": "The oesophagus passes through the diaphragm at about this level."
+  },
+  {
+   "id": "t11-vertebra",
+   "name": "T11 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T11"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The eleventh thoracic vertebra; the eleventh pair of ribs attaches to it.",
+   "note": "Has a single complete costal facet on each side, for the head of the eleventh rib, and no facets on its transverse processes."
+  },
+  {
+   "id": "t12-vertebra",
+   "name": "T12 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_T12"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The twelfth thoracic vertebra; the twelfth pair of ribs attaches to it.",
+   "note": "A transitional vertebra: its upper articular processes are thoracic in type and its lower ones lumbar in type. The aorta passes through the diaphragm at about this level."
+  },
+  {
+   "id": "l1-vertebra",
+   "name": "L1 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_L1"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The first lumbar vertebra, just below the last vertebra that carries ribs.",
+   "note": "Lumbar vertebrae have large kidney-shaped bodies and no costal facets. In adults the spinal cord usually ends at about the level of L1 to L2."
+  },
+  {
+   "id": "l2-vertebra",
+   "name": "L2 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_L2"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The second lumbar vertebra.",
+   "note": "A typical lumbar vertebra: massive body, short thick spinous process and long thin transverse processes."
+  },
+  {
+   "id": "l3-vertebra",
+   "name": "L3 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_L3"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The third lumbar vertebra, in the middle of the lower back.",
+   "note": "The middle lumbar vertebra. Its transverse processes are usually the longest of the lumbar series."
+  },
+  {
+   "id": "l4-vertebra",
+   "name": "L4 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_L4"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fourth lumbar vertebra, second from the bottom of the lumbar spine.",
+   "note": "The highest points of the iliac crests lie at about this level, a landmark used for lumbar puncture. The aorta divides into the common iliac arteries in front of it."
+  },
+  {
+   "id": "l5-vertebra",
+   "name": "L5 vertebra",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Vertebra_L5"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The lowest lumbar vertebra, resting on the sacrum.",
+   "note": "The largest movable vertebra. Its wedge-shaped body meets the sacrum at the lumbosacral joint."
+  },
+  {
+   "id": "sacrum",
+   "name": "Sacrum",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Sacrum"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "A triangular bone at the base of the spine, wedged between the two hip bones.",
+   "note": "Formed by the fusion of five sacral vertebrae. It articulates with the hip bones at the sacroiliac joints."
+  },
+  {
+   "id": "coccyx",
+   "name": "Coccyx",
+   "side": "midline",
+   "region": "spine",
+   "meshes": [
+    "Coccyx"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The tailbone.",
+   "note": "Usually formed from four small fused coccygeal vertebrae. It articulates with the apex of the sacrum."
+  },
+  {
+   "id": "sternum",
+   "name": "Sternum",
+   "side": "midline",
+   "region": "thorax",
+   "meshes": [
+    "Manubrium_of_sternum",
+    "Body_of_sternum",
+    "Xiphoid_process"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The breastbone.",
+   "note": "Has three parts: manubrium, body and xiphoid process. The manubrium and body meet at the sternal angle, level with the second costal cartilages."
+  },
+  {
+   "id": "first-rib-l",
+   "name": "First rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "First_rib_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The highest, shortest and most sharply curved rib.",
+   "note": "Broad and flat; the subclavian vessels cross its upper surface. A true rib: its costal cartilage attaches directly to the manubrium of the sternum."
+  },
+  {
+   "id": "first-rib-r",
+   "name": "First rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "First_rib_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The highest, shortest and most sharply curved rib.",
+   "note": "Broad and flat; the subclavian vessels cross its upper surface. A true rib: its costal cartilage attaches directly to the manubrium of the sternum."
+  },
+  {
+   "id": "second-rib-l",
+   "name": "Second rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Second_rib_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The rib that reaches the sternum at the sternal angle.",
+   "note": "A true rib. Because its costal cartilage joins the sternum at the sternal angle, it is the usual starting point for counting ribs."
+  },
+  {
+   "id": "second-rib-r",
+   "name": "Second rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Second_rib_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The rib that reaches the sternum at the sternal angle.",
+   "note": "A true rib. Because its costal cartilage joins the sternum at the sternal angle, it is the usual starting point for counting ribs."
+  },
+  {
+   "id": "third-rib-l",
+   "name": "Third rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Third_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The third rib from the top.",
+   "note": "A true rib: its costal cartilage attaches directly to the sternum. A typical rib, with a head, neck, tubercle and body."
+  },
+  {
+   "id": "third-rib-r",
+   "name": "Third rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Third_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The third rib from the top.",
+   "note": "A true rib: its costal cartilage attaches directly to the sternum. A typical rib, with a head, neck, tubercle and body."
+  },
+  {
+   "id": "fourth-rib-l",
+   "name": "Fourth rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Fourth_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fourth rib from the top.",
+   "note": "A true rib. Its head articulates with the bodies of T3 and T4 and its tubercle with the transverse process of T4."
+  },
+  {
+   "id": "fourth-rib-r",
+   "name": "Fourth rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Fourth_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fourth rib from the top.",
+   "note": "A true rib. Its head articulates with the bodies of T3 and T4 and its tubercle with the transverse process of T4."
+  },
+  {
+   "id": "fifth-rib-l",
+   "name": "Fifth rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Fifth_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fifth rib from the top.",
+   "note": "A true rib. The costal groove along the lower inner border of the body shelters the intercostal vessels and nerve."
+  },
+  {
+   "id": "fifth-rib-r",
+   "name": "Fifth rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Fifth_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The fifth rib from the top.",
+   "note": "A true rib. The costal groove along the lower inner border of the body shelters the intercostal vessels and nerve."
+  },
+  {
+   "id": "sixth-rib-l",
+   "name": "Sixth rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Sixth_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The sixth rib from the top.",
+   "note": "A true rib. Its costal cartilage attaches directly to the body of the sternum."
+  },
+  {
+   "id": "sixth-rib-r",
+   "name": "Sixth rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Sixth_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The sixth rib from the top.",
+   "note": "A true rib. Its costal cartilage attaches directly to the body of the sternum."
+  },
+  {
+   "id": "seventh-rib-l",
+   "name": "Seventh rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Seventh_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The lowest rib whose cartilage reaches the sternum directly.",
+   "note": "The last of the true ribs, and usually one of the longest ribs."
+  },
+  {
+   "id": "seventh-rib-r",
+   "name": "Seventh rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Seventh_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The lowest rib whose cartilage reaches the sternum directly.",
+   "note": "The last of the true ribs, and usually one of the longest ribs."
+  },
+  {
+   "id": "eighth-rib-l",
+   "name": "Eighth rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Eighth_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The eighth rib; the first one that does not reach the sternum directly.",
+   "note": "The first false rib: its costal cartilage joins the cartilage of the rib above instead of the sternum."
+  },
+  {
+   "id": "eighth-rib-r",
+   "name": "Eighth rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Eighth_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The eighth rib; the first one that does not reach the sternum directly.",
+   "note": "The first false rib: its costal cartilage joins the cartilage of the rib above instead of the sternum."
+  },
+  {
+   "id": "ninth-rib-l",
+   "name": "Ninth rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Ninth_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The ninth rib from the top.",
+   "note": "A false rib. Its costal cartilage joins the cartilage above and helps to form the costal margin."
+  },
+  {
+   "id": "ninth-rib-r",
+   "name": "Ninth rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Ninth_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The ninth rib from the top.",
+   "note": "A false rib. Its costal cartilage joins the cartilage above and helps to form the costal margin."
+  },
+  {
+   "id": "tenth-rib-l",
+   "name": "Tenth rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Tenth_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The tenth rib; the lowest rib joined to the costal margin.",
+   "note": "A false rib. Its head usually articulates with T10 only."
+  },
+  {
+   "id": "tenth-rib-r",
+   "name": "Tenth rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Tenth_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The tenth rib; the lowest rib joined to the costal margin.",
+   "note": "A false rib. Its head usually articulates with T10 only."
+  },
+  {
+   "id": "eleventh-rib-l",
+   "name": "Eleventh rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Eleventh_rib_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The upper of the two floating ribs.",
+   "note": "A floating rib: its front end is free in the muscles of the abdominal wall. It has no neck or tubercle."
+  },
+  {
+   "id": "eleventh-rib-r",
+   "name": "Eleventh rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Eleventh_rib_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The upper of the two floating ribs.",
+   "note": "A floating rib: its front end is free in the muscles of the abdominal wall. It has no neck or tubercle."
+  },
+  {
+   "id": "twelfth-rib-l",
+   "name": "Twelfth rib",
+   "side": "left",
+   "region": "thorax",
+   "meshes": [
+    "Twelfth_rib_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The lowest rib, usually the shortest.",
+   "note": "A floating rib that articulates only with T12. It lies behind the upper part of the kidney."
+  },
+  {
+   "id": "twelfth-rib-r",
+   "name": "Twelfth rib",
+   "side": "right",
+   "region": "thorax",
+   "meshes": [
+    "Twelfth_rib_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The lowest rib, usually the shortest.",
+   "note": "A floating rib that articulates only with T12. It lies behind the upper part of the kidney."
+  },
+  {
+   "id": "clavicle-l",
+   "name": "Clavicle",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Clavicle_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The collarbone.",
+   "note": "An S-shaped bone that is the only bony link between the upper limb and the trunk. It articulates with the sternum medially and the acromion of the scapula laterally."
+  },
+  {
+   "id": "clavicle-r",
+   "name": "Clavicle",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Clavicle_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The collarbone.",
+   "note": "An S-shaped bone that is the only bony link between the upper limb and the trunk. It articulates with the sternum medially and the acromion of the scapula laterally."
+  },
+  {
+   "id": "scapula-l",
+   "name": "Scapula",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Scapula_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The shoulder blade.",
+   "note": "A flat triangular bone on the back of the thorax. Its glenoid cavity articulates with the head of the humerus and its acromion with the clavicle."
+  },
+  {
+   "id": "scapula-r",
+   "name": "Scapula",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Scapula_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The shoulder blade.",
+   "note": "A flat triangular bone on the back of the thorax. Its glenoid cavity articulates with the head of the humerus and its acromion with the clavicle."
+  },
+  {
+   "id": "humerus-l",
+   "name": "Humerus",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Humerus_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the upper arm.",
+   "note": "Articulates with the scapula at the shoulder and with the radius and ulna at the elbow."
+  },
+  {
+   "id": "humerus-r",
+   "name": "Humerus",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Humerus_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the upper arm.",
+   "note": "Articulates with the scapula at the shoulder and with the radius and ulna at the elbow."
+  },
+  {
+   "id": "radius-l",
+   "name": "Radius",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Radius_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The forearm bone on the thumb side.",
+   "note": "Its head rotates against the capitulum of the humerus and the ulna, which allows pronation and supination. Its lower end forms most of the wrist joint."
+  },
+  {
+   "id": "radius-r",
+   "name": "Radius",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Radius_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The forearm bone on the thumb side.",
+   "note": "Its head rotates against the capitulum of the humerus and the ulna, which allows pronation and supination. Its lower end forms most of the wrist joint."
+  },
+  {
+   "id": "ulna-l",
+   "name": "Ulna",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Ulna_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The forearm bone on the little-finger side.",
+   "note": "Its olecranon forms the point of the elbow and its trochlear notch grips the trochlea of the humerus."
+  },
+  {
+   "id": "ulna-r",
+   "name": "Ulna",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Ulna_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The forearm bone on the little-finger side.",
+   "note": "Its olecranon forms the point of the elbow and its trochlear notch grips the trochlea of the humerus."
+  },
+  {
+   "id": "scaphoid-l",
+   "name": "Scaphoid",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Scaphoid_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The boat-shaped carpal in the proximal row, on the thumb side.",
+   "note": "The most commonly fractured carpal bone. It lies in the floor of the anatomical snuffbox and articulates with the radius."
+  },
+  {
+   "id": "scaphoid-r",
+   "name": "Scaphoid",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Scaphoid_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The boat-shaped carpal in the proximal row, on the thumb side.",
+   "note": "The most commonly fractured carpal bone. It lies in the floor of the anatomical snuffbox and articulates with the radius."
+  },
+  {
+   "id": "lunate-l",
+   "name": "Lunate",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Lunate_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The moon-shaped carpal in the middle of the proximal row.",
+   "note": "Articulates with the radius, between the scaphoid and the triquetrum. It is the most commonly dislocated carpal bone."
+  },
+  {
+   "id": "lunate-r",
+   "name": "Lunate",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Lunate_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The moon-shaped carpal in the middle of the proximal row.",
+   "note": "Articulates with the radius, between the scaphoid and the triquetrum. It is the most commonly dislocated carpal bone."
+  },
+  {
+   "id": "triquetrum-l",
+   "name": "Triquetrum",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Triquetrum_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The three-cornered carpal in the proximal row, on the little-finger side.",
+   "note": "Lies between the lunate and the hamate and carries the pisiform on its palmar surface."
+  },
+  {
+   "id": "triquetrum-r",
+   "name": "Triquetrum",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Triquetrum_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The three-cornered carpal in the proximal row, on the little-finger side.",
+   "note": "Lies between the lunate and the hamate and carries the pisiform on its palmar surface."
+  },
+  {
+   "id": "pisiform-l",
+   "name": "Pisiform",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Pisiform_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The pea-shaped carpal that sits on the palmar side of the triquetrum.",
+   "note": "A sesamoid bone in the tendon of flexor carpi ulnaris. It can be felt at the base of the palm on the little-finger side."
+  },
+  {
+   "id": "pisiform-r",
+   "name": "Pisiform",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Pisiform_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The pea-shaped carpal that sits on the palmar side of the triquetrum.",
+   "note": "A sesamoid bone in the tendon of flexor carpi ulnaris. It can be felt at the base of the palm on the little-finger side."
+  },
+  {
+   "id": "trapezium-l",
+   "name": "Trapezium",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Trapezium_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The carpal in the distal row at the base of the thumb.",
+   "note": "Forms a saddle joint with the first metacarpal, which gives the thumb its wide range of movement."
+  },
+  {
+   "id": "trapezium-r",
+   "name": "Trapezium",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Trapezium_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The carpal in the distal row at the base of the thumb.",
+   "note": "Forms a saddle joint with the first metacarpal, which gives the thumb its wide range of movement."
+  },
+  {
+   "id": "trapezoid-l",
+   "name": "Trapezoid",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Trapezoid_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The smallest carpal of the distal row, at the base of the index finger.",
+   "note": "A wedge-shaped bone between the trapezium and the capitate. It articulates with the second metacarpal."
+  },
+  {
+   "id": "trapezoid-r",
+   "name": "Trapezoid",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Trapezoid_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The smallest carpal of the distal row, at the base of the index finger.",
+   "note": "A wedge-shaped bone between the trapezium and the capitate. It articulates with the second metacarpal."
+  },
+  {
+   "id": "capitate-l",
+   "name": "Capitate",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Capitate_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The largest carpal, in the centre of the wrist.",
+   "note": "Its rounded head fits into the hollow formed by the scaphoid and lunate. It articulates mainly with the third metacarpal."
+  },
+  {
+   "id": "capitate-r",
+   "name": "Capitate",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Capitate_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The largest carpal, in the centre of the wrist.",
+   "note": "Its rounded head fits into the hollow formed by the scaphoid and lunate. It articulates mainly with the third metacarpal."
+  },
+  {
+   "id": "hamate-l",
+   "name": "Hamate",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Hamate_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The carpal in the distal row on the little-finger side, with a hook.",
+   "note": "Its hook projects into the palm and gives attachment to the flexor retinaculum. It articulates with the fourth and fifth metacarpals."
+  },
+  {
+   "id": "hamate-r",
+   "name": "Hamate",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Hamate_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The carpal in the distal row on the little-finger side, with a hook.",
+   "note": "Its hook projects into the palm and gives attachment to the flexor retinaculum. It articulates with the fourth and fifth metacarpals."
+  },
+  {
+   "id": "first-metacarpal-l",
+   "name": "First metacarpal",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "First_metacarpal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the thumb.",
+   "note": "The shortest and most mobile metacarpal. Its base forms a saddle joint with the trapezium."
+  },
+  {
+   "id": "first-metacarpal-r",
+   "name": "First metacarpal",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "First_metacarpal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the thumb.",
+   "note": "The shortest and most mobile metacarpal. Its base forms a saddle joint with the trapezium."
+  },
+  {
+   "id": "second-metacarpal-l",
+   "name": "Second metacarpal",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Second_metacarpal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the index finger.",
+   "note": "Usually the longest metacarpal. Its base articulates mainly with the trapezoid."
+  },
+  {
+   "id": "second-metacarpal-r",
+   "name": "Second metacarpal",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Second_metacarpal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the index finger.",
+   "note": "Usually the longest metacarpal. Its base articulates mainly with the trapezoid."
+  },
+  {
+   "id": "third-metacarpal-l",
+   "name": "Third metacarpal",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Third_metacarpal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the middle finger.",
+   "note": "Its base articulates with the capitate and carries a styloid process on its dorsal, thumb side."
+  },
+  {
+   "id": "third-metacarpal-r",
+   "name": "Third metacarpal",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Third_metacarpal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the middle finger.",
+   "note": "Its base articulates with the capitate and carries a styloid process on its dorsal, thumb side."
+  },
+  {
+   "id": "fourth-metacarpal-l",
+   "name": "Fourth metacarpal",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Fourth_metacarpal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the ring finger.",
+   "note": "Its base articulates with the capitate and the hamate."
+  },
+  {
+   "id": "fourth-metacarpal-r",
+   "name": "Fourth metacarpal",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Fourth_metacarpal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the ring finger.",
+   "note": "Its base articulates with the capitate and the hamate."
+  },
+  {
+   "id": "fifth-metacarpal-l",
+   "name": "Fifth metacarpal",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Fifth_metacarpal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the little finger.",
+   "note": "Its base articulates with the hamate. Its neck is a common fracture site."
+  },
+  {
+   "id": "fifth-metacarpal-r",
+   "name": "Fifth metacarpal",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Fifth_metacarpal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the palm that leads to the little finger.",
+   "note": "Its base articulates with the hamate. Its neck is a common fracture site."
+  },
+  {
+   "id": "proximal-phalanx-of-thumb-l",
+   "name": "Proximal phalanx of thumb",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_first_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The thumb bone nearest the palm.",
+   "note": "The thumb has only two phalanges, proximal and distal. This one articulates with the head of the first metacarpal."
+  },
+  {
+   "id": "proximal-phalanx-of-thumb-r",
+   "name": "Proximal phalanx of thumb",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_first_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The thumb bone nearest the palm.",
+   "note": "The thumb has only two phalanges, proximal and distal. This one articulates with the head of the first metacarpal."
+  },
+  {
+   "id": "proximal-phalanx-of-index-finger-l",
+   "name": "Proximal phalanx of index finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_second_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the index finger nearest the palm.",
+   "note": "Its base articulates with the head of the second metacarpal at the metacarpophalangeal joint, the knuckle."
+  },
+  {
+   "id": "proximal-phalanx-of-index-finger-r",
+   "name": "Proximal phalanx of index finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_second_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the index finger nearest the palm.",
+   "note": "Its base articulates with the head of the second metacarpal at the metacarpophalangeal joint, the knuckle."
+  },
+  {
+   "id": "proximal-phalanx-of-middle-finger-l",
+   "name": "Proximal phalanx of middle finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_third_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the middle finger nearest the palm.",
+   "note": "Its base articulates with the head of the third metacarpal at the metacarpophalangeal joint, the knuckle."
+  },
+  {
+   "id": "proximal-phalanx-of-middle-finger-r",
+   "name": "Proximal phalanx of middle finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_third_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the middle finger nearest the palm.",
+   "note": "Its base articulates with the head of the third metacarpal at the metacarpophalangeal joint, the knuckle."
+  },
+  {
+   "id": "proximal-phalanx-of-ring-finger-l",
+   "name": "Proximal phalanx of ring finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_fourth_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the ring finger nearest the palm.",
+   "note": "Its base articulates with the head of the fourth metacarpal at the metacarpophalangeal joint, the knuckle."
+  },
+  {
+   "id": "proximal-phalanx-of-ring-finger-r",
+   "name": "Proximal phalanx of ring finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_fourth_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the ring finger nearest the palm.",
+   "note": "Its base articulates with the head of the fourth metacarpal at the metacarpophalangeal joint, the knuckle."
+  },
+  {
+   "id": "proximal-phalanx-of-little-finger-l",
+   "name": "Proximal phalanx of little finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_fifth_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the little finger nearest the palm.",
+   "note": "Its base articulates with the head of the fifth metacarpal at the metacarpophalangeal joint, the knuckle."
+  },
+  {
+   "id": "proximal-phalanx-of-little-finger-r",
+   "name": "Proximal phalanx of little finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Proximal_phalanx_of_fifth_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the little finger nearest the palm.",
+   "note": "Its base articulates with the head of the fifth metacarpal at the metacarpophalangeal joint, the knuckle."
+  },
+  {
+   "id": "middle-phalanx-of-index-finger-l",
+   "name": "Middle phalanx of index finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Middle_phalanx_of_second_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the index finger.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-index-finger-r",
+   "name": "Middle phalanx of index finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Middle_phalanx_of_second_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the index finger.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-middle-finger-l",
+   "name": "Middle phalanx of middle finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Middle_phalanx_of_third_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the middle finger.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-middle-finger-r",
+   "name": "Middle phalanx of middle finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Middle_phalanx_of_third_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the middle finger.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-ring-finger-l",
+   "name": "Middle phalanx of ring finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Middle_phalanx_of_fourth_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the ring finger.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-ring-finger-r",
+   "name": "Middle phalanx of ring finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Middle_phalanx_of_fourth_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the ring finger.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-little-finger-l",
+   "name": "Middle phalanx of little finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Middle_phalanx_of_fifth_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the little finger.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-little-finger-r",
+   "name": "Middle phalanx of little finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Middle_phalanx_of_fifth_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the little finger.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it."
+  },
+  {
+   "id": "distal-phalanx-of-thumb-l",
+   "name": "Distal phalanx of thumb",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_first_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the thumb.",
+   "note": "Its expanded tip supports the pulp of the thumb and the nail. Flexor pollicis longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-thumb-r",
+   "name": "Distal phalanx of thumb",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_first_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the thumb.",
+   "note": "Its expanded tip supports the pulp of the thumb and the nail. Flexor pollicis longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-index-finger-l",
+   "name": "Distal phalanx of index finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_second_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the index finger.",
+   "note": "Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-index-finger-r",
+   "name": "Distal phalanx of index finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_second_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the index finger.",
+   "note": "Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-middle-finger-l",
+   "name": "Distal phalanx of middle finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_third_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the middle finger.",
+   "note": "Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-middle-finger-r",
+   "name": "Distal phalanx of middle finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_third_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the middle finger.",
+   "note": "Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-ring-finger-l",
+   "name": "Distal phalanx of ring finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_fourth_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the ring finger.",
+   "note": "Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-ring-finger-r",
+   "name": "Distal phalanx of ring finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_fourth_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the ring finger.",
+   "note": "Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-little-finger-l",
+   "name": "Distal phalanx of little finger",
+   "side": "left",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_fifth_finger_of_hand_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the little finger.",
+   "note": "Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-little-finger-r",
+   "name": "Distal phalanx of little finger",
+   "side": "right",
+   "region": "upper-limb",
+   "meshes": [
+    "Distal_phalanx_of_fifth_finger_of_hand_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the little finger.",
+   "note": "Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base."
+  },
+  {
+   "id": "hip-bone-l",
+   "name": "Hip bone",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Hip_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The large bone on each side of the pelvis; it carries the socket of the hip joint.",
+   "note": "Formed by the fusion of the ilium, ischium and pubis, which meet in the acetabulum. The two hip bones join at the pubic symphysis and articulate with the sacrum behind."
+  },
+  {
+   "id": "hip-bone-r",
+   "name": "Hip bone",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Hip_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The large bone on each side of the pelvis; it carries the socket of the hip joint.",
+   "note": "Formed by the fusion of the ilium, ischium and pubis, which meet in the acetabulum. The two hip bones join at the pubic symphysis and articulate with the sacrum behind."
+  },
+  {
+   "id": "femur-l",
+   "name": "Femur",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Femur_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The longest and strongest bone in the body.",
+   "note": "Articulates with the hip bone above and the tibia and patella below."
+  },
+  {
+   "id": "femur-r",
+   "name": "Femur",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Femur_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The longest and strongest bone in the body.",
+   "note": "Articulates with the hip bone above and the tibia and patella below."
+  },
+  {
+   "id": "patella-l",
+   "name": "Patella",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Patella_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The kneecap.",
+   "note": "The largest sesamoid bone, lying in the tendon of quadriceps femoris. It articulates with the patellar surface of the femur."
+  },
+  {
+   "id": "patella-r",
+   "name": "Patella",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Patella_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The kneecap.",
+   "note": "The largest sesamoid bone, lying in the tendon of quadriceps femoris. It articulates with the patellar surface of the femur."
+  },
+  {
+   "id": "tibia-l",
+   "name": "Tibia",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Tibia_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The shin bone: the larger, weight-bearing bone of the leg.",
+   "note": "Its condyles articulate with the femur at the knee and its medial malleolus forms the inner bump of the ankle."
+  },
+  {
+   "id": "tibia-r",
+   "name": "Tibia",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Tibia_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The shin bone: the larger, weight-bearing bone of the leg.",
+   "note": "Its condyles articulate with the femur at the knee and its medial malleolus forms the inner bump of the ankle."
+  },
+  {
+   "id": "fibula-l",
+   "name": "Fibula",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Fibula_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The slender bone on the outer side of the leg.",
+   "note": "Bears little weight and mainly gives attachment to muscles. Its lower end, the lateral malleolus, forms the outer bump of the ankle."
+  },
+  {
+   "id": "fibula-r",
+   "name": "Fibula",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Fibula_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The slender bone on the outer side of the leg.",
+   "note": "Bears little weight and mainly gives attachment to muscles. Its lower end, the lateral malleolus, forms the outer bump of the ankle."
+  },
+  {
+   "id": "talus-l",
+   "name": "Talus",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Talus_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The tarsal that sits on the heel bone and forms the ankle joint with the tibia and fibula.",
+   "note": "Passes the weight of the body from the tibia to the foot. No muscles attach to it."
+  },
+  {
+   "id": "talus-r",
+   "name": "Talus",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Talus_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The tarsal that sits on the heel bone and forms the ankle joint with the tibia and fibula.",
+   "note": "Passes the weight of the body from the tibia to the foot. No muscles attach to it."
+  },
+  {
+   "id": "calcaneus-l",
+   "name": "Calcaneus",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Calcaneus_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The heel bone.",
+   "note": "The largest tarsal bone. The calcaneal (Achilles) tendon attaches to its posterior surface and its sustentaculum tali supports the talus."
+  },
+  {
+   "id": "calcaneus-r",
+   "name": "Calcaneus",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Calcaneus_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The heel bone.",
+   "note": "The largest tarsal bone. The calcaneal (Achilles) tendon attaches to its posterior surface and its sustentaculum tali supports the talus."
+  },
+  {
+   "id": "navicular-l",
+   "name": "Navicular",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Navicular_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The boat-shaped tarsal on the inner side of the foot, in front of the talus.",
+   "note": "Articulates with the head of the talus behind and the three cuneiforms in front. The tendon of tibialis posterior attaches mainly to its tuberosity."
+  },
+  {
+   "id": "navicular-r",
+   "name": "Navicular",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Navicular_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The boat-shaped tarsal on the inner side of the foot, in front of the talus.",
+   "note": "Articulates with the head of the talus behind and the three cuneiforms in front. The tendon of tibialis posterior attaches mainly to its tuberosity."
+  },
+  {
+   "id": "cuboid-l",
+   "name": "Cuboid",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Cuboid_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The cube-shaped tarsal on the outer side of the foot, in front of the heel bone.",
+   "note": "Articulates with the fourth and fifth metatarsals. A groove on its plantar surface carries the tendon of fibularis longus."
+  },
+  {
+   "id": "cuboid-r",
+   "name": "Cuboid",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Cuboid_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The cube-shaped tarsal on the outer side of the foot, in front of the heel bone.",
+   "note": "Articulates with the fourth and fifth metatarsals. A groove on its plantar surface carries the tendon of fibularis longus."
+  },
+  {
+   "id": "medial-cuneiform-l",
+   "name": "Medial cuneiform",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Medial_cuneiform_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The largest of the three wedge-shaped tarsals, on the big-toe side.",
+   "note": "Articulates with the navicular behind and the first metatarsal in front."
+  },
+  {
+   "id": "medial-cuneiform-r",
+   "name": "Medial cuneiform",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Medial_cuneiform_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The largest of the three wedge-shaped tarsals, on the big-toe side.",
+   "note": "Articulates with the navicular behind and the first metatarsal in front."
+  },
+  {
+   "id": "intermediate-cuneiform-l",
+   "name": "Intermediate cuneiform",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Intermediate_cuneiform_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The smallest of the three wedge-shaped tarsals, the middle one.",
+   "note": "Articulates with the second metatarsal, whose base is set back between the medial and lateral cuneiforms."
+  },
+  {
+   "id": "intermediate-cuneiform-r",
+   "name": "Intermediate cuneiform",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Intermediate_cuneiform_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The smallest of the three wedge-shaped tarsals, the middle one.",
+   "note": "Articulates with the second metatarsal, whose base is set back between the medial and lateral cuneiforms."
+  },
+  {
+   "id": "lateral-cuneiform-l",
+   "name": "Lateral cuneiform",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Lateral_cuneiform_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The wedge-shaped tarsal next to the cuboid.",
+   "note": "Articulates with the third metatarsal in front and the cuboid on its lateral side."
+  },
+  {
+   "id": "lateral-cuneiform-r",
+   "name": "Lateral cuneiform",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Lateral_cuneiform_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The wedge-shaped tarsal next to the cuboid.",
+   "note": "Articulates with the third metatarsal in front and the cuboid on its lateral side."
+  },
+  {
+   "id": "first-metatarsal-l",
+   "name": "First metatarsal",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "First_metatarsal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the great toe.",
+   "note": "The shortest and thickest metatarsal. Two sesamoid bones lie beneath its head."
+  },
+  {
+   "id": "first-metatarsal-r",
+   "name": "First metatarsal",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "First_metatarsal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the great toe.",
+   "note": "The shortest and thickest metatarsal. Two sesamoid bones lie beneath its head."
+  },
+  {
+   "id": "second-metatarsal-l",
+   "name": "Second metatarsal",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Second_metatarsal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the second toe.",
+   "note": "Usually the longest metatarsal. Its base is wedged between the cuneiforms, which makes it the least mobile."
+  },
+  {
+   "id": "second-metatarsal-r",
+   "name": "Second metatarsal",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Second_metatarsal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the second toe.",
+   "note": "Usually the longest metatarsal. Its base is wedged between the cuneiforms, which makes it the least mobile."
+  },
+  {
+   "id": "third-metatarsal-l",
+   "name": "Third metatarsal",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Third_metatarsal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the third toe.",
+   "note": "Its base articulates with the lateral cuneiform."
+  },
+  {
+   "id": "third-metatarsal-r",
+   "name": "Third metatarsal",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Third_metatarsal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the third toe.",
+   "note": "Its base articulates with the lateral cuneiform."
+  },
+  {
+   "id": "fourth-metatarsal-l",
+   "name": "Fourth metatarsal",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Fourth_metatarsal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the fourth toe.",
+   "note": "Its base articulates mainly with the cuboid."
+  },
+  {
+   "id": "fourth-metatarsal-r",
+   "name": "Fourth metatarsal",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Fourth_metatarsal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the fourth toe.",
+   "note": "Its base articulates mainly with the cuboid."
+  },
+  {
+   "id": "fifth-metatarsal-l",
+   "name": "Fifth metatarsal",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Fifth_metatarsal_bone_L"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the little toe.",
+   "note": "Its base articulates with the cuboid. The tuberosity on its base, where fibularis brevis attaches, can be felt on the outer edge of the foot."
+  },
+  {
+   "id": "fifth-metatarsal-r",
+   "name": "Fifth metatarsal",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Fifth_metatarsal_bone_R"
+   ],
+   "core": true,
+   "deep": false,
+   "hint": "The bone of the foot that leads to the little toe.",
+   "note": "Its base articulates with the cuboid. The tuberosity on its base, where fibularis brevis attaches, can be felt on the outer edge of the foot."
+  },
+  {
+   "id": "proximal-phalanx-of-great-toe-l",
+   "name": "Proximal phalanx of great toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_first_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the great toe nearest the sole.",
+   "note": "The great toe has only two phalanges, proximal and distal. This one articulates with the head of the first metatarsal."
+  },
+  {
+   "id": "proximal-phalanx-of-great-toe-r",
+   "name": "Proximal phalanx of great toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_first_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the great toe nearest the sole.",
+   "note": "The great toe has only two phalanges, proximal and distal. This one articulates with the head of the first metatarsal."
+  },
+  {
+   "id": "proximal-phalanx-of-second-toe-l",
+   "name": "Proximal phalanx of second toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_second_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the second toe nearest the sole.",
+   "note": "Its base articulates with the head of the second metatarsal at the metatarsophalangeal joint."
+  },
+  {
+   "id": "proximal-phalanx-of-second-toe-r",
+   "name": "Proximal phalanx of second toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_second_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the second toe nearest the sole.",
+   "note": "Its base articulates with the head of the second metatarsal at the metatarsophalangeal joint."
+  },
+  {
+   "id": "proximal-phalanx-of-third-toe-l",
+   "name": "Proximal phalanx of third toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_third_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the third toe nearest the sole.",
+   "note": "Its base articulates with the head of the third metatarsal at the metatarsophalangeal joint."
+  },
+  {
+   "id": "proximal-phalanx-of-third-toe-r",
+   "name": "Proximal phalanx of third toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_third_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the third toe nearest the sole.",
+   "note": "Its base articulates with the head of the third metatarsal at the metatarsophalangeal joint."
+  },
+  {
+   "id": "proximal-phalanx-of-fourth-toe-l",
+   "name": "Proximal phalanx of fourth toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_fourth_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the fourth toe nearest the sole.",
+   "note": "Its base articulates with the head of the fourth metatarsal at the metatarsophalangeal joint."
+  },
+  {
+   "id": "proximal-phalanx-of-fourth-toe-r",
+   "name": "Proximal phalanx of fourth toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_fourth_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the fourth toe nearest the sole.",
+   "note": "Its base articulates with the head of the fourth metatarsal at the metatarsophalangeal joint."
+  },
+  {
+   "id": "proximal-phalanx-of-little-toe-l",
+   "name": "Proximal phalanx of little toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_fifth_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the little toe nearest the sole.",
+   "note": "Its base articulates with the head of the fifth metatarsal at the metatarsophalangeal joint."
+  },
+  {
+   "id": "proximal-phalanx-of-little-toe-r",
+   "name": "Proximal phalanx of little toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Proximal_phalanx_of_fifth_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone of the little toe nearest the sole.",
+   "note": "Its base articulates with the head of the fifth metatarsal at the metatarsophalangeal joint."
+  },
+  {
+   "id": "middle-phalanx-of-second-toe-l",
+   "name": "Middle phalanx of second toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Middle_phalanx_of_second_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the second toe.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-second-toe-r",
+   "name": "Middle phalanx of second toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Middle_phalanx_of_second_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the second toe.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-third-toe-l",
+   "name": "Middle phalanx of third toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Middle_phalanx_of_third_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the third toe.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-third-toe-r",
+   "name": "Middle phalanx of third toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Middle_phalanx_of_third_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the third toe.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-fourth-toe-l",
+   "name": "Middle phalanx of fourth toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Middle_phalanx_of_fourth_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the fourth toe.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-fourth-toe-r",
+   "name": "Middle phalanx of fourth toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Middle_phalanx_of_fourth_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the fourth toe.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-little-toe-l",
+   "name": "Middle phalanx of little toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Middle_phalanx_of_fifth_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the little toe.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it."
+  },
+  {
+   "id": "middle-phalanx-of-little-toe-r",
+   "name": "Middle phalanx of little toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Middle_phalanx_of_fifth_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The middle of the three bones of the little toe.",
+   "note": "Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it."
+  },
+  {
+   "id": "distal-phalanx-of-great-toe-l",
+   "name": "Distal phalanx of great toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_first_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the great toe.",
+   "note": "Supports the nail of the great toe. Flexor hallucis longus and extensor hallucis longus insert on its base."
+  },
+  {
+   "id": "distal-phalanx-of-great-toe-r",
+   "name": "Distal phalanx of great toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_first_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the great toe.",
+   "note": "Supports the nail of the great toe. Flexor hallucis longus and extensor hallucis longus insert on its base."
+  },
+  {
+   "id": "distal-phalanx-of-second-toe-l",
+   "name": "Distal phalanx of second toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_second_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the second toe.",
+   "note": "Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-second-toe-r",
+   "name": "Distal phalanx of second toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_second_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the second toe.",
+   "note": "Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-third-toe-l",
+   "name": "Distal phalanx of third toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_third_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the third toe.",
+   "note": "Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-third-toe-r",
+   "name": "Distal phalanx of third toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_third_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the third toe.",
+   "note": "Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-fourth-toe-l",
+   "name": "Distal phalanx of fourth toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_fourth_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the fourth toe.",
+   "note": "Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-fourth-toe-r",
+   "name": "Distal phalanx of fourth toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_fourth_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the fourth toe.",
+   "note": "Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-little-toe-l",
+   "name": "Distal phalanx of little toe",
+   "side": "left",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_fifth_finger_of_foot_L"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the little toe.",
+   "note": "Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base."
+  },
+  {
+   "id": "distal-phalanx-of-little-toe-r",
+   "name": "Distal phalanx of little toe",
+   "side": "right",
+   "region": "lower-limb",
+   "meshes": [
+    "Distal_phalanx_of_fifth_finger_of_foot_R"
+   ],
+   "core": false,
+   "deep": false,
+   "hint": "The bone at the tip of the little toe.",
+   "note": "Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base."
+  }
+ ]
+}

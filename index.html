@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bone Atlas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="loading">Loading skeleton…</div>
+
+  <nav id="toolbar">
+    <div id="modes">
+      <button data-mode="explore" class="active">Explore</button>
+      <button data-mode="learn">Learn</button>
+      <button data-mode="test">Test</button>
+    </div>
+    <select id="region" aria-label="Region"></select>
+    <select id="side" aria-label="Side">
+      <option value="both">Both</option>
+      <option value="left">Left</option>
+      <option value="right">Right</option>
+    </select>
+    <button id="xray" aria-pressed="false">X-ray</button>
+    <button id="peel" aria-pressed="false">Peel</button>
+    <button id="restore">Restore peeled</button>
+    <button id="reset">Reset view</button>
+    <input id="find" list="bone-names" placeholder="Find a bone" autocomplete="off">
+    <datalist id="bone-names"></datalist>
+  </nav>
+
+  <div id="namecard" hidden></div>
+  <aside id="panel" hidden></aside>
+  <footer id="credit">3D model: Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D, Database Center for Life Science.</footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
