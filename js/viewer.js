@@ -6,7 +6,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 export function createViewer(container) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0a0f14);
+  scene.background = new THREE.Color(0x0d1b2a);
 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
   camera.position.set(0, 1, 4);
@@ -24,17 +24,29 @@ export function createViewer(container) {
   controls.enableDamping = true;
   controls.minDistance = 0.002;       // allow very close views of tiny bones
 
-  // Screen space covered by the toolbar (top) and the panel or name card (bottom), in CSS pixels.
-  // The picture is shifted so the camera target sits in the middle of what is left. `goal` is
-  // what the page asked for; `shift` eases toward it so the picture never jumps.
-  const goal = { top: 0, bottom: 0 };
-  let shift = 0;
+  // Screen space covered by bars and cards on each edge, in CSS pixels. The picture is shifted
+  // so the camera target sits in the middle of what is left. `goal` is what the page asked for;
+  // `shift` eases toward it so the picture never jumps.
+  const goal = { top: 0, bottom: 0, left: 0, right: 0 };
+  const shift = { x: 0, y: 0 };
+  const wanted = () => ({ x: (goal.right - goal.left) / 2, y: (goal.bottom - goal.top) / 2 });
   function applyShift() {
     const w = container.clientWidth;
     const h = container.clientHeight;
     if (!w || !h) return;
-    if (Math.round(shift)) camera.setViewOffset(w, h, 0, Math.round(shift), w, h);
+    const x = Math.round(shift.x);
+    const y = Math.round(shift.y);
+    if (x || y) camera.setViewOffset(w, h, x, y, w, h);
     else camera.clearViewOffset();
+  }
+  // Half-angles of the free area: the narrower one limits how close the camera can come.
+  function freeHalfAngles() {
+    const w = container.clientWidth || 1;
+    const h = container.clientHeight || 1;
+    const freeV = Math.max(h - goal.top - goal.bottom, h * 0.3) / h;
+    const freeH = Math.max(w - goal.left - goal.right, w * 0.3) / w;
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    return { tanV: tanV * freeV, tanH: tanV * camera.aspect * freeH };
   }
 
   function resize() {
@@ -53,27 +65,19 @@ export function createViewer(container) {
   let tween = null;
 
   function stepShift() {
-    const want = (goal.bottom - goal.top) / 2;
-    if (shift === want) return;
-    shift += (want - shift) * 0.2;
-    if (Math.abs(want - shift) < 0.5) shift = want;
+    const want = wanted();
+    if (shift.x === want.x && shift.y === want.y) return;
+    for (const k of ['x', 'y']) {
+      shift[k] += (want[k] - shift[k]) * 0.2;
+      if (Math.abs(want[k] - shift[k]) < 0.5) shift[k] = want[k];
+    }
     applyShift();
   }
-  // Half-angles of the free area: the narrower one limits how close the camera can come.
-  function freeHalfAngles() {
-    const h = container.clientHeight || 1;
-    const free = Math.max(h - goal.top - goal.bottom, h * 0.3) / h;
-    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
-    return { tanV: tanV * free, tanH: tanV * camera.aspect };
-  }
 
-  function fit(box) {
-    const center = box.getCenter(new THREE.Vector3());
-    // Pad the box, and never frame less than about a centimetre, so tiny bones keep some context.
-    const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 0.006);
+  // Distance at which a sphere of this radius just fits the free area.
+  function distanceFor(radius) {
     const { tanV, tanH } = freeHalfAngles();
-    const dist = (radius * 1.5) / Math.sin(Math.atan(Math.min(tanV, tanH)));
-    return { center, dist };
+    return radius / Math.sin(Math.atan(Math.min(tanV, tanH)));
   }
 
   // Move the camera to toPos looking at toTarget, over ms milliseconds (0 = jump).
@@ -95,12 +99,21 @@ export function createViewer(container) {
     };
   }
 
-  // Frame a box from the current viewing direction.
+  // Frame a sphere. dir = [x, y, z] sets where the camera looks from; without it the current
+  // viewing direction is kept.
+  function flyToSphere(center, radius, dir = null, ms = 600) {
+    const from = dir
+      ? new THREE.Vector3(...dir).normalize()
+      : camera.position.clone().sub(controls.target).normalize();
+    moveTo(center.clone().addScaledVector(from, distanceFor(radius)), center.clone(), ms);
+  }
+
+  // Frame a box from the current viewing direction, with some padding. Never frames less than
+  // about a centimetre, so tiny bones keep some context.
   function flyTo(box, ms = 600) {
     if (!box || box.isEmpty()) return;
-    const { center, dist } = fit(box);
-    const dir = camera.position.clone().sub(controls.target).normalize();
-    moveTo(center.clone().addScaledVector(dir, dist), center, ms);
+    const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 0.006);
+    flyToSphere(box.getCenter(new THREE.Vector3()), radius * 1.5, null, ms);
   }
 
   function stepTween() {
@@ -115,7 +128,9 @@ export function createViewer(container) {
   // A drag during a flight takes over from it instead of fighting it.
   controls.addEventListener('start', () => { tween = null; });
 
+  let paused = false;
   renderer.setAnimationLoop(() => {
+    if (paused) return;
     stepTween();
     stepShift();
     const d = camera.position.distanceTo(controls.target);
@@ -128,12 +143,13 @@ export function createViewer(container) {
   // --- model ----------------------------------------------------------
   const api = {
     scene, camera, renderer, controls, homeBox: null,
-    flyTo,
-    // snap = true applies the shift at once (used before the first frame).
-    setInsets(top, bottom, snap = false) {
-      goal.top = top;
-      goal.bottom = bottom;
-      if (snap) { shift = (bottom - top) / 2; applyShift(); }
+    flyTo, flyToSphere,
+    // Stop drawing while the 3D view is covered by another screen.
+    setPaused(value) { paused = value; },
+    // snap = true applies the shift at once (used when a screen first appears).
+    setInsets({ top = 0, bottom = 0, left = 0, right = 0 }, snap = false) {
+      Object.assign(goal, { top, bottom, left, right });
+      if (snap) { Object.assign(shift, wanted()); applyShift(); }
     },
     async loadModel(url) {
       const loader = new GLTFLoader();

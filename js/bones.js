@@ -55,10 +55,11 @@ const glowMaterial = new THREE.MeshBasicMaterial({
   color: HIGHLIGHT, transparent: true, opacity: 0.22, depthTest: false, depthWrite: false,
 });
 
-export function applyVisibility(bones, { side, peeled }) {
+// `only` is a Set of bone ids: when given, every other bone is hidden (a lesson's body area).
+export function applyVisibility(bones, { side, peeled, only = null }) {
   for (const b of bones) {
     const sideOk = side === 'both' || b.side === 'midline' || b.side === side;
-    b.visible = sideOk && !peeled.has(b.id);
+    b.visible = sideOk && !peeled.has(b.id) && (!only || only.has(b.id));
     for (const obj of b.objects) obj.visible = b.visible;
   }
 }
@@ -82,18 +83,31 @@ export function paint(bones, { xray, highlight }) {
 const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 
-// Returns bone ids under the pointer, nearest first, without duplicates.
-export function pick(event, viewer, bones) {
+function castAt(x, y, viewer, bones) {
   const rect = viewer.renderer.domElement.getBoundingClientRect();
-  ndc.set(
-    ((event.clientX - rect.left) / rect.width) * 2 - 1,
-    -((event.clientY - rect.top) / rect.height) * 2 + 1,
-  );
+  ndc.set(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
   raycaster.setFromCamera(ndc, viewer.camera);
   // Raycaster ignores `visible`, so filter hidden bones out ourselves.
   const targets = bones.filter((b) => b.visible).flatMap((b) => b.meshes3d);
   const ids = raycaster.intersectObjects(targets, false).map((h) => h.object.userData.boneId);
   return [...new Set(ids)];
+}
+
+// Returns bone ids under the pointer, nearest first, without duplicates.
+export function pick(event, viewer, bones) {
+  return castAt(event.clientX, event.clientY, viewer, bones);
+}
+
+// The bones in front at eight points on a small circle around the pointer. Used to forgive a
+// near miss on a small bone: a finger is wider than a phalanx.
+export function pickAround(event, viewer, bones, radius = 14) {
+  const ids = new Set();
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    const hit = castAt(event.clientX + Math.cos(a) * radius, event.clientY + Math.sin(a) * radius, viewer, bones)[0];
+    if (hit) ids.add(hit);
+  }
+  return ids;
 }
 
 export function regionBox(bones, regionId) {

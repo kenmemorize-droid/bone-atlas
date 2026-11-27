@@ -6,7 +6,7 @@
   "scripts": {
     "manifest": "node tools/build-manifest.mjs",
     "optimize": "node tools/optimize-model.mjs skeleton-raw.glb models/skeleton.glb",
-    "test": "node --test tools/quiz.test.mjs",
+    "test": "node --test tools/*.test.mjs",
     "serve": "python3 -m http.server 8000"
   },
   "devDependencies": {

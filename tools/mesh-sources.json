@@ -4,6 +4,10 @@
   "node": "Frontal_bone"
  },
  {
+  "source": "Mandible",
+  "node": "Mandible"
+ },
+ {
   "source": "Parietal bone.l",
   "node": "Parietal_bone_L"
  },
@@ -24,12 +28,20 @@
   "node": "Temporal_bone_R"
  },
  {
-  "source": "Sphenoid bone",
-  "node": "Sphenoid_bone"
+  "source": "Zygomatic bone.l",
+  "node": "Zygomatic_bone_L"
  },
  {
-  "source": "Ethmoid bone",
-  "node": "Ethmoid_bone"
+  "source": "Zygomatic bone.r",
+  "node": "Zygomatic_bone_R"
+ },
+ {
+  "source": "Maxilla.l",
+  "node": "Maxilla_L"
+ },
+ {
+  "source": "Maxilla.r",
+  "node": "Maxilla_R"
  },
  {
   "source": "Nasal bone.l",
@@ -48,20 +60,16 @@
   "node": "Lacrimal_bone_R"
  },
  {
-  "source": "Zygomatic bone.l",
-  "node": "Zygomatic_bone_L"
+  "source": "Sphenoid bone",
+  "node": "Sphenoid_bone"
  },
  {
-  "source": "Zygomatic bone.r",
-  "node": "Zygomatic_bone_R"
+  "source": "Ethmoid bone",
+  "node": "Ethmoid_bone"
  },
  {
-  "source": "Maxilla.l",
-  "node": "Maxilla_L"
- },
- {
-  "source": "Maxilla.r",
-  "node": "Maxilla_R"
+  "source": "Vomer",
+  "node": "Vomer"
  },
  {
   "source": "Palatine bone.l",
@@ -78,14 +86,6 @@
  {
   "source": "Inferior nasal concha bone.r",
   "node": "Inferior_nasal_concha_bone_R"
- },
- {
-  "source": "Vomer",
-  "node": "Vomer"
- },
- {
-  "source": "Mandible",
-  "node": "Mandible"
  },
  {
   "source": "Malleus.l",
@@ -114,218 +114,6 @@
  {
   "source": "Hyoid bone",
   "node": "Hyoid_bone"
- },
- {
-  "source": "Atlas (C1)",
-  "node": "Atlas_C1"
- },
- {
-  "source": "Axis (C2)",
-  "node": "Axis_C2"
- },
- {
-  "source": "Vertebra C3",
-  "node": "Vertebra_C3"
- },
- {
-  "source": "Vertebra C4",
-  "node": "Vertebra_C4"
- },
- {
-  "source": "Vertebra C5",
-  "node": "Vertebra_C5"
- },
- {
-  "source": "Vertebra C6",
-  "node": "Vertebra_C6"
- },
- {
-  "source": "Vertebra C7",
-  "node": "Vertebra_C7"
- },
- {
-  "source": "Vertebra T1",
-  "node": "Vertebra_T1"
- },
- {
-  "source": "Vertebra T2",
-  "node": "Vertebra_T2"
- },
- {
-  "source": "Vertebra T3",
-  "node": "Vertebra_T3"
- },
- {
-  "source": "Vertebra T4",
-  "node": "Vertebra_T4"
- },
- {
-  "source": "Vertebra T5",
-  "node": "Vertebra_T5"
- },
- {
-  "source": "Vertebra T6",
-  "node": "Vertebra_T6"
- },
- {
-  "source": "Vertebra T7",
-  "node": "Vertebra_T7"
- },
- {
-  "source": "Vertebra T8",
-  "node": "Vertebra_T8"
- },
- {
-  "source": "Vertebra T9",
-  "node": "Vertebra_T9"
- },
- {
-  "source": "Vertebra T10",
-  "node": "Vertebra_T10"
- },
- {
-  "source": "Vertebra T11",
-  "node": "Vertebra_T11"
- },
- {
-  "source": "Vertebra T12",
-  "node": "Vertebra_T12"
- },
- {
-  "source": "Vertebra L1",
-  "node": "Vertebra_L1"
- },
- {
-  "source": "Vertebra L2",
-  "node": "Vertebra_L2"
- },
- {
-  "source": "Vertebra L3",
-  "node": "Vertebra_L3"
- },
- {
-  "source": "Vertebra L4",
-  "node": "Vertebra_L4"
- },
- {
-  "source": "Vertebra L5",
-  "node": "Vertebra_L5"
- },
- {
-  "source": "Sacrum",
-  "node": "Sacrum"
- },
- {
-  "source": "Coccyx",
-  "node": "Coccyx"
- },
- {
-  "source": "Manubrium of sternum",
-  "node": "Manubrium_of_sternum"
- },
- {
-  "source": "Body of sternum",
-  "node": "Body_of_sternum"
- },
- {
-  "source": "Xiphoid process",
-  "node": "Xiphoid_process"
- },
- {
-  "source": "First rib.l",
-  "node": "First_rib_L"
- },
- {
-  "source": "First rib.r",
-  "node": "First_rib_R"
- },
- {
-  "source": "Second rib.l",
-  "node": "Second_rib_L"
- },
- {
-  "source": "Second rib.r",
-  "node": "Second_rib_R"
- },
- {
-  "source": "Third rib.l",
-  "node": "Third_rib_L"
- },
- {
-  "source": "Third rib.r",
-  "node": "Third_rib_R"
- },
- {
-  "source": "Fourth rib.l",
-  "node": "Fourth_rib_L"
- },
- {
-  "source": "Fourth rib.r",
-  "node": "Fourth_rib_R"
- },
- {
-  "source": "Fifth rib.l",
-  "node": "Fifth_rib_L"
- },
- {
-  "source": "Fifth rib.r",
-  "node": "Fifth_rib_R"
- },
- {
-  "source": "Sixth rib.l",
-  "node": "Sixth_rib_L"
- },
- {
-  "source": "Sixth rib.r",
-  "node": "Sixth_rib_R"
- },
- {
-  "source": "Seventh rib.l",
-  "node": "Seventh_rib_L"
- },
- {
-  "source": "Seventh rib.r",
-  "node": "Seventh_rib_R"
- },
- {
-  "source": "Eighth rib.l",
-  "node": "Eighth_rib_L"
- },
- {
-  "source": "Eighth rib.r",
-  "node": "Eighth_rib_R"
- },
- {
-  "source": "Ninth rib.l",
-  "node": "Ninth_rib_L"
- },
- {
-  "source": "Ninth rib.r",
-  "node": "Ninth_rib_R"
- },
- {
-  "source": "Tenth rib.l",
-  "node": "Tenth_rib_L"
- },
- {
-  "source": "Tenth rib.r",
-  "node": "Tenth_rib_R"
- },
- {
-  "source": "Eleventh rib.l",
-  "node": "Eleventh_rib_L"
- },
- {
-  "source": "Eleventh rib.r",
-  "node": "Eleventh_rib_R"
- },
- {
-  "source": "Twelfth rib.l",
-  "node": "Twelfth_rib_L"
- },
- {
-  "source": "Twelfth rib.r",
-  "node": "Twelfth_rib_R"
  },
  {
   "source": "Clavicle.l",
@@ -480,36 +268,20 @@
   "node": "Proximal_phalanx_of_first_finger_of_hand_R"
  },
  {
+  "source": "Distal phalanx of first finger of hand.l",
+  "node": "Distal_phalanx_of_first_finger_of_hand_L"
+ },
+ {
+  "source": "Distal phalanx of first finger of hand.r",
+  "node": "Distal_phalanx_of_first_finger_of_hand_R"
+ },
+ {
   "source": "Proximal phalanx of second finger of hand.l",
   "node": "Proximal_phalanx_of_second_finger_of_hand_L"
  },
  {
   "source": "Proximal phalanx of second finger of hand.r",
   "node": "Proximal_phalanx_of_second_finger_of_hand_R"
- },
- {
-  "source": "Proximal phalanx of third finger of hand.l",
-  "node": "Proximal_phalanx_of_third_finger_of_hand_L"
- },
- {
-  "source": "Proximal phalanx of third finger of hand.r",
-  "node": "Proximal_phalanx_of_third_finger_of_hand_R"
- },
- {
-  "source": "Proximal phalanx of fourth finger of hand.l",
-  "node": "Proximal_phalanx_of_fourth_finger_of_hand_L"
- },
- {
-  "source": "Proximal phalanx of fourth finger of hand.r",
-  "node": "Proximal_phalanx_of_fourth_finger_of_hand_R"
- },
- {
-  "source": "Proximal phalanx of fifth finger of hand.l",
-  "node": "Proximal_phalanx_of_fifth_finger_of_hand_L"
- },
- {
-  "source": "Proximal phalanx of fifth finger of hand.r",
-  "node": "Proximal_phalanx_of_fifth_finger_of_hand_R"
  },
  {
   "source": "Middle phalanx of second finger of hand.l",
@@ -520,44 +292,28 @@
   "node": "Middle_phalanx_of_second_finger_of_hand_R"
  },
  {
-  "source": "Middle phalanx of third finger of hand.l",
-  "node": "Middle_phalanx_of_third_finger_of_hand_L"
- },
- {
-  "source": "Middle phalanx of third finger of hand.r",
-  "node": "Middle_phalanx_of_third_finger_of_hand_R"
- },
- {
-  "source": "Middle phalanx of fourth finger of hand.l",
-  "node": "Middle_phalanx_of_fourth_finger_of_hand_L"
- },
- {
-  "source": "Middle phalanx of fourth finger of hand.r",
-  "node": "Middle_phalanx_of_fourth_finger_of_hand_R"
- },
- {
-  "source": "Middle phalanx of fifth finger of hand.l",
-  "node": "Middle_phalanx_of_fifth_finger_of_hand_L"
- },
- {
-  "source": "Middle phalanx of fifth finger of hand.r",
-  "node": "Middle_phalanx_of_fifth_finger_of_hand_R"
- },
- {
-  "source": "Distal phalanx of first finger of hand.l",
-  "node": "Distal_phalanx_of_first_finger_of_hand_L"
- },
- {
-  "source": "Distal phalanx of first finger of hand.r",
-  "node": "Distal_phalanx_of_first_finger_of_hand_R"
- },
- {
   "source": "Distal phalanx of second finger of hand.l",
   "node": "Distal_phalanx_of_second_finger_of_hand_L"
  },
  {
   "source": "Distal phalanx of second finger of hand.r",
   "node": "Distal_phalanx_of_second_finger_of_hand_R"
+ },
+ {
+  "source": "Proximal phalanx of third finger of hand.l",
+  "node": "Proximal_phalanx_of_third_finger_of_hand_L"
+ },
+ {
+  "source": "Proximal phalanx of third finger of hand.r",
+  "node": "Proximal_phalanx_of_third_finger_of_hand_R"
+ },
+ {
+  "source": "Middle phalanx of third finger of hand.l",
+  "node": "Middle_phalanx_of_third_finger_of_hand_L"
+ },
+ {
+  "source": "Middle phalanx of third finger of hand.r",
+  "node": "Middle_phalanx_of_third_finger_of_hand_R"
  },
  {
   "source": "Distal phalanx of third finger of hand.l",
@@ -568,6 +324,22 @@
   "node": "Distal_phalanx_of_third_finger_of_hand_R"
  },
  {
+  "source": "Proximal phalanx of fourth finger of hand.l",
+  "node": "Proximal_phalanx_of_fourth_finger_of_hand_L"
+ },
+ {
+  "source": "Proximal phalanx of fourth finger of hand.r",
+  "node": "Proximal_phalanx_of_fourth_finger_of_hand_R"
+ },
+ {
+  "source": "Middle phalanx of fourth finger of hand.l",
+  "node": "Middle_phalanx_of_fourth_finger_of_hand_L"
+ },
+ {
+  "source": "Middle phalanx of fourth finger of hand.r",
+  "node": "Middle_phalanx_of_fourth_finger_of_hand_R"
+ },
+ {
   "source": "Distal phalanx of fourth finger of hand.l",
   "node": "Distal_phalanx_of_fourth_finger_of_hand_L"
  },
@@ -576,12 +348,240 @@
   "node": "Distal_phalanx_of_fourth_finger_of_hand_R"
  },
  {
+  "source": "Proximal phalanx of fifth finger of hand.l",
+  "node": "Proximal_phalanx_of_fifth_finger_of_hand_L"
+ },
+ {
+  "source": "Proximal phalanx of fifth finger of hand.r",
+  "node": "Proximal_phalanx_of_fifth_finger_of_hand_R"
+ },
+ {
+  "source": "Middle phalanx of fifth finger of hand.l",
+  "node": "Middle_phalanx_of_fifth_finger_of_hand_L"
+ },
+ {
+  "source": "Middle phalanx of fifth finger of hand.r",
+  "node": "Middle_phalanx_of_fifth_finger_of_hand_R"
+ },
+ {
   "source": "Distal phalanx of fifth finger of hand.l",
   "node": "Distal_phalanx_of_fifth_finger_of_hand_L"
  },
  {
   "source": "Distal phalanx of fifth finger of hand.r",
   "node": "Distal_phalanx_of_fifth_finger_of_hand_R"
+ },
+ {
+  "source": "Atlas (C1)",
+  "node": "Atlas_C1"
+ },
+ {
+  "source": "Axis (C2)",
+  "node": "Axis_C2"
+ },
+ {
+  "source": "Vertebra C3",
+  "node": "Vertebra_C3"
+ },
+ {
+  "source": "Vertebra C4",
+  "node": "Vertebra_C4"
+ },
+ {
+  "source": "Vertebra C5",
+  "node": "Vertebra_C5"
+ },
+ {
+  "source": "Vertebra C6",
+  "node": "Vertebra_C6"
+ },
+ {
+  "source": "Vertebra C7",
+  "node": "Vertebra_C7"
+ },
+ {
+  "source": "Manubrium of sternum",
+  "node": "Manubrium_of_sternum"
+ },
+ {
+  "source": "Body of sternum",
+  "node": "Body_of_sternum"
+ },
+ {
+  "source": "Xiphoid process",
+  "node": "Xiphoid_process"
+ },
+ {
+  "source": "First rib.l",
+  "node": "First_rib_L"
+ },
+ {
+  "source": "First rib.r",
+  "node": "First_rib_R"
+ },
+ {
+  "source": "Vertebra T1",
+  "node": "Vertebra_T1"
+ },
+ {
+  "source": "Second rib.l",
+  "node": "Second_rib_L"
+ },
+ {
+  "source": "Second rib.r",
+  "node": "Second_rib_R"
+ },
+ {
+  "source": "Vertebra T2",
+  "node": "Vertebra_T2"
+ },
+ {
+  "source": "Third rib.l",
+  "node": "Third_rib_L"
+ },
+ {
+  "source": "Third rib.r",
+  "node": "Third_rib_R"
+ },
+ {
+  "source": "Vertebra T3",
+  "node": "Vertebra_T3"
+ },
+ {
+  "source": "Fourth rib.l",
+  "node": "Fourth_rib_L"
+ },
+ {
+  "source": "Fourth rib.r",
+  "node": "Fourth_rib_R"
+ },
+ {
+  "source": "Vertebra T4",
+  "node": "Vertebra_T4"
+ },
+ {
+  "source": "Fifth rib.l",
+  "node": "Fifth_rib_L"
+ },
+ {
+  "source": "Fifth rib.r",
+  "node": "Fifth_rib_R"
+ },
+ {
+  "source": "Vertebra T5",
+  "node": "Vertebra_T5"
+ },
+ {
+  "source": "Sixth rib.l",
+  "node": "Sixth_rib_L"
+ },
+ {
+  "source": "Sixth rib.r",
+  "node": "Sixth_rib_R"
+ },
+ {
+  "source": "Vertebra T6",
+  "node": "Vertebra_T6"
+ },
+ {
+  "source": "Seventh rib.l",
+  "node": "Seventh_rib_L"
+ },
+ {
+  "source": "Seventh rib.r",
+  "node": "Seventh_rib_R"
+ },
+ {
+  "source": "Vertebra T7",
+  "node": "Vertebra_T7"
+ },
+ {
+  "source": "Eighth rib.l",
+  "node": "Eighth_rib_L"
+ },
+ {
+  "source": "Eighth rib.r",
+  "node": "Eighth_rib_R"
+ },
+ {
+  "source": "Vertebra T8",
+  "node": "Vertebra_T8"
+ },
+ {
+  "source": "Ninth rib.l",
+  "node": "Ninth_rib_L"
+ },
+ {
+  "source": "Ninth rib.r",
+  "node": "Ninth_rib_R"
+ },
+ {
+  "source": "Vertebra T9",
+  "node": "Vertebra_T9"
+ },
+ {
+  "source": "Tenth rib.l",
+  "node": "Tenth_rib_L"
+ },
+ {
+  "source": "Tenth rib.r",
+  "node": "Tenth_rib_R"
+ },
+ {
+  "source": "Vertebra T10",
+  "node": "Vertebra_T10"
+ },
+ {
+  "source": "Eleventh rib.l",
+  "node": "Eleventh_rib_L"
+ },
+ {
+  "source": "Eleventh rib.r",
+  "node": "Eleventh_rib_R"
+ },
+ {
+  "source": "Vertebra T11",
+  "node": "Vertebra_T11"
+ },
+ {
+  "source": "Twelfth rib.l",
+  "node": "Twelfth_rib_L"
+ },
+ {
+  "source": "Twelfth rib.r",
+  "node": "Twelfth_rib_R"
+ },
+ {
+  "source": "Vertebra T12",
+  "node": "Vertebra_T12"
+ },
+ {
+  "source": "Vertebra L1",
+  "node": "Vertebra_L1"
+ },
+ {
+  "source": "Vertebra L2",
+  "node": "Vertebra_L2"
+ },
+ {
+  "source": "Vertebra L3",
+  "node": "Vertebra_L3"
+ },
+ {
+  "source": "Vertebra L4",
+  "node": "Vertebra_L4"
+ },
+ {
+  "source": "Vertebra L5",
+  "node": "Vertebra_L5"
+ },
+ {
+  "source": "Sacrum",
+  "node": "Sacrum"
+ },
+ {
+  "source": "Coccyx",
+  "node": "Coccyx"
  },
  {
   "source": "Hip bone.l",
@@ -728,36 +728,20 @@
   "node": "Proximal_phalanx_of_first_finger_of_foot_R"
  },
  {
+  "source": "Distal phalanx of first finger of foot.l",
+  "node": "Distal_phalanx_of_first_finger_of_foot_L"
+ },
+ {
+  "source": "Distal phalanx of first finger of foot.r",
+  "node": "Distal_phalanx_of_first_finger_of_foot_R"
+ },
+ {
   "source": "Proximal phalanx of second finger of foot.l",
   "node": "Proximal_phalanx_of_second_finger_of_foot_L"
  },
  {
   "source": "Proximal phalanx of second finger of foot.r",
   "node": "Proximal_phalanx_of_second_finger_of_foot_R"
- },
- {
-  "source": "Proximal phalanx of third finger of foot.l",
-  "node": "Proximal_phalanx_of_third_finger_of_foot_L"
- },
- {
-  "source": "Proximal phalanx of third finger of foot.r",
-  "node": "Proximal_phalanx_of_third_finger_of_foot_R"
- },
- {
-  "source": "Proximal phalanx of fourth finger of foot.l",
-  "node": "Proximal_phalanx_of_fourth_finger_of_foot_L"
- },
- {
-  "source": "Proximal phalanx of fourth finger of foot.r",
-  "node": "Proximal_phalanx_of_fourth_finger_of_foot_R"
- },
- {
-  "source": "Proximal phalanx of fifth finger of foot.l",
-  "node": "Proximal_phalanx_of_fifth_finger_of_foot_L"
- },
- {
-  "source": "Proximal phalanx of fifth finger of foot.r",
-  "node": "Proximal_phalanx_of_fifth_finger_of_foot_R"
  },
  {
   "source": "Middle phalanx of second finger of foot.l",
@@ -768,44 +752,28 @@
   "node": "Middle_phalanx_of_second_finger_of_foot_R"
  },
  {
-  "source": "Middle phalanx of third finger of foot.l",
-  "node": "Middle_phalanx_of_third_finger_of_foot_L"
- },
- {
-  "source": "Middle phalanx of third finger of foot.r",
-  "node": "Middle_phalanx_of_third_finger_of_foot_R"
- },
- {
-  "source": "Middle phalanx of fourth finger of foot.l",
-  "node": "Middle_phalanx_of_fourth_finger_of_foot_L"
- },
- {
-  "source": "Middle phalanx of fourth finger of foot.r",
-  "node": "Middle_phalanx_of_fourth_finger_of_foot_R"
- },
- {
-  "source": "Middle phalanx of fifth finger of foot.l",
-  "node": "Middle_phalanx_of_fifth_finger_of_foot_L"
- },
- {
-  "source": "Middle phalanx of fifth finger of foot.r",
-  "node": "Middle_phalanx_of_fifth_finger_of_foot_R"
- },
- {
-  "source": "Distal phalanx of first finger of foot.l",
-  "node": "Distal_phalanx_of_first_finger_of_foot_L"
- },
- {
-  "source": "Distal phalanx of first finger of foot.r",
-  "node": "Distal_phalanx_of_first_finger_of_foot_R"
- },
- {
   "source": "Distal phalanx of second finger of foot.l",
   "node": "Distal_phalanx_of_second_finger_of_foot_L"
  },
  {
   "source": "Distal phalanx of second finger of foot.r",
   "node": "Distal_phalanx_of_second_finger_of_foot_R"
+ },
+ {
+  "source": "Proximal phalanx of third finger of foot.l",
+  "node": "Proximal_phalanx_of_third_finger_of_foot_L"
+ },
+ {
+  "source": "Proximal phalanx of third finger of foot.r",
+  "node": "Proximal_phalanx_of_third_finger_of_foot_R"
+ },
+ {
+  "source": "Middle phalanx of third finger of foot.l",
+  "node": "Middle_phalanx_of_third_finger_of_foot_L"
+ },
+ {
+  "source": "Middle phalanx of third finger of foot.r",
+  "node": "Middle_phalanx_of_third_finger_of_foot_R"
  },
  {
   "source": "Distal phalanx of third finger of foot.l",
@@ -816,12 +784,44 @@
   "node": "Distal_phalanx_of_third_finger_of_foot_R"
  },
  {
+  "source": "Proximal phalanx of fourth finger of foot.l",
+  "node": "Proximal_phalanx_of_fourth_finger_of_foot_L"
+ },
+ {
+  "source": "Proximal phalanx of fourth finger of foot.r",
+  "node": "Proximal_phalanx_of_fourth_finger_of_foot_R"
+ },
+ {
+  "source": "Middle phalanx of fourth finger of foot.l",
+  "node": "Middle_phalanx_of_fourth_finger_of_foot_L"
+ },
+ {
+  "source": "Middle phalanx of fourth finger of foot.r",
+  "node": "Middle_phalanx_of_fourth_finger_of_foot_R"
+ },
+ {
   "source": "Distal phalanx of fourth finger of foot.l",
   "node": "Distal_phalanx_of_fourth_finger_of_foot_L"
  },
  {
   "source": "Distal phalanx of fourth finger of foot.r",
   "node": "Distal_phalanx_of_fourth_finger_of_foot_R"
+ },
+ {
+  "source": "Proximal phalanx of fifth finger of foot.l",
+  "node": "Proximal_phalanx_of_fifth_finger_of_foot_L"
+ },
+ {
+  "source": "Proximal phalanx of fifth finger of foot.r",
+  "node": "Proximal_phalanx_of_fifth_finger_of_foot_R"
+ },
+ {
+  "source": "Middle phalanx of fifth finger of foot.l",
+  "node": "Middle_phalanx_of_fifth_finger_of_foot_L"
+ },
+ {
+  "source": "Middle phalanx of fifth finger of foot.r",
+  "node": "Middle_phalanx_of_fifth_finger_of_foot_R"
  },
  {
   "source": "Distal phalanx of fifth finger of foot.l",

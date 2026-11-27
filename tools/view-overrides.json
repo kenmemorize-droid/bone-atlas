@@ -1,0 +1,56 @@
+{
+ "parietal-bone": {
+  "dir": [
+   1,
+   0.1,
+   -0.5
+  ],
+  "from": "sideBack",
+  "tappable": 0.85
+ },
+ "occipital-bone": {
+  "dir": [
+   0.35,
+   0.1,
+   -1
+  ],
+  "from": "back",
+  "tappable": 0.93
+ },
+ "temporal-bone": {
+  "dir": [
+   1,
+   0.1,
+   0.25
+  ],
+  "from": "side",
+  "tappable": 0.93
+ },
+ "lacrimal-bone": {
+  "dir": [
+   1,
+   0.1,
+   0.25
+  ],
+  "from": "side",
+  "tappable": 0.55
+ },
+ "sphenoid-bone": {
+  "dir": [
+   -1,
+   0.1,
+   0.3
+  ],
+  "from": "inner",
+  "tappable": 0.37
+ },
+ "hyoid-bone": {
+  "dir": [
+   1,
+   0.1,
+   -0.5
+  ],
+  "from": "sideBack",
+  "tappable": 0.98
+ }
+}

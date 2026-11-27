@@ -1,367 +1,478 @@
 // tools/build-manifest.mjs
-// Source of truth for the bone list. Writes:
-//   data/bones.json           the runtime manifest (206 entries, teaching order)
+// Source of truth for the bone list, the child-friendly text and the 60-day roadmap. Writes:
+//   data/bones.json           the runtime manifest
 //   tools/mesh-sources.json   Z-Anatomy object name -> glTF node name, read by export_skeleton.py
 //
 // Run from the project root:  node tools/build-manifest.mjs
-import { writeFileSync } from 'node:fs';
+//
+// An ITEM is one thing a child learns: a bone name. A left and right pair is one item with two
+// bones. There are 120 items for the 206 bones. Items are listed below in teaching order, two
+// per day, so their order IS the roadmap.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const regions = [
   { id: 'head-neck', label: 'Head and neck' },
-  { id: 'spine', label: 'Spine' },
-  { id: 'thorax', label: 'Thorax' },
-  { id: 'upper-limb', label: 'Upper limb' },
-  { id: 'lower-limb', label: 'Lower limb' },
+  { id: 'spine', label: 'Backbone' },
+  { id: 'thorax', label: 'Chest' },
+  { id: 'upper-limb', label: 'Arm and hand' },
+  { id: 'lower-limb', label: 'Leg and foot' },
 ];
 
-// Each row: display name, Z-Anatomy object name(s) without the .l/.r suffix, then flags and text.
-//   paired  one entry per side (source objects are "<src>.l" and "<src>.r")
-//   core    in the smaller quiz set (60 names)
-//   deep    hidden inside other bones; selecting it turns X-ray on
+// Each row:
+//   chapter  roadmap chapter
+//   region   one of the five regions above (the counts 29/26/25/64/62 are checked at the end)
+//   area     what the lesson shows on screen instead of the whole skeleton (see `areas` below)
+//   kid      everyday name, shown first
+//   name     the real name, shown second
+//   src      Z-Anatomy object name(s) without the .l/.r suffix
+//   where    one simple sentence: where it is or what it does (also used as the quiz hint)
+//   fact     one fun fact
+//   paired / core / deep   flags
 const rows = [];
-const add = (region, name, src, opts, hint, note) =>
-  rows.push({ region, name, src: [].concat(src), paired: false, core: false, deep: false, ...opts, hint, note });
+let chapter = '';
+const add = (region, area, kid, name, src, opts, where, fact) =>
+  rows.push({ chapter, region, area, kid, name, src: [].concat(src), paired: false, core: false, deep: false, ...opts, where, fact });
 const P = { paired: true };
 const C = { core: true };
 const PC = { paired: true, core: true };
 const D = { deep: true };
 const PD = { paired: true, deep: true };
-
-// ---------------------------------------------------------------- head and neck (29)
-let R = 'head-neck';
-add(R, 'Frontal bone', 'Frontal bone', C,
-  'Forms the forehead and the roofs of the orbits.',
-  'An unpaired cranial bone that meets the two parietal bones at the coronal suture. It contains the frontal sinuses.');
-add(R, 'Parietal bone', 'Parietal bone', PC,
-  'Forms most of the roof and upper side wall of the skull.',
-  'The two parietal bones meet each other at the sagittal suture, the frontal bone at the coronal suture and the occipital bone at the lambdoid suture.');
-add(R, 'Occipital bone', 'Occipital bone', C,
-  'Forms the back and much of the base of the skull.',
-  'Contains the foramen magnum, where the brainstem continues into the spinal cord. Its occipital condyles articulate with the atlas (C1).');
-add(R, 'Temporal bone', 'Temporal bone', PC,
-  'Forms the lower side wall of the skull, around the ear.',
-  'Houses the middle and inner ear and carries the mastoid and styloid processes. Its mandibular fossa forms the temporomandibular joint with the mandible.');
-add(R, 'Sphenoid bone', 'Sphenoid bone', C,
-  'A butterfly-shaped bone in the middle of the skull base.',
-  'Articulates with every other cranial bone. Its sella turcica holds the pituitary gland.');
-add(R, 'Ethmoid bone', 'Ethmoid bone', { core: true, deep: true },
-  'A light, spongy bone between the orbits, at the roof of the nasal cavity.',
-  'Its cribriform plate transmits the olfactory nerve fibres and its perpendicular plate forms the upper part of the nasal septum. The superior and middle nasal conchae are parts of it.');
-add(R, 'Nasal bone', 'Nasal bone', PC,
-  'A small bone forming half of the bridge of the nose.',
-  'The two nasal bones meet in the midline. Each articulates with the frontal bone above and the maxilla at the side.');
-add(R, 'Lacrimal bone', 'Lacrimal bone', PC,
-  'The smallest bone of the face, at the front of the inner wall of the orbit.',
-  'With the maxilla it forms the fossa for the lacrimal sac, from which tears drain toward the nasal cavity.');
-add(R, 'Zygomatic bone', 'Zygomatic bone', PC,
-  'The cheekbone.',
-  'Forms the prominence of the cheek and part of the lateral wall and floor of the orbit. It joins the zygomatic process of the temporal bone to form the zygomatic arch.');
-add(R, 'Maxilla', 'Maxilla', PC,
-  'The upper jaw bone; it holds the upper teeth.',
-  'The two maxillae form the upper jaw, most of the hard palate and part of the floor of each orbit. Each contains a maxillary sinus.');
-add(R, 'Palatine bone', 'Palatine bone', PD,
-  'An L-shaped bone forming the back of the hard palate.',
-  'Its horizontal plate forms the posterior part of the hard palate and its perpendicular plate forms part of the lateral wall of the nasal cavity.');
-add(R, 'Inferior nasal concha', 'Inferior nasal concha bone', PD,
-  'A scroll-shaped bone on the lateral wall of the nasal cavity.',
-  'A separate bone, unlike the superior and middle conchae, which are parts of the ethmoid. It increases the surface area of the nasal cavity.');
-add(R, 'Vomer', 'Vomer', D,
-  'A thin, plough-shaped bone in the midline of the nasal cavity.',
-  'Forms the lower and back part of the nasal septum, below the perpendicular plate of the ethmoid.');
-add(R, 'Mandible', 'Mandible', C,
-  'The lower jaw bone; it holds the lower teeth.',
-  'The largest and strongest bone of the face. Its condylar processes articulate with the temporal bones at the temporomandibular joints.');
-add(R, 'Malleus', 'Malleus', PD,
-  'The hammer-shaped ossicle of the middle ear, attached to the eardrum.',
-  'The most lateral of the three auditory ossicles. Its handle is attached to the tympanic membrane and its head articulates with the incus.');
-add(R, 'Incus', 'Incus', PD,
-  'The anvil-shaped ossicle, the middle one of the three.',
-  'Lies between the malleus and the stapes and passes vibrations from one to the other.');
-add(R, 'Stapes', 'Stapes', PD,
-  'The stirrup-shaped ossicle; the smallest bone in the body.',
-  'Its base (footplate) sits in the oval window and passes vibrations to the inner ear.');
-add(R, 'Hyoid bone', 'Hyoid bone', C,
-  'A U-shaped bone in the front of the neck, between the mandible and the larynx.',
-  'It does not articulate with any other bone: it is suspended by muscles and ligaments and supports the tongue and larynx.');
-
-// ---------------------------------------------------------------- spine (26)
-R = 'spine';
-add(R, 'Atlas (C1)', 'Atlas (C1)', C,
-  'The first cervical vertebra: a ring with no body.',
-  'Supports the skull at the atlanto-occipital joints, where nodding takes place. It has no vertebral body and no spinous process.');
-add(R, 'Axis (C2)', 'Axis (C2)', C,
-  'The second cervical vertebra, with a peg that points upward.',
-  'Its dens (odontoid process) projects up into the ring of the atlas and is the pivot around which the atlas and head rotate.');
-add(R, 'C3 vertebra', 'Vertebra C3', {},
-  'The third cervical vertebra, just below the axis.',
-  'The highest typical cervical vertebra, with a small body, a short bifid spinous process and a foramen in each transverse process. It lies at about the level of the hyoid bone.');
-add(R, 'C4 vertebra', 'Vertebra C4', {},
-  'The fourth cervical vertebra, in the middle of the neck.',
-  'A typical cervical vertebra. The foramina in its transverse processes transmit the vertebral arteries.');
-add(R, 'C5 vertebra', 'Vertebra C5', {},
-  'The fifth cervical vertebra.',
-  'A typical cervical vertebra: small body, large triangular vertebral foramen and a short bifid spinous process.');
-add(R, 'C6 vertebra', 'Vertebra C6', {},
-  'The sixth cervical vertebra, second from the bottom of the neck.',
-  'The anterior tubercle of its transverse process is the carotid tubercle. The cricoid cartilage lies at about this level.');
-add(R, 'C7 vertebra', 'Vertebra C7', C,
-  'The lowest cervical vertebra, whose spinous process can be felt at the base of the neck.',
-  'Called the vertebra prominens because of its long spinous process, which is not bifid. The vertebral artery usually does not pass through its transverse foramina.');
-const thoracic = [
-  ['Has a complete facet for the head of the first rib and a demifacet for the second. Thoracic vertebrae are recognised by their costal facets.', true],
-  ['A typical thoracic vertebra: heart-shaped body, demifacets for the heads of two ribs on each side and a long spinous process that slopes downward.', false],
-  ['A typical thoracic vertebra. Its spinous process lies at about the level of the root of the spine of the scapula.', false],
-  ['A typical thoracic vertebra. The sternal angle lies at the level of the disc between T4 and T5.', false],
-  ['A typical thoracic vertebra. Its spinous process slopes steeply downward and overlaps the vertebra below.', false],
-  ['A typical thoracic vertebra. Each transverse process carries a facet for the tubercle of the rib of the same number.', false],
-  ['A typical thoracic vertebra. The inferior angle of the scapula lies at about this level.', false],
-  ['A typical thoracic vertebra. The inferior vena cava passes through the diaphragm at about this level.', false],
-  ['A typical thoracic vertebra. The joint between the body of the sternum and the xiphoid process lies at about this level.', false],
-  ['The oesophagus passes through the diaphragm at about this level.', false],
-  ['Has a single complete costal facet on each side, for the head of the eleventh rib, and no facets on its transverse processes.', false],
-  ['A transitional vertebra: its upper articular processes are thoracic in type and its lower ones lumbar in type. The aorta passes through the diaphragm at about this level.', true],
-];
 const ordinal = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+const nth = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th'];
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
-thoracic.forEach(([note, core], i) =>
-  add(R, `T${i + 1} vertebra`, `Vertebra T${i + 1}`, { core },
-    `The ${ordinal[i]} thoracic vertebra; the ${ordinal[i]} pair of ribs attaches to it.`, note));
-const lumbar = [
-  ['Lumbar vertebrae have large kidney-shaped bodies and no costal facets. In adults the spinal cord usually ends at about the level of L1 to L2.', true],
-  ['A typical lumbar vertebra: massive body, short thick spinous process and long thin transverse processes.', false],
-  ['The middle lumbar vertebra. Its transverse processes are usually the longest of the lumbar series.', false],
-  ['The highest points of the iliac crests lie at about this level, a landmark used for lumbar puncture. The aorta divides into the common iliac arteries in front of it.', false],
-  ['The largest movable vertebra. Its wedge-shaped body meets the sacrum at the lumbosacral joint.', true],
-];
-const lumbarHint = [
-  'The first lumbar vertebra, just below the last vertebra that carries ribs.',
-  'The second lumbar vertebra.',
-  'The third lumbar vertebra, in the middle of the lower back.',
-  'The fourth lumbar vertebra, second from the bottom of the lumbar spine.',
-  'The lowest lumbar vertebra, resting on the sacrum.',
-];
-lumbar.forEach(([note, core], i) =>
-  add(R, `L${i + 1} vertebra`, `Vertebra L${i + 1}`, { core }, lumbarHint[i], note));
-add(R, 'Sacrum', 'Sacrum', C,
-  'A triangular bone at the base of the spine, wedged between the two hip bones.',
-  'Formed by the fusion of five sacral vertebrae. It articulates with the hip bones at the sacroiliac joints.');
-add(R, 'Coccyx', 'Coccyx', C,
-  'The tailbone.',
-  'Usually formed from four small fused coccygeal vertebrae. It articulates with the apex of the sacrum.');
 
-// ---------------------------------------------------------------- thorax (25)
-R = 'thorax';
-add(R, 'Sternum', ['Manubrium of sternum', 'Body of sternum', 'Xiphoid process'], C,
-  'The breastbone.',
-  'Has three parts: manubrium, body and xiphoid process. The manubrium and body meet at the sternal angle, level with the second costal cartilages.');
-const ribs = [
-  ['The highest, shortest and most sharply curved rib.',
-    'Broad and flat; the subclavian vessels cross its upper surface. A true rib: its costal cartilage attaches directly to the manubrium of the sternum.', true],
-  ['The rib that reaches the sternum at the sternal angle.',
-    'A true rib. Because its costal cartilage joins the sternum at the sternal angle, it is the usual starting point for counting ribs.', true],
-  ['The third rib from the top.',
-    'A true rib: its costal cartilage attaches directly to the sternum. A typical rib, with a head, neck, tubercle and body.', false],
-  ['The fourth rib from the top.',
-    'A true rib. Its head articulates with the bodies of T3 and T4 and its tubercle with the transverse process of T4.', false],
-  ['The fifth rib from the top.',
-    'A true rib. The costal groove along the lower inner border of the body shelters the intercostal vessels and nerve.', false],
-  ['The sixth rib from the top.',
-    'A true rib. Its costal cartilage attaches directly to the body of the sternum.', false],
-  ['The lowest rib whose cartilage reaches the sternum directly.',
-    'The last of the true ribs, and usually one of the longest ribs.', false],
-  ['The eighth rib; the first one that does not reach the sternum directly.',
-    'The first false rib: its costal cartilage joins the cartilage of the rib above instead of the sternum.', false],
-  ['The ninth rib from the top.',
-    'A false rib. Its costal cartilage joins the cartilage above and helps to form the costal margin.', false],
-  ['The tenth rib; the lowest rib joined to the costal margin.',
-    'A false rib. Its head usually articulates with T10 only.', false],
-  ['The upper of the two floating ribs.',
-    'A floating rib: its front end is free in the muscles of the abdominal wall. It has no neck or tubercle.', false],
-  ['The lowest rib, usually the shortest.',
-    'A floating rib that articulates only with T12. It lies behind the upper part of the kidney.', true],
-];
-ribs.forEach(([hint, note, core], i) =>
-  add(R, `${cap(ordinal[i])} rib`, `${cap(ordinal[i])} rib`, { paired: true, core }, hint, note));
+// ================================================================ Chapter 1: Head (18 items, days 1-9)
+chapter = 'head';
+let R = 'head-neck';
+add(R, 'head', 'Forehead bone', 'Frontal bone', 'Frontal bone', C,
+  'It is the hard part of your forehead, above your eyes.',
+  'It works like a helmet for the front of your brain.');
+add(R, 'head', 'Lower jaw bone', 'Mandible', 'Mandible', C,
+  'It holds your bottom teeth and moves when you chew and talk.',
+  'It is the only skull bone that moves when you chew.');
+add(R, 'head', 'Top skull bone', 'Parietal bone', 'Parietal bone', PC,
+  'Two of these make the top and sides of your head.',
+  'They meet in a zigzag line that runs along the top of your head.');
+add(R, 'head', 'Back-of-head bone', 'Occipital bone', 'Occipital bone', C,
+  'It is the back of your head, the part that rests on your pillow.',
+  'It has a big hole in it, so your brain can join your spinal cord.');
+add(R, 'head', 'Side-of-head bone', 'Temporal bone', 'Temporal bone', PC,
+  'It is on the side of your head, around your ear.',
+  'The tiniest bones in your body hide inside it.');
+add(R, 'head', 'Cheekbone', 'Zygomatic bone', 'Zygomatic bone', PC,
+  'It is the bump under the outer corner of your eye.',
+  'Press gently on your cheek below your eye and you can feel it.');
+add(R, 'head', 'Upper jaw bone', 'Maxilla', 'Maxilla', PC,
+  'It holds your top teeth.',
+  'It also makes most of the roof of your mouth and the floor under each eye.');
+add(R, 'head', 'Nose bridge bone', 'Nasal bone', 'Nasal bone', PC,
+  'Two of these small bones make the hard top part of your nose.',
+  'Only the top of your nose is bone. The bendy tip is made of cartilage.');
+add(R, 'head', 'Tear bone', 'Lacrimal bone', 'Lacrimal bone', PC,
+  'It is a tiny bone in the inner corner of your eye socket.',
+  'It is about as big as a little fingernail, and your tears drain past it.');
+add(R, 'head', 'Butterfly bone', 'Sphenoid bone', 'Sphenoid bone', C,
+  'It sits deep in the middle of your skull, behind your eyes.',
+  'It is shaped like a butterfly with its wings spread out.');
+add(R, 'head', 'Sieve bone', 'Ethmoid bone', 'Ethmoid bone', { core: true, deep: true },
+  'It hides between your eyes, at the top of the inside of your nose.',
+  'It is full of tiny holes. The nerves that let you smell pass through them.');
+add(R, 'head', 'Nose wall bone', 'Vomer', 'Vomer', D,
+  'It stands in the middle of the inside of your nose and helps split it into two sides.',
+  'Its name means "plough", because it is shaped like the blade of a plough.');
+add(R, 'head', 'Palate bone', 'Palatine bone', 'Palatine bone', PD,
+  'It makes the back part of the roof of your mouth.',
+  'It is shaped like the letter L.');
+add(R, 'head', 'Nose shell bone', 'Inferior nasal concha', 'Inferior nasal concha bone', PD,
+  'It curls like a scroll on the inside wall of your nose.',
+  'It helps to warm and wet the air you breathe in.');
+add(R, 'ear', 'Hammer bone', 'Malleus', 'Malleus', PD,
+  'It is inside your ear, touching your eardrum.',
+  'When sound shakes your eardrum, this tiny hammer moves too.');
+add(R, 'ear', 'Anvil bone', 'Incus', 'Incus', PD,
+  'It is inside your ear, between the hammer bone and the stirrup bone.',
+  'It passes sound along like a tiny bridge.');
+add(R, 'ear', 'Stirrup bone', 'Stapes', 'Stapes', PD,
+  'It is inside your ear, the last of the three tiny ear bones.',
+  'It is the smallest bone in your body, about as small as a grain of rice.');
+add(R, 'head', 'Tongue bone', 'Hyoid bone', 'Hyoid bone', C,
+  'It sits in the front of your neck, under your chin.',
+  'It does not touch any other bone. Muscles hold it in place.');
 
-// ---------------------------------------------------------------- upper limb (64)
+// ================================================================ Chapter 2: Arm and hand (32 items, days 10-25)
+chapter = 'arm';
 R = 'upper-limb';
-add(R, 'Clavicle', 'Clavicle', PC,
-  'The collarbone.',
-  'An S-shaped bone that is the only bony link between the upper limb and the trunk. It articulates with the sternum medially and the acromion of the scapula laterally.');
-add(R, 'Scapula', 'Scapula', PC,
-  'The shoulder blade.',
-  'A flat triangular bone on the back of the thorax. Its glenoid cavity articulates with the head of the humerus and its acromion with the clavicle.');
-add(R, 'Humerus', 'Humerus', PC,
-  'The bone of the upper arm.',
-  'Articulates with the scapula at the shoulder and with the radius and ulna at the elbow.');
-add(R, 'Radius', 'Radius', PC,
-  'The forearm bone on the thumb side.',
-  'Its head rotates against the capitulum of the humerus and the ulna, which allows pronation and supination. Its lower end forms most of the wrist joint.');
-add(R, 'Ulna', 'Ulna', PC,
-  'The forearm bone on the little-finger side.',
-  'Its olecranon forms the point of the elbow and its trochlear notch grips the trochlea of the humerus.');
-add(R, 'Scaphoid', 'Scaphoid bone', PC,
-  'The boat-shaped carpal in the proximal row, on the thumb side.',
-  'The most commonly fractured carpal bone. It lies in the floor of the anatomical snuffbox and articulates with the radius.');
-add(R, 'Lunate', 'Lunate bone', PC,
-  'The moon-shaped carpal in the middle of the proximal row.',
-  'Articulates with the radius, between the scaphoid and the triquetrum. It is the most commonly dislocated carpal bone.');
-add(R, 'Triquetrum', 'Triquetrum bone', PC,
-  'The three-cornered carpal in the proximal row, on the little-finger side.',
-  'Lies between the lunate and the hamate and carries the pisiform on its palmar surface.');
-add(R, 'Pisiform', 'Pisiform bone', PC,
-  'The pea-shaped carpal that sits on the palmar side of the triquetrum.',
-  'A sesamoid bone in the tendon of flexor carpi ulnaris. It can be felt at the base of the palm on the little-finger side.');
-add(R, 'Trapezium', 'Trapezium bone', PC,
-  'The carpal in the distal row at the base of the thumb.',
-  'Forms a saddle joint with the first metacarpal, which gives the thumb its wide range of movement.');
-add(R, 'Trapezoid', 'Trapezoid bone', PC,
-  'The smallest carpal of the distal row, at the base of the index finger.',
-  'A wedge-shaped bone between the trapezium and the capitate. It articulates with the second metacarpal.');
-add(R, 'Capitate', 'Capitate bone', PC,
-  'The largest carpal, in the centre of the wrist.',
-  'Its rounded head fits into the hollow formed by the scaphoid and lunate. It articulates mainly with the third metacarpal.');
-add(R, 'Hamate', 'Hamate bone', PC,
-  'The carpal in the distal row on the little-finger side, with a hook.',
-  'Its hook projects into the palm and gives attachment to the flexor retinaculum. It articulates with the fourth and fifth metacarpals.');
-const metacarpals = [
-  ['thumb', 'The shortest and most mobile metacarpal. Its base forms a saddle joint with the trapezium.'],
-  ['index finger', 'Usually the longest metacarpal. Its base articulates mainly with the trapezoid.'],
-  ['middle finger', 'Its base articulates with the capitate and carries a styloid process on its dorsal, thumb side.'],
-  ['ring finger', 'Its base articulates with the capitate and the hamate.'],
-  ['little finger', 'Its base articulates with the hamate. Its neck is a common fracture site.'],
+add(R, 'arm', 'Collarbone', 'Clavicle', 'Clavicle', PC,
+  'It runs from your breastbone to your shoulder. You can feel it below your neck.',
+  'It is the only bone that joins your arm to the middle of your skeleton.');
+add(R, 'arm', 'Shoulder blade', 'Scapula', 'Scapula', PC,
+  'It is the flat, triangle-shaped bone on your upper back.',
+  'It slides over your ribs when you lift your arm.');
+add(R, 'arm', 'Upper arm bone', 'Humerus', 'Humerus', PC,
+  'It runs from your shoulder to your elbow.',
+  'The tingle of your "funny bone" is not a bone at all. It is a nerve that passes the end of this bone.');
+add(R, 'arm', 'Forearm bone, thumb side', 'Radius', 'Radius', PC,
+  'It is in your forearm, on the same side as your thumb.',
+  'It rolls over the other forearm bone when you turn your hand over.');
+add(R, 'arm', 'Forearm bone, little-finger side', 'Ulna', 'Ulna', PC,
+  'It is in your forearm, on the same side as your little finger.',
+  'The pointy tip of your elbow is the end of this bone.');
+add(R, 'hand', 'Boat-shaped wrist bone', 'Scaphoid', 'Scaphoid bone', PC,
+  'It is in your wrist, just below your thumb.',
+  'Its name means "boat-shaped". It is the wrist bone that people break most often.');
+add(R, 'hand', 'Moon-shaped wrist bone', 'Lunate', 'Lunate bone', PC,
+  'It is in the middle of your wrist, next to the boat-shaped bone.',
+  'Its name comes from "luna", the Latin word for moon, because it looks like a crescent moon.');
+add(R, 'hand', 'Three-cornered wrist bone', 'Triquetrum', 'Triquetrum bone', PC,
+  'It is in your wrist, on the little-finger side.',
+  'Its name means "three-cornered". It looks a bit like a tiny pyramid.');
+add(R, 'hand', 'Pea-shaped wrist bone', 'Pisiform', 'Pisiform bone', PC,
+  'It sits on the three-cornered bone, at the bottom of your palm on the little-finger side.',
+  'Its name means "pea-shaped", and it is about the size of a pea.');
+add(R, 'hand', 'Thumb-base wrist bone', 'Trapezium', 'Trapezium bone', PC,
+  'It is in your wrist, right at the base of your thumb.',
+  'It makes a saddle-shaped joint with your thumb. That is why your thumb can move in so many ways.');
+add(R, 'hand', 'Wedge-shaped wrist bone', 'Trapezoid', 'Trapezoid bone', PC,
+  'It is in your wrist, at the base of your pointer finger.',
+  'It is the smallest wrist bone in its row.');
+add(R, 'hand', 'Biggest wrist bone', 'Capitate', 'Capitate bone', PC,
+  'It is right in the middle of your wrist.',
+  'It is the biggest of the 8 bones in your wrist.');
+add(R, 'hand', 'Hooked wrist bone', 'Hamate', 'Hamate bone', PC,
+  'It is in your wrist, at the base of your ring finger and little finger.',
+  'It has a little hook that sticks out towards your palm.');
+const fingers = ['thumb', 'pointer finger', 'middle finger', 'ring finger', 'little finger'];
+const realFingers = ['thumb', 'index finger', 'middle finger', 'ring finger', 'little finger'];
+const palmFacts = [
+  'It is the shortest palm bone, and the one that can move the most.',
+  'It is usually the longest palm bone.',
+  'Make a fist. Your knuckles are the round ends of your palm bones!',
+  'You have 5 palm bones in each hand, one for each finger and one for your thumb.',
+  'It can bend forward a little, which helps you cup your hand to hold water.',
 ];
-metacarpals.forEach(([digit, note], i) =>
-  add(R, `${cap(ordinal[i])} metacarpal`, `${cap(ordinal[i])} metacarpal bone`, PC,
-    `The bone of the palm that leads to the ${digit}.`, note));
-const fingers = ['thumb', 'index finger', 'middle finger', 'ring finger', 'little finger'];
 fingers.forEach((digit, i) =>
-  add(R, `Proximal phalanx of ${digit}`, `Proximal phalanx of ${ordinal[i]} finger of hand`, P,
-    i === 0 ? 'The thumb bone nearest the palm.' : `The bone of the ${digit} nearest the palm.`,
-    i === 0
-      ? 'The thumb has only two phalanges, proximal and distal. This one articulates with the head of the first metacarpal.'
-      : `Its base articulates with the head of the ${ordinal[i]} metacarpal at the metacarpophalangeal joint, the knuckle.`));
-fingers.forEach((digit, i) => {
-  if (i === 0) return;                       // the thumb has no middle phalanx
-  add(R, `Middle phalanx of ${digit}`, `Middle phalanx of ${ordinal[i]} finger of hand`, P,
-    `The middle of the three bones of the ${digit}.`,
-    'Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum superficialis inserts on it.');
-});
-fingers.forEach((digit, i) =>
-  add(R, `Distal phalanx of ${digit}`, `Distal phalanx of ${ordinal[i]} finger of hand`, P,
-    `The bone at the tip of the ${digit}.`,
-    i === 0
-      ? 'Its expanded tip supports the pulp of the thumb and the nail. Flexor pollicis longus inserts on its base.'
-      : 'Its expanded tip supports the pulp of the fingertip and the nail. A tendon of flexor digitorum profundus inserts on its base.'));
+  add(R, 'hand', `Palm bone of the ${digit}`, `${cap(ordinal[i])} metacarpal`, `${cap(ordinal[i])} metacarpal bone`, PC,
+    `It is inside your palm, leading to your ${digit}.`, palmFacts[i]));
+// Finger by finger: base, middle, tip. The thumb has no middle bone.
+const fingerFacts = [
+  ['Your thumb has only 2 bones. Each of your fingers has 3.',
+    null,
+    'Your thumb can touch the tip of every finger on the same hand. Try it!'],
+  ['The bumps you call knuckles are where these bones meet your palm bones.',
+    'There are no muscles inside your fingers. Muscles in your palm and forearm pull on strings called tendons to move them.',
+    'The wide, flat end of this bone holds up your fingernail.'],
+  ['Your middle finger is usually your longest finger.',
+    'Each hand has 14 finger and thumb bones.',
+    'Finger bones have a special name: phalanges. Just one of them is called a phalanx.'],
+  ['Your two hands have 54 bones altogether. That is more than a quarter of all your bones!',
+    'Bend your finger. The two creases you see are the joints at each end of this bone.',
+    'A soft pad covers this bone. It helps you feel and grip things.'],
+  ['Your little finger does a lot of work when you grip something tightly.',
+    'It is one of the smallest finger bones in your hand.',
+    'It is the smallest of your five fingertip bones.'],
+];
+const parts = [
+  ['base', 'Proximal', (d) => `It is the first bone of your ${d}, the one joined to your palm.`],
+  ['middle', 'Middle', (d) => `It is the middle bone of your ${d}.`],
+  ['tip', 'Distal', (d) => `It is the bone at the tip of your ${d}, under your nail.`],
+];
+fingers.forEach((digit, i) => parts.forEach(([part, real, where], j) => {
+  if (!fingerFacts[i][j]) return;
+  add(R, 'hand', `${cap(digit)} bone, ${part}`, `${real} phalanx of ${realFingers[i]}`,
+    `${real} phalanx of ${ordinal[i]} finger of hand`, P, where(digit), fingerFacts[i][j]);
+}));
 
-// ---------------------------------------------------------------- lower limb (62)
+// ================================================================ Chapter 3: Neck, chest and back (38 items, days 26-44)
+chapter = 'trunk';
+R = 'spine';
+add(R, 'back', 'First neck bone', 'Atlas (C1)', 'Atlas (C1)', C,
+  'It is the very top bone of your neck, right under your skull.',
+  'It is named after Atlas, a giant in old Greek stories who held up the sky. It holds up your head and lets you nod "yes".');
+add(R, 'back', 'Second neck bone', 'Axis (C2)', 'Axis (C2)', C,
+  'It is the second bone in your neck.',
+  'It has a peg that the first neck bone turns around. That is how you shake your head "no".');
+const neckFacts = [
+  'You have 7 neck bones. A giraffe has 7 too, but each of its neck bones is much longer!',
+  'Neck bones are the smallest bones in your backbone.',
+  'Each neck bone has a small hole on each side for blood vessels on their way to your brain.',
+  'Your neck bones stack up like a tower of rings, with your spinal cord safe in the middle.',
+];
+neckFacts.forEach((fact, i) =>
+  add(R, 'back', `Neck bone ${i + 3}`, `C${i + 3} vertebra`, `Vertebra C${i + 3}`, {},
+    `It is the ${nth[i + 2]} bone in your neck, counting down from your skull.`, fact));
+add(R, 'back', 'Neck bone 7', 'C7 vertebra', 'Vertebra C7', C,
+  'It is the lowest bone in your neck.',
+  'Bend your head forward and feel the bump at the back of your neck. That is this bone!');
+R = 'thorax';
+add(R, 'chest', 'Breastbone', 'Sternum', ['Manubrium of sternum', 'Body of sternum', 'Xiphoid process'], C,
+  'It is the flat bone in the middle of your chest.',
+  'It is shaped a bit like a necktie. Your ribs join onto it at the front.');
+// Rib n and upper back bone n are taught on the same day, because they join each other.
+const ribWhere = (i) => (i === 0
+  ? 'It is the top rib, tucked under your collarbone.'
+  : i === 11 ? 'It is the last rib, at the very bottom of your rib cage.'
+    : `It is the ${nth[i]} rib, counting down from the top.`);
+const ribFacts = [
+  'It is the most curved rib of all.',
+  'You have 24 ribs: 12 on the left and 12 on the right.',
+  'Your ribs make a cage around your heart and lungs to keep them safe.',
+  'Your ribs move up and out every time you breathe in.',
+  'Ribs are joined to the breastbone by bendy cartilage, so your chest can move.',
+  'You breathe more than 20,000 times a day, and your ribs move every single time.',
+  'It is the last "true rib". Ribs 1 to 7 each have their own link to the breastbone.',
+  'Ribs 8, 9 and 10 are called "false ribs". They join onto the rib above, not the breastbone.',
+  'Ribs get longer from rib 1 down to rib 7, then shorter again.',
+  'It is the last rib that is joined on at the front.',
+  'It is a "floating rib". Its front end is not joined to anything.',
+  'It is a short "floating rib". It only joins your backbone.',
+];
+const upperBackFacts = [
+  'You have 12 upper back bones, and each one holds a pair of ribs.',
+  'Your backbone is not one bone. It is a stack of 26 bones.',
+  'Between every two back bones is a squishy disc that works like a cushion.',
+  'Each upper back bone has a spike at the back that points down, like tiles on a roof.',
+  'Your spinal cord runs through a hole in the middle of each back bone.',
+  'Your upper back curves gently outward. The curves in your backbone help it work like a spring.',
+  'The bottom tip of your shoulder blade is about level with this bone.',
+  'You are a tiny bit taller in the morning than at night, because the discs between your back bones get squashed during the day.',
+  'With the ribs and breastbone, the upper back bones make a cage that protects your heart and lungs.',
+  'Astronauts grow a little taller in space, because their backbones stretch out.',
+  'Its ribs are "floating ribs". They do not reach the front of your chest.',
+  'It is the last upper back bone. Below it there are no more ribs.',
+];
+for (let i = 0; i < 12; i++) {
+  add('thorax', 'chest', `Rib ${i + 1}`, `${cap(ordinal[i])} rib`, `${cap(ordinal[i])} rib`,
+    { paired: true, core: i === 0 || i === 1 || i === 11 }, ribWhere(i), ribFacts[i]);
+  add('spine', 'chest', `Upper back bone ${i + 1}`, `T${i + 1} vertebra`, `Vertebra T${i + 1}`,
+    { core: i === 0 || i === 11 },
+    `It is in your upper back. The ${nth[i]} pair of ribs joins onto it.`, upperBackFacts[i]);
+}
+R = 'spine';
+const lowerBack = [
+  ['It is in your lower back, just below your last ribs.',
+    'Lower back bones are the biggest in your backbone, because they carry the most weight.', true],
+  ['It is the 2nd bone in your lower back.',
+    'You have 5 lower back bones.', false],
+  ['It is the middle bone of your lower back.',
+    'Your lower back bones let you bend forward to touch your toes.', false],
+  ['It is the 4th bone in your lower back.',
+    'Put your hands on your hips. The top of your hip bones is about level with this bone.', false],
+  ['It is the last bone in your lower back, sitting on top of the bone between your hips.',
+    'It carries the weight of your whole upper body.', true],
+];
+lowerBack.forEach(([where, fact, core], i) =>
+  add(R, 'back', `Lower back bone ${i + 1}`, `L${i + 1} vertebra`, `Vertebra L${i + 1}`, { core }, where, fact));
+add(R, 'hips', 'Back-of-hips bone', 'Sacrum', 'Sacrum', C,
+  'It is a triangle-shaped bone at the bottom of your backbone, between your two hip bones.',
+  'It starts as 5 separate bones that join into one as you grow up.');
+
+// ================================================================ Chapter 4: Hips, leg and foot (32 items, days 45-60)
+chapter = 'leg';
+add('spine', 'hips', 'Tailbone', 'Coccyx', 'Coccyx', C,
+  'It is the very last, tiny tip of your backbone.',
+  'It is right where a tail would be, if people had tails.');
 R = 'lower-limb';
-add(R, 'Hip bone', 'Hip bone', PC,
-  'The large bone on each side of the pelvis; it carries the socket of the hip joint.',
-  'Formed by the fusion of the ilium, ischium and pubis, which meet in the acetabulum. The two hip bones join at the pubic symphysis and articulate with the sacrum behind.');
-add(R, 'Femur', 'Femur', PC,
-  'The longest and strongest bone in the body.',
-  'Articulates with the hip bone above and the tibia and patella below.');
-add(R, 'Patella', 'Patella', PC,
-  'The kneecap.',
-  'The largest sesamoid bone, lying in the tendon of quadriceps femoris. It articulates with the patellar surface of the femur.');
-add(R, 'Tibia', 'Tibia', PC,
-  'The shin bone: the larger, weight-bearing bone of the leg.',
-  'Its condyles articulate with the femur at the knee and its medial malleolus forms the inner bump of the ankle.');
-add(R, 'Fibula', 'Fibula', PC,
-  'The slender bone on the outer side of the leg.',
-  'Bears little weight and mainly gives attachment to muscles. Its lower end, the lateral malleolus, forms the outer bump of the ankle.');
-add(R, 'Talus', 'Talus', PC,
-  'The tarsal that sits on the heel bone and forms the ankle joint with the tibia and fibula.',
-  'Passes the weight of the body from the tibia to the foot. No muscles attach to it.');
-add(R, 'Calcaneus', 'Calcaneus', PC,
-  'The heel bone.',
-  'The largest tarsal bone. The calcaneal (Achilles) tendon attaches to its posterior surface and its sustentaculum tali supports the talus.');
-add(R, 'Navicular', 'Navicular bone', PC,
-  'The boat-shaped tarsal on the inner side of the foot, in front of the talus.',
-  'Articulates with the head of the talus behind and the three cuneiforms in front. The tendon of tibialis posterior attaches mainly to its tuberosity.');
-add(R, 'Cuboid', 'Cuboid bone', PC,
-  'The cube-shaped tarsal on the outer side of the foot, in front of the heel bone.',
-  'Articulates with the fourth and fifth metatarsals. A groove on its plantar surface carries the tendon of fibularis longus.');
-add(R, 'Medial cuneiform', 'Medial cuneiform bone', PC,
-  'The largest of the three wedge-shaped tarsals, on the big-toe side.',
-  'Articulates with the navicular behind and the first metatarsal in front.');
-add(R, 'Intermediate cuneiform', 'Intermediate cuneiform bone', PC,
-  'The smallest of the three wedge-shaped tarsals, the middle one.',
-  'Articulates with the second metatarsal, whose base is set back between the medial and lateral cuneiforms.');
-add(R, 'Lateral cuneiform', 'Lateral cuneiform bone', PC,
-  'The wedge-shaped tarsal next to the cuboid.',
-  'Articulates with the third metatarsal in front and the cuboid on its lateral side.');
-const metatarsals = [
-  ['great toe', 'The shortest and thickest metatarsal. Two sesamoid bones lie beneath its head.'],
-  ['second toe', 'Usually the longest metatarsal. Its base is wedged between the cuneiforms, which makes it the least mobile.'],
-  ['third toe', 'Its base articulates with the lateral cuneiform.'],
-  ['fourth toe', 'Its base articulates mainly with the cuboid.'],
-  ['little toe', 'Its base articulates with the cuboid. The tuberosity on its base, where fibularis brevis attaches, can be felt on the outer edge of the foot.'],
+add(R, 'hips', 'Hip bone', 'Hip bone', 'Hip bone', PC,
+  'It is the big bone on each side of your hips. Put your hands on your hips to feel the top of it.',
+  'It is made of 3 bones that join into one as you grow.');
+add(R, 'leg', 'Thigh bone', 'Femur', 'Femur', PC,
+  'It runs from your hip to your knee.',
+  'It is the longest and strongest bone in your body.');
+add(R, 'leg', 'Kneecap', 'Patella', 'Patella', PC,
+  'It is the small round bone at the front of your knee.',
+  'Babies are born with soft kneecaps made of cartilage. They turn into bone later.');
+add(R, 'leg', 'Shin bone', 'Tibia', 'Tibia', PC,
+  'It is the big bone at the front of your lower leg.',
+  'It is the second longest bone in your body, and it carries most of your weight when you stand.');
+add(R, 'leg', 'Calf bone', 'Fibula', 'Fibula', PC,
+  'It is the thin bone on the outer side of your lower leg.',
+  'The bump on the outside of your ankle is the bottom end of this bone.');
+add(R, 'foot', 'Ankle bone', 'Talus', 'Talus', PC,
+  'It sits on top of your heel bone and joins your foot to your leg.',
+  'No muscles are attached to this bone. Other bones and strong bands hold it in place.');
+add(R, 'foot', 'Heel bone', 'Calcaneus', 'Calcaneus', PC,
+  'It is the bone you stand on at the back of your foot.',
+  'It is the biggest bone in your foot.');
+add(R, 'foot', 'Boat-shaped foot bone', 'Navicular', 'Navicular bone', PC,
+  'It is on the inner side of your foot, in front of the ankle bone.',
+  'Its name means "little ship". It sits at the top of the arch of your foot.');
+add(R, 'foot', 'Cube-shaped foot bone', 'Cuboid', 'Cuboid bone', PC,
+  'It is on the outer side of your foot, in front of the heel bone.',
+  'It is shaped a bit like a cube, like a dice.');
+add(R, 'foot', 'Inner wedge bone', 'Medial cuneiform', 'Medial cuneiform bone', PC,
+  'It is in the middle of your foot, behind your big toe.',
+  'It is the biggest of the three wedge bones.');
+add(R, 'foot', 'Middle wedge bone', 'Intermediate cuneiform', 'Intermediate cuneiform bone', PC,
+  'It is in the middle of your foot, behind your second toe.',
+  'It is the smallest of the three wedge bones.');
+add(R, 'foot', 'Outer wedge bone', 'Lateral cuneiform', 'Lateral cuneiform bone', PC,
+  'It is in the middle of your foot, behind your third toe.',
+  'The three wedge bones fit together like the stones of an arched bridge.');
+const toes = ['big toe', 'second toe', 'third toe', 'fourth toe', 'little toe'];
+const realToes = ['great toe', 'second toe', 'third toe', 'fourth toe', 'little toe'];
+const footFacts = [
+  'It is the shortest and thickest of the five long foot bones. Your big toe pushes you forward when you walk.',
+  'It is usually the longest of the five long foot bones.',
+  'The long foot bones help to make the arch of your foot, which works like a spring.',
+  'Each foot has 26 bones.',
+  'Feel for a bump halfway along the outer edge of your foot. That is the end of this bone.',
 ];
-metatarsals.forEach(([digit, note], i) =>
-  add(R, `${cap(ordinal[i])} metatarsal`, `${cap(ordinal[i])} metatarsal bone`, PC,
-    `The bone of the foot that leads to the ${digit}.`, note));
-const toes = metatarsals.map(([digit]) => digit);
 toes.forEach((digit, i) =>
-  add(R, `Proximal phalanx of ${digit}`, `Proximal phalanx of ${ordinal[i]} finger of foot`, P,
-    `The bone of the ${digit} nearest the sole.`,
-    i === 0
-      ? 'The great toe has only two phalanges, proximal and distal. This one articulates with the head of the first metatarsal.'
-      : `Its base articulates with the head of the ${ordinal[i]} metatarsal at the metatarsophalangeal joint.`));
-toes.forEach((digit, i) => {
-  if (i === 0) return;                       // the great toe has no middle phalanx
-  add(R, `Middle phalanx of ${digit}`, `Middle phalanx of ${ordinal[i]} finger of foot`, P,
-    `The middle of the three bones of the ${digit}.`,
-    'Lies between the proximal and distal interphalangeal joints. A tendon of flexor digitorum brevis inserts on it.');
-});
-toes.forEach((digit, i) =>
-  add(R, `Distal phalanx of ${digit}`, `Distal phalanx of ${ordinal[i]} finger of foot`, P,
-    `The bone at the tip of the ${digit}.`,
-    i === 0
-      ? 'Supports the nail of the great toe. Flexor hallucis longus and extensor hallucis longus insert on its base.'
-      : 'Supports the nail of the toe. A tendon of flexor digitorum longus inserts on its base.'));
+  add(R, 'foot', `Long foot bone of the ${digit}`, `${cap(ordinal[i])} metatarsal`, `${cap(ordinal[i])} metatarsal bone`, PC,
+    `It is in the long middle part of your foot, leading to your ${digit}.`, footFacts[i]));
+const toeFacts = [
+  ['Your big toe has only 2 bones. Each of your other toes has 3.',
+    null,
+    'Your big toe helps you balance and pushes off the ground with every step.'],
+  ['In some people the second toe is longer than the big toe.',
+    'Toe bones are much shorter than finger bones.',
+    'This bone holds up your toenail.'],
+  ['Your two feet have 52 bones altogether. That is about a quarter of all your bones!',
+    'Toe bones are called phalanges, just like finger bones.',
+    'Each foot has 14 toe bones.'],
+  ['Your toes spread out a little when you stand, to help you balance.',
+    'Your toes help you grip the ground when you walk barefoot.',
+    'Toes can be counted from 1 to 5, starting with the big toe.'],
+  ['Your little toe helps to keep you steady when you stand and walk.',
+    'In some people, the last two bones of the little toe are joined into one.',
+    'It is one of the tiniest bones in your foot.'],
+];
+const toeParts = [
+  ['base', 'Proximal', (d) => `It is the first bone of your ${d}, the one joined to your foot.`],
+  ['middle', 'Middle', (d) => `It is the middle bone of your ${d}.`],
+  ['tip', 'Distal', (d) => `It is the bone at the tip of your ${d}, under your nail.`],
+];
+toes.forEach((digit, i) => toeParts.forEach(([part, real, where], j) => {
+  if (!toeFacts[i][j]) return;
+  add(R, 'foot', `${cap(digit)} bone, ${part}`, `${real} phalanx of ${realToes[i]}`,
+    `${real} phalanx of ${ordinal[i]} finger of foot`, P, where(digit), toeFacts[i][j]);
+}));
 
-// ---------------------------------------------------------------- expand and write
+// ---------------------------------------------------------------- expand
 const slug = (s) => s.toLowerCase().replace(/[()]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // glTF node name: letters, digits and underscores only, so three.js leaves it unchanged.
 const nodeName = (src, sfx) => src.replace(/[()]/g, '').replace(/[^A-Za-z0-9]+/g, '_') + (sfx ? `_${sfx}` : '');
 
 const bones = [];
+const items = [];
 const sources = [];
 for (const r of rows) {
+  const itemId = slug(r.name);
   const sides = r.paired ? [['left', 'l'], ['right', 'r']] : [['midline', '']];
+  const ids = [];
   for (const [side, sfx] of sides) {
     const meshes = r.src.map((s) => {
       const node = nodeName(s, sfx.toUpperCase());
       sources.push({ source: sfx ? `${s}.${sfx}` : s, node });
       return node;
     });
-    bones.push({
-      id: slug(r.name) + (sfx ? `-${sfx}` : ''),
-      name: r.name, side, region: r.region, meshes,
-      core: r.core, deep: r.deep, hint: r.hint, note: r.note,
-    });
+    const id = itemId + (sfx ? `-${sfx}` : '');
+    ids.push(id);
+    bones.push({ id, item: itemId, name: r.name, kid: r.kid, side, region: r.region, meshes, deep: r.deep });
   }
+  items.push({
+    id: itemId, kid: r.kid, name: r.name, region: r.region, area: r.area, chapter: r.chapter,
+    bones: ids, core: r.core, deep: r.deep, where: r.where, fact: r.fact,
+  });
 }
 
-// Sanity checks: the counts in the tutorial's table, and no duplicates.
+// ---------------------------------------------------------------- areas
+// What a lesson shows instead of the whole skeleton.
+//   show     bones that stay visible
+//   frame    bones the camera fits when it shows the whole area
+//   dir      direction the camera looks from (x: the body's left, y: up, z: front)
+//   oneSide  true: only the left limb is shown, so a pair is taught on one side
+const idsWhere = (test) => bones.filter(test).map((b) => b.id);
+const isLeft = (b) => b.side === 'left';
+const handNames = /Scaphoid|Lunate|Triquetrum|Pisiform|Trapezium|Trapezoid|Capitate|Hamate|metacarpal|phalanx/;
+const footNames = /Talus|Calcaneus|Navicular|Cuboid|cuneiform|metatarsal|phalanx/;
+const pelvis = ['hip-bone-l', 'hip-bone-r', 'sacrum', 'coccyx'];
+const areas = [
+  { id: 'head', label: 'Head', dir: [0.35, 0.1, 1], oneSide: false,
+    show: idsWhere((b) => b.region === 'head-neck') },
+  { id: 'ear', label: 'Inside the ear', dir: [1, 0.15, 0.5], oneSide: true,
+    show: idsWhere((b) => b.region === 'head-neck'),
+    frame: ['malleus-l', 'incus-l', 'stapes-l'] },
+  { id: 'back', label: 'Backbone', dir: [0.9, 0.1, 0.5], oneSide: false,
+    show: idsWhere((b) => b.region === 'spine') },
+  { id: 'chest', label: 'Chest', dir: [0.45, 0.15, 1], oneSide: false,
+    show: idsWhere((b) => b.region === 'thorax' || b.region === 'spine'),
+    frame: idsWhere((b) => b.region === 'thorax') },
+  { id: 'hips', label: 'Hips', dir: [0.3, 0.25, 1], oneSide: false,
+    show: [...pelvis, 'l1-vertebra', 'l2-vertebra', 'l3-vertebra', 'l4-vertebra', 'l5-vertebra', 'femur-l', 'femur-r'],
+    frame: pelvis },
+  { id: 'arm', label: 'Arm', dir: [0.5, 0.1, 1], oneSide: true,
+    show: idsWhere((b) => b.region === 'upper-limb' && isLeft(b)) },
+  { id: 'hand', label: 'Hand', dir: [0, 0.05, 1], oneSide: true,
+    show: idsWhere((b) => b.region === 'upper-limb' && isLeft(b) && (handNames.test(b.name) || /Radius|Ulna/.test(b.name))),
+    frame: idsWhere((b) => b.region === 'upper-limb' && isLeft(b) && handNames.test(b.name)) },
+  { id: 'leg', label: 'Leg', dir: [0.4, 0.1, 1], oneSide: true,
+    show: idsWhere((b) => b.region === 'lower-limb' && isLeft(b)) },
+  { id: 'foot', label: 'Foot', dir: [0.55, 0.8, 0.75], oneSide: true,
+    show: idsWhere((b) => b.region === 'lower-limb' && isLeft(b) && (footNames.test(b.name) || /Tibia|Fibula/.test(b.name))),
+    frame: idsWhere((b) => b.region === 'lower-limb' && isLeft(b) && footNames.test(b.name)) },
+];
+for (const a of areas) a.frame ??= a.show;
+
+// ---------------------------------------------------------------- viewing directions
+// Some bones cannot be seen from their area's usual side (the back-of-head bone from the front,
+// for one). tools/view-overrides.json lists a better direction for those. It is measured in a
+// browser against the real model: for each bone, the share of its surface that can be tapped
+// from each of nine directions. `hard` marks bones that are hard to tap from every side; lessons
+// ask about those with "which bone is glowing?" only.
+const overridesUrl = new URL('./view-overrides.json', import.meta.url);
+const overrides = existsSync(overridesUrl) ? JSON.parse(readFileSync(overridesUrl)) : {};
+for (const it of items) {
+  const o = overrides[it.id];
+  if (o?.dir) it.dir = o.dir;
+  if (o?.hard) it.hard = true;
+  // The upper back bones sit behind the ribs and breastbone: always show them from behind.
+  if (/^t\d+-vertebra$/.test(it.id)) it.dir = [0.45, 0.15, -1];
+}
+
+// ---------------------------------------------------------------- roadmap
+const PER_DAY = 2;
+const lessons = [];
+for (let i = 0; i < items.length; i += PER_DAY) lessons.push(items.slice(i, i + PER_DAY).map((it) => it.id));
+const chapterLabels = { head: 'Head', arm: 'Arm and hand', trunk: 'Neck, chest and back', leg: 'Hips, leg and foot' };
+const chapters = Object.entries(chapterLabels).map(([id, label]) => {
+  const days = lessons.map((l, i) => (items.find((it) => it.id === l[0]).chapter === id ? i : -1)).filter((i) => i >= 0);
+  return { id, label, from: days[0], to: days[days.length - 1] };
+});
+
+// ---------------------------------------------------------------- checks
+const fail = (msg) => { throw new Error(msg); };
 const expect = { 'head-neck': 29, spine: 26, thorax: 25, 'upper-limb': 64, 'lower-limb': 62 };
 for (const [id, n] of Object.entries(expect)) {
   const got = bones.filter((b) => b.region === id).length;
-  if (got !== n) throw new Error(`${id}: expected ${n} bones, got ${got}`);
+  if (got !== n) fail(`${id}: expected ${n} bones, got ${got}`);
 }
-if (bones.length !== 206) throw new Error(`expected 206 bones, got ${bones.length}`);
-for (const key of ['id']) {
-  const seen = new Set();
-  for (const b of bones) { if (seen.has(b[key])) throw new Error(`duplicate ${key}: ${b[key]}`); seen.add(b[key]); }
+if (bones.length !== 206) fail(`expected 206 bones, got ${bones.length}`);
+if (items.length !== 120) fail(`expected 120 items, got ${items.length}`);
+if (lessons.length !== 60 || lessons.some((l) => l.length !== PER_DAY)) fail('expected 60 lessons of 2 items');
+const unique = (list, what) => { if (new Set(list).size !== list.length) fail(`duplicate ${what}`); };
+unique(bones.map((b) => b.id), 'bone id');
+unique(items.map((it) => it.id), 'item id');
+unique(items.map((it) => it.kid), 'everyday name');
+unique(sources.map((s) => s.node), 'node name');
+const boneIds = new Set(bones.map((b) => b.id));
+const areaById = new Map(areas.map((a) => [a.id, a]));
+for (const a of areas) for (const id of [...a.show, ...a.frame]) if (!boneIds.has(id)) fail(`area ${a.id}: unknown bone ${id}`);
+for (const it of items) {
+  const a = areaById.get(it.area) ?? fail(`${it.id}: unknown area ${it.area}`);
+  if (!it.bones.some((id) => a.show.includes(id))) fail(`${it.id} is not visible in area ${it.area}`);
+  if (lessons.flat().filter((id) => id === it.id).length !== 1) fail(`${it.id} is not taught exactly once`);
 }
-const labels = new Set(bones.map((b) => `${b.name}|${b.side}`));
-if (labels.size !== bones.length) throw new Error('duplicate display labels');
-const nodes = new Set(sources.map((s) => s.node));
-if (nodes.size !== sources.length) throw new Error('duplicate node names');
+chapters.forEach((c, i) => {
+  if (c.from !== (i ? chapters[i - 1].to + 1 : 0)) fail(`chapter ${c.id} does not start on a day boundary`);
+  for (let d = c.from; d <= c.to; d++) {
+    for (const id of lessons[d]) if (items.find((it) => it.id === id).chapter !== c.id) fail(`day ${d + 1} mixes chapters`);
+  }
+});
 
-writeFileSync(new URL('../data/bones.json', import.meta.url), JSON.stringify({ regions, bones }, null, 1) + '\n');
+writeFileSync(new URL('../data/bones.json', import.meta.url),
+  JSON.stringify({ regions, areas, chapters, lessons, items, bones }, null, 1) + '\n');
 writeFileSync(new URL('./mesh-sources.json', import.meta.url), JSON.stringify(sources, null, 1) + '\n');
-const coreNames = new Set(bones.filter((b) => b.core).map((b) => b.name));
-console.log(`${bones.length} bones, ${sources.length} meshes, core: ${bones.filter((b) => b.core).length} bones / ${coreNames.size} names`);
+console.log(`${bones.length} bones, ${items.length} items, ${lessons.length} lessons, ${sources.length} meshes, ` +
+  `core: ${items.filter((it) => it.core).length} items`);
+console.log(chapters.map((c) => `${c.label}: days ${c.from + 1}-${c.to + 1}`).join(' | '));

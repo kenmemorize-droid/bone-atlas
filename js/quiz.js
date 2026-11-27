@@ -8,13 +8,14 @@ const shuffle = (a) => {
   return a;
 };
 
-export const label = (b) => (b.side === 'midline' ? b.name : `${b.name} (${b.side})`);
+// Everyday name first. Items (a bone name, pairs together) have no side; single bones do.
+export const label = (b) => (!b.side || b.side === 'midline' ? b.kid : `${b.kid} (${b.side})`);
 
 export const buildPool = (bones, set) => (set === 'core' ? bones.filter((b) => b.core) : [...bones]);
 
 export const current = (q) => q.queue[q.i];
 
-// Multiple-choice options for "Name it": the target plus 3 bones from the same region.
+// Multiple-choice options for "Name it": the target plus 3 others from the same region.
 function optionsFor(q) {
   const target = current(q);
   const near = q.all.filter((b) => b.region === target.region && b.id !== target.id);

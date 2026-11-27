@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bone Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
   {
@@ -16,28 +19,39 @@
 </head>
 <body>
   <div id="stage"></div>
-  <div id="loading">Loading skeleton…</div>
+  <div id="loading">Getting your skeleton ready…</div>
 
-  <nav id="toolbar">
+  <!-- Home: streak, today's lesson, the 60-day map -->
+  <main id="home" hidden></main>
+
+  <!-- Lesson: a body area in 3D with one card of text -->
+  <header id="lessonbar" hidden>
+    <button id="quit" class="round" aria-label="Back to my map"></button>
+    <div id="dots" aria-hidden="true"></div>
+    <button id="lesson-view" class="small">Turn back</button>
+  </header>
+  <section id="lessoncard" hidden aria-live="polite"></section>
+
+  <!-- Free play: the whole skeleton, and a quiz -->
+  <nav id="toolbar" hidden>
+    <button id="go-home" class="round" aria-label="Back to my map"></button>
     <div id="modes">
       <button data-mode="explore" class="active">Explore</button>
-      <button data-mode="learn">Learn</button>
-      <button data-mode="test">Test</button>
+      <button data-mode="test">Quiz</button>
     </div>
-    <select id="region" aria-label="Region"></select>
+    <select id="region" aria-label="Body area"></select>
     <select id="side" aria-label="Side">
-      <option value="both">Both</option>
-      <option value="left">Left</option>
-      <option value="right">Right</option>
+      <option value="both">Both sides</option>
+      <option value="left">Left side</option>
+      <option value="right">Right side</option>
     </select>
-    <button id="xray" aria-pressed="false">X-ray</button>
-    <button id="peel" aria-pressed="false">Peel</button>
-    <button id="restore">Restore peeled</button>
-    <button id="reset">Reset view</button>
-    <input id="find" list="bone-names" placeholder="Find a bone" autocomplete="off">
+    <button id="xray" aria-pressed="false" title="See through the bones. Tap the same spot again to reach the bone behind.">X-ray</button>
+    <button id="peel" aria-pressed="false" title="Tap a bone to take it away and see what is behind it.">Peel</button>
+    <button id="restore" title="Put back the bones you peeled away.">Put back</button>
+    <button id="reset">Whole skeleton</button>
+    <input id="find" list="bone-names" placeholder="Find a bone" autocomplete="off" aria-label="Find a bone">
     <datalist id="bone-names"></datalist>
   </nav>
-
   <div id="namecard" hidden></div>
   <aside id="panel" hidden></aside>
   <footer id="credit">3D model: Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D, Database Center for Life Science.</footer>

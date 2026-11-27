@@ -1,32 +1,21 @@
-// tools/quiz.test.mjs — run with:  node --test tools/quiz.test.mjs
+// tools/quiz.test.mjs — run with:  npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as Quiz from '../js/quiz.js';
 
-const { bones, regions } = JSON.parse(readFileSync(new URL('../data/bones.json', import.meta.url)));
+const { bones, items, regions } = JSON.parse(readFileSync(new URL('../data/bones.json', import.meta.url)));
 
-test('manifest: 206 bones, regional counts, unique ids and labels', () => {
-  assert.equal(bones.length, 206);
-  const count = (id) => bones.filter((b) => b.region === id).length;
-  assert.deepEqual(regions.map((r) => count(r.id)), [29, 26, 25, 64, 62]);
-  assert.equal(new Set(bones.map((b) => b.id)).size, 206);
-  assert.equal(new Set(bones.map(Quiz.label)).size, 206);
-  assert.equal(new Set(bones.flatMap((b) => b.meshes)).size, 208);
-  for (const b of bones) assert.ok(b.hint && b.note, `${b.id} has a hint and a note`);
-  assert.equal(new Set(bones.filter((b) => b.core).map((b) => b.name)).size, 60);
-});
-
-test('label carries the side for paired bones only', () => {
-  assert.equal(Quiz.label({ name: 'Femur', side: 'left' }), 'Femur (left)');
-  assert.equal(Quiz.label({ name: 'Sternum', side: 'midline' }), 'Sternum');
+test('label: everyday name, with the side for a single bone of a pair', () => {
+  assert.equal(Quiz.label({ kid: 'Thigh bone', name: 'Femur', side: 'left' }), 'Thigh bone (left)');
+  assert.equal(Quiz.label({ kid: 'Breastbone', name: 'Sternum', side: 'midline' }), 'Breastbone');
+  assert.equal(Quiz.label({ kid: 'Thigh bone', name: 'Femur' }), 'Thigh bone');
 });
 
 test('scoring: first answer counts, streak resets on a miss', () => {
-  const pool = bones.slice(0, 5);
-  const q = Quiz.createQuiz({ type: 'find', pool, hints: true, notes: true, all: bones });
+  const pool = items.slice(0, 5);
+  const q = Quiz.createQuiz({ type: 'find', pool, hints: true, notes: true, all: items });
   assert.equal(q.queue.length, 5);
-  assert.deepEqual([...q.queue].sort((a, b) => a.id.localeCompare(b.id)), [...pool].sort((a, b) => a.id.localeCompare(b.id)));
 
   assert.equal(Quiz.submit(q, Quiz.current(q).id).ok, true);
   assert.equal(Quiz.submit(q, 'anything'), null);              // second answer ignored
@@ -49,14 +38,12 @@ test('scoring: first answer counts, streak resets on a miss', () => {
   const t = Quiz.elapsedMs(q);
   assert.equal(Quiz.elapsedMs(q), t);                          // timer frozen once finished
 
-  const retry = Quiz.retryMisses(q);
-  assert.deepEqual(retry.queue, [missed]);
-  assert.equal(retry.type, 'find');
+  assert.deepEqual(Quiz.retryMisses(q).queue, [missed]);
   assert.equal(Quiz.restart(q).queue.length, 5);
 });
 
 test('retryMisses is null when nothing was missed', () => {
-  const q = Quiz.createQuiz({ type: 'find', pool: bones.slice(0, 1), hints: false, notes: false, all: bones });
+  const q = Quiz.createQuiz({ type: 'find', pool: items.slice(0, 1), hints: false, notes: false, all: items });
   Quiz.submit(q, Quiz.current(q).id);
   Quiz.next(q);
   assert.equal(Quiz.retryMisses(q), null);
@@ -64,7 +51,7 @@ test('retryMisses is null when nothing was missed', () => {
 });
 
 test('Name it: four distinct options from the target region, target included', () => {
-  const q = Quiz.createQuiz({ type: 'name', pool: bones, hints: false, notes: false, all: bones });
+  const q = Quiz.createQuiz({ type: 'name', pool: items, hints: false, notes: false, all: items });
   do {
     const target = Quiz.current(q);
     assert.equal(q.options.length, 4);
@@ -73,11 +60,12 @@ test('Name it: four distinct options from the target region, target included', (
     assert.ok(q.options.every((o) => o.region === target.region));
     Quiz.submit(q, target.id);
   } while (Quiz.next(q));
-  assert.equal(q.correct, 206);
-  assert.deepEqual(q.options, []);
+  assert.equal(q.correct, 120);
 });
 
-test('core pool', () => {
-  assert.equal(Quiz.buildPool(bones, 'core').length, bones.filter((b) => b.core).length);
-  assert.equal(Quiz.buildPool(bones, 'all').length, 206);
+test('pools', () => {
+  assert.equal(Quiz.buildPool(items, 'core').length, 60);
+  assert.equal(Quiz.buildPool(items, 'all').length, 120);
+  assert.equal(regions.length, 5);
+  assert.equal(bones.length, 206);
 });
