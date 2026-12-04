@@ -1,0 +1,153 @@
+// js/cloud.js
+// Talks to Firebase over its plain web (REST) interface: sign in with a name and password, and
+// read and write one document per learner. No DOM, no storage, and `fetch` is passed in, so it
+// can be tested in Node.
+//
+// A session is { uid, name, email, idToken, refreshToken, expiresAt }.
+// Each learner's progress is the document  progress/<uid>  in Firestore:
+//   json         the progress record, as text
+//   name         the name they log in with
+//   lessonsDone, streak, updatedAt   a summary, so a teacher can read the table in the console
+
+// What went wrong, in terms the screens can explain to a child or a teacher.
+//   offline       no connection, or the service did not answer
+//   wrong-login   name and password do not match an account
+//   too-many      too many wrong tries; wait a little
+//   disabled      the account was switched off
+//   signed-out    the saved session is no longer valid (the password changed, say)
+//   weak-password a new password is too short
+//   setup         the Firebase project is not set up as the README describes
+//   denied        the database rules refused: also a setup problem
+export class CloudError extends Error {
+  constructor(code, detail = '') {
+    super(detail ? `${code}: ${detail}` : code);
+    this.code = code;
+    this.detail = detail;
+  }
+}
+
+// "Emma Tan " -> "emma.tan". Only letters, digits, dot, dash and underscore survive.
+export const usernameOf = (name) =>
+  String(name).trim().toLowerCase().replace(/\s+/g, '.').replace(/[^a-z0-9._-]/g, '').replace(/^\.+|\.+$/g, '');
+export const emailFor = (name, domain) => `${usernameOf(name)}@${domain}`;
+
+const signInErrors = [
+  [/^(INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_EMAIL|MISSING_PASSWORD)/, 'wrong-login'],
+  [/^TOO_MANY_ATTEMPTS_TRY_LATER/, 'too-many'],
+  [/^USER_DISABLED/, 'disabled'],
+  [/^(WEAK_PASSWORD)/, 'weak-password'],
+  [/^(TOKEN_EXPIRED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|INVALID_ID_TOKEN|CREDENTIAL_TOO_OLD_LOGIN_AGAIN|MISSING_REFRESH_TOKEN)/, 'signed-out'],
+];
+
+export function createCloud(config, fetchFn = (...args) => fetch(...args)) {
+  const key = encodeURIComponent(config.apiKey);
+  const accounts = (method) => `https://identitytoolkit.googleapis.com/v1/accounts:${method}?key=${key}`;
+  const tokenUrl = `https://securetoken.googleapis.com/v1/token?key=${key}`;
+  const docUrl = (uid) =>
+    `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/(default)/documents/progress/${encodeURIComponent(uid)}`;
+
+  async function call(url, options) {
+    let res;
+    try {
+      res = await fetchFn(url, options);
+    } catch (err) {
+      throw new CloudError('offline', String(err?.message ?? err));
+    }
+    let body = null;
+    try { body = await res.json(); } catch { /* an empty or non-JSON answer */ }
+    return { ok: res.ok, status: res.status, body };
+  }
+
+  function fail({ status, body }) {
+    const message = body?.error?.message ?? `HTTP ${status}`;
+    for (const [pattern, code] of signInErrors) if (pattern.test(message)) return new CloudError(code, message);
+    if (status >= 500 || status === 429) return new CloudError('offline', message);
+    if (status === 403 || body?.error?.status === 'PERMISSION_DENIED') return new CloudError('denied', message);
+    if (status === 401) return new CloudError('signed-out', message);
+    return new CloudError('setup', message);
+  }
+
+  const post = (url, data) => call(url, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+  });
+
+  async function signIn(name, password) {
+    const username = usernameOf(name);
+    if (!username || !password) throw new CloudError('wrong-login', 'empty name or password');
+    const email = `${username}@${config.userDomain}`;
+    const res = await post(accounts('signInWithPassword'), { email, password, returnSecureToken: true });
+    if (!res.ok) throw fail(res);
+    return {
+      uid: res.body.localId,
+      name: String(name).trim().replace(/\s+/g, ' ').slice(0, 40),
+      email,
+      idToken: res.body.idToken,
+      refreshToken: res.body.refreshToken,
+      expiresAt: Date.now() + Number(res.body.expiresIn) * 1000,
+    };
+  }
+
+  // A sign-in token lasts an hour. Get a new one when it is about to run out.
+  async function token(session, force = false) {
+    if (!force && session.idToken && session.expiresAt - Date.now() > 120000) return session.idToken;
+    const res = await call(tokenUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(session.refreshToken)}`,
+    });
+    if (!res.ok) throw fail(res);
+    session.idToken = res.body.id_token;
+    session.refreshToken = res.body.refresh_token;
+    session.expiresAt = Date.now() + Number(res.body.expires_in) * 1000;
+    return session.idToken;
+  }
+
+  // One request to the learner's document; a rejected token is renewed once and tried again.
+  async function doc(session, options) {
+    for (let attempt = 0; ; attempt++) {
+      const idToken = await token(session, attempt > 0);
+      const res = await call(docUrl(session.uid), {
+        ...options, headers: { ...options.headers, Authorization: `Bearer ${idToken}` },
+      });
+      if (res.status === 401 && attempt === 0) continue;
+      return res;
+    }
+  }
+
+  // The stored progress, or null when this learner has none yet.
+  async function load(session) {
+    const res = await doc(session, { method: 'GET', headers: {} });
+    if (res.status === 404) return null;
+    if (!res.ok) throw fail(res);
+    return { json: res.body.fields?.json?.stringValue ?? '', updateTime: res.body.updateTime };
+  }
+
+  async function save(session, progress) {
+    const fields = {
+      json: { stringValue: JSON.stringify(progress) },
+      name: { stringValue: session.name },
+      lessonsDone: { integerValue: String(progress.lessonsDone) },
+      streak: { integerValue: String(progress.streak) },
+      updatedAt: { integerValue: String(Date.now()) },
+    };
+    const res = await doc(session, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }),
+    });
+    if (!res.ok) throw fail(res);
+    return { updateTime: res.body.updateTime };
+  }
+
+  // Checks the current password by signing in again, then sets the new one. Other devices that
+  // were logged in to this account have to log in again afterwards.
+  async function changePassword(session, currentPassword, newPassword) {
+    if (String(newPassword).length < 6) throw new CloudError('weak-password', 'shorter than 6 characters');
+    const again = await signIn(session.name, currentPassword);
+    const res = await post(accounts('update'), { idToken: again.idToken, password: newPassword, returnSecureToken: true });
+    if (!res.ok) throw fail(res);
+    session.idToken = res.body.idToken ?? again.idToken;
+    session.refreshToken = res.body.refreshToken ?? again.refreshToken;
+    session.expiresAt = Date.now() + Number(res.body.expiresIn ?? 3600) * 1000;
+  }
+
+  return { signIn, token, load, save, changePassword };
+}

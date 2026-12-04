@@ -1,6 +1,7 @@
 // js/home.js
 // The home screen: streak, freezes and stars, today's lesson, the week, and the 60-day map.
 import * as Progress from './progress.js';
+import { esc } from './account.js';
 
 const WEEKDAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -57,6 +58,38 @@ export function initHome(app) {
     return '';
   }
 
+  // Who is logged in, and whether their progress has reached their account.
+  const SYNC = {
+    saved: 'Saved to your account',
+    saving: 'Saving…',
+    offline: 'Not saved online yet. It will be sent when the internet is back.',
+    setup: 'Could not save online. Ask your teacher.',
+  };
+  function who() {
+    const a = app.account;
+    if (a.session) {
+      return `<p class="who">Hi, ${esc(a.session.name)}! <span id="sync" class="meta${a.status === 'saved' || a.status === 'saving' ? '' : ' warn'}">${SYNC[a.status]}</span></p>`;
+    }
+    if (a.guest) return '<p class="notice">You are not logged in, so your progress stays on this device.<button class="small" id="to-login">Log in</button></p>';
+    return '';
+  }
+
+  function accountPanel() {
+    const a = app.account;
+    if (!a.enabled) return '<p>Progress is saved in this browser on this device only. It is not sent anywhere, and it is lost if the browser\'s site data is cleared.</p>';
+    if (!a.session) return '<p>Nobody is logged in. Progress made now stays in this browser on this device only.</p>';
+    return `
+      <p>Logged in as <b>${esc(a.session.name)}</b>. Progress is saved to this account and follows it to any device.</p>
+      <div class="row"><button class="small" id="logout">Log out</button></div>
+      <form class="account" id="password-form">
+        <b>Change password</b>
+        <label>Current password <input id="pw-current" type="password" autocomplete="current-password" required></label>
+        <label>New password (6 or more letters or numbers) <input id="pw-new" type="password" autocomplete="new-password" minlength="6" required></label>
+        <div class="row"><button class="small" id="pw-go">Change password</button></div>
+        <p id="pw-message" class="feedback" role="status"></p>
+      </form>`;
+  }
+
   function weekStrip(p, today) {
     return `<div class="week">${Progress.week(p, today).map(({ day, state }) => {
       const letter = WEEKDAYS[(((day + 4) % 7) + 7) % 7];     // day 0 was a Thursday
@@ -101,6 +134,7 @@ export function initHome(app) {
             <span class="pill star" title="Stars: one for every right answer">${icons.star}<b id="stat-stars">${p.stars}</b></span>
           </div>
         </header>
+        ${who()}
         ${notice()}
         <section id="today" class="card">${todayCard(p, today)}</section>
         ${weekStrip(p, today)}
@@ -120,7 +154,7 @@ export function initHome(app) {
           <summary>For grown-ups</summary>
           <div class="body">
             <p>One short lesson unlocks each day: two new bones, plus a recap of up to three older ones. A missed day uses a streak freeze. A child earns a freeze every ${Progress.FREEZE_EVERY} days in a row and can hold ${Progress.MAX_FREEZES}.</p>
-            <p>Progress is saved in this browser on this device only. It is not sent anywhere, and it is lost if the browser's site data is cleared.</p>
+            ${accountPanel()}
             <div class="row">
               <label>Preview day <input id="preview-day" type="number" min="1" max="${total}" value="${Math.min(p.lessonsDone + 1, total)}"></label>
               <button class="small" id="preview">Open preview</button>
@@ -141,6 +175,22 @@ export function initHome(app) {
     on('#start2', startToday);
     on('#replay', () => app.lesson.startReplay(picked));
     on('#tricky', () => app.lesson.startTricky());
+    on('#to-login', () => app.account.showLogin());
+    on('#logout', () => app.account.logout());
+    const form = el.querySelector('#password-form');
+    if (form) {
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const message = el.querySelector('#pw-message');
+        const button = el.querySelector('#pw-go');
+        button.disabled = true;
+        const problem = await app.account.changePassword(el.querySelector('#pw-current').value, el.querySelector('#pw-new').value);
+        button.disabled = false;
+        message.className = `feedback ${problem ? 'bad' : 'good'}`;
+        message.textContent = problem || 'Password changed. Other devices will ask you to log in again.';
+        if (!problem) form.reset();
+      };
+    }
     on('#explore', () => app.play.open('explore'));
     on('#freequiz', () => app.play.open('test'));
     on('#preview', () => {
@@ -186,7 +236,16 @@ export function initHome(app) {
       app.show('home');
       render();
       el.scrollTop = 0;
+      // Someone may have played on another device: fetch the account's copy and redraw.
+      app.account.pull().then((fresh) => { if (fresh && app.state.screen === 'home') render(); });
     },
     render,
+    syncStatus() {
+      const line = el.querySelector('#sync');
+      if (!line) return;
+      const s = app.account.status;
+      line.textContent = SYNC[s];
+      line.classList.toggle('warn', s !== 'saved' && s !== 'saving');
+    },
   };
 }

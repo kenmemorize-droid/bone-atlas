@@ -1,5 +1,6 @@
 // js/main.js
 // Boots the viewer and the data, owns the shared state, and switches between the three screens:
+//   login   name and password, when accounts are set up    (account.js)
 //   home    streak, today's lesson and the 60-day map   (home.js)
 //   lesson  one body area in 3D with a card of text      (lesson.js)
 //   play    the whole skeleton: Explore and Quiz         (play.js)
@@ -7,6 +8,8 @@ import { createViewer } from './viewer.js';
 import { loadManifest, indexBones, applyVisibility, paint } from './bones.js';
 import * as Progress from './progress.js';
 import * as icons from './icons.js';
+import config from './firebase-config.js';
+import { initAccount } from './account.js';
 import { initHome } from './home.js';
 import { initLesson } from './lesson.js';
 import { initPlay } from './play.js';
@@ -44,10 +47,11 @@ const items = manifest.items;
 const itemById = new Map(items.map((it) => [it.id, it]));
 const areaById = new Map(manifest.areas.map((a) => [a.id, a]));
 
-// Progress lives in this browser only. If storage is blocked the app still works for the day.
+// Progress is kept in this browser, and in the learner's account when they are logged in.
+// If storage is blocked the app still works for the day.
 let storage = null;
 try { storage = window.localStorage; } catch { /* blocked */ }
-const memory = { getItem: () => null, setItem: () => {} };
+const memory = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 
 // Keep the 3D picture centred in the space the bars and cards leave free. On a wide screen the
 // lesson card sits at the right-hand side; on a narrow one cards sit along the bottom.
@@ -86,25 +90,29 @@ const realName = (x) => (x.kid.toLowerCase() === x.name.toLowerCase() ? '' : x.n
 
 const app = {
   $, icons, viewer, manifest, bones, byId, items, itemById, areaById, state,
-  progress: Progress.load(storage ?? memory),
+  progress: null,            // set below, once we know who is logged in
   notice: null,              // what happened to the streak since the last visit
   today: () => Progress.dayNumber(),
-  save() { Progress.save(storage ?? memory, app.progress); },
+  save() { app.account.changed(); },    // keeps the copy in this browser and sends it to the account
   refresh, showName, realName, updateInsets,
   show(screen) {
     state.screen = screen;
     $('#home').hidden = screen !== 'home';
+    $('#login').hidden = screen !== 'login';
     $('#lessonbar').hidden = $('#lessoncard').hidden = screen !== 'lesson';
     $('#toolbar').hidden = screen !== 'play';
     $('#credit').hidden = screen !== 'play';
     if (screen !== 'play') $('#panel').hidden = true;
     showName(null);
-    viewer.setPaused(screen === 'home');
+    viewer.setPaused(screen === 'home' || screen === 'login');
     updateInsets(true);
   },
 };
+app.account = initAccount(app, { storage: storage ?? memory, config });
+const start = app.account.initial();
+app.progress = start.progress;
 app.notice = Progress.rollover(app.progress, app.today());
-app.save();
+if (app.notice.frozen || app.notice.lost) app.save();
 
 app.home = initHome(app);
 app.lesson = initLesson(app);
@@ -127,7 +135,8 @@ dom.addEventListener('pointerup', (e) => {
 $('#quit').innerHTML = icons.home;
 $('#go-home').innerHTML = icons.home;
 viewer.setHome(root);
-app.home.open();
+if (start.needsLogin) app.account.showLogin();
+else app.home.open();
 $('#loading').remove();
 
 // Handle for the test scripts in tools/; the app itself never reads it.

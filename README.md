@@ -2,7 +2,7 @@
 
 A 3D bone-learning site for Primary 2 to 4 children. A child learns all 206 bones of the skeleton in 60 short daily lessons, keeps a streak going, and practises the bones they got wrong.
 
-Static site, no backend, no login and no build step. three.js is loaded from a CDN through an import map; the skeleton is one 2.4 MB `.glb` file.
+Static site with no build step. It runs without accounts as it is; with a free Firebase project behind it, learners log in and their progress follows them to every device (see [Accounts](#accounts)). three.js is loaded from a CDN through an import map; the skeleton is one 2.4 MB `.glb` file.
 
 ## Run it
 
@@ -45,7 +45,67 @@ In chapter 3, rib *n* and upper back bone *n* are taught on the same day, becaus
 
 ### Where progress is kept
 
-In the browser's `localStorage` on that device, under the key `bone-atlas-progress-v1`. Nothing is sent anywhere. Progress does not follow a child to another device, and it is lost if the browser's site data is cleared. Several children sharing one browser share one progress.
+Without accounts: in the browser's `localStorage` on that device, under the key `bone-atlas-progress-v1`. Nothing is sent anywhere. Progress does not follow a child to another device, and it is lost if the browser's site data is cleared.
+
+With accounts: the same, plus a copy in the learner's account. See below.
+
+## Accounts
+
+Accounts are off until `js/firebase-config.js` is filled in. Once it is, the site opens on a login screen: a name and a password. A learner's streak, day, stars and tricky bones are then the same on every phone, tablet and computer they log in on.
+
+| Part | What happens |
+|---|---|
+| Logging in | The name is not case-sensitive and spaces become dots: "Emma Tan" is the account `emma.tan`. The device stays logged in until someone logs out |
+| First login on a device that already has progress | If the device's progress is further along than the account's, the learner is asked "Was that you?". **Yes** moves it into the account. **No** leaves it on the device and opens the account as it is |
+| Saving | Every change is saved in the browser first, then sent to the account about a second later. The home screen says "Saved to your account", "Saving…" or "Not saved online yet" |
+| No internet | The site keeps working from the browser's copy and sends the changes when the connection is back |
+| Another device | The home screen fetches the account's copy each time it opens or the tab comes back into view |
+| Same account changed on two devices that could not sync | The copy that is further along is kept: more days done, then more bone names, then more stars |
+| Play without logging in | A link on the login screen. Progress then stays on that device |
+| For grown-ups | Log out, and change the password. Changing it logs the account out on other devices |
+
+### Set up Firebase (once, about 10 minutes)
+
+1. Go to <https://console.firebase.google.com>, sign in with a Google account and **Create a project**. Analytics can be left off.
+2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable → Save.** Leave "Email link" off.
+3. **Authentication → Settings → User actions**: untick **Enable create (sign-up)** and save, so that only you can make accounts.
+4. **Build → Firestore Database → Create database.** Pick a location near you (for Singapore, `asia-southeast1`) and **Start in production mode**.
+5. In Firestore, open the **Rules** tab, replace everything with the rules below and **Publish**:
+
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /progress/{uid} {
+         allow read, write: if request.auth != null && request.auth.uid == uid;
+       }
+     }
+   }
+   ```
+
+   They let each logged-in learner read and write their own progress and nothing else.
+6. **Project settings (the gear) → General → Your apps → the `</>` web icon → Register app.** Copy `apiKey` and `projectId` from the code it shows into `js/firebase-config.js`.
+
+These two values are not secrets: every Firebase web app sends them to the browser. The sign-in and the rules in step 5 are what protect the data.
+
+### Add a learner
+
+**Authentication → Users → Add user.** The email is the learner's name in lower case at the made-up domain in `js/firebase-config.js`, and the password is whatever you choose (6 characters or more):
+
+| Learner | Email to type | They log in with |
+|---|---|---|
+| Emma | `emma@bone-atlas.example.com` | Emma |
+| Emma Tan | `emma.tan@bone-atlas.example.com` | Emma Tan |
+
+No mail is ever sent to these addresses. That also means the console's "Reset password" email goes nowhere: to change a password, log in as the learner and use **For grown-ups → Change password**. If a password is forgotten, delete the user and add them again; their progress starts over unless a device still holds a copy.
+
+To see where everyone is, open **Firestore Database → Data → progress**. Each document shows `name`, `lessonsDone`, `streak` and `updatedAt`.
+
+### What is stored, and how safe it is
+
+Per learner: the name they log in with and their progress record (days done, streak, stars, and per bone name how often it was answered right and wrong). No real email address, no date of birth, nothing else.
+
+If every account has the same simple password, anyone who knows a learner's name can log in as them and see or change their progress. That is the only thing they can reach. Give each learner their own password once the class is settled.
 
 ## Layout
 
@@ -53,6 +113,9 @@ In the browser's `localStorage` on that device, under the key `bone-atlas-progre
 index.html
 css/style.css
 js/main.js       boot, shared state, screen switching
+js/account.js    login screen, and keeping the browser's copy and the account in step
+js/cloud.js      Firebase sign-in and database calls (no DOM)
+js/firebase-config.js   the two settings of your Firebase project
 js/home.js       home screen and the 60-day map
 js/lesson.js     a lesson session: meet a bone, questions, finish
 js/play.js       free play: Explore and Quiz
@@ -109,7 +172,7 @@ node tools/optimize-model.mjs skeleton-raw.glb models/skeleton.glb
 
 ## What was tested
 
-Unit tests (`npm test`, 17 tests): the roadmap covers each of the 206 bones exactly once in 60 days of 2; streak counting; freezes used, earned and capped; streak loss; the recap schedule; the tricky list; a 60-day simulated run giving 2, 4, then 5 parts a day; storage that is blocked or corrupt.
+Unit tests (`npm test`, 26 tests): the Firebase client against a scripted server (request shapes, error messages, token renewal, password change); the roadmap covers each of the 206 bones exactly once in 60 days of 2; streak counting; freezes used, earned and capped; streak loss; the recap schedule; the tricky list; a 60-day simulated run giving 2, 4, then 5 parts a day; storage that is blocked or corrupt.
 
 Browser tests in headless Chromium (software WebGL) against the real model, at 1280 × 800 and at 390 × 844 with touch, with the calendar day moved forward by the test:
 
@@ -119,9 +182,11 @@ Browser tests in headless Chromium (software WebGL) against the real model, at 1
 - Grown-ups: a preview saves nothing; reset clears progress.
 - Body areas: the head lesson shows 29 bones and the foot lesson 28 (checked by count); ear, arm, hand, chest, back, hips and leg were checked by screenshot.
 - Free play: Explore with everyday and real names, Find a bone, the quiz with pairs lit together.
+- Accounts, against a stand-in for Firebase that behaves like its sign-in and database web interfaces, with three browsers as three devices: wrong password; "Was that you?" answered yes and no; a second device showing the same days; a lesson on one device appearing on the other; changes made offline being sent later; two devices changed apart; password change logging the other device out; log out; play without logging in.
 
 Not tested:
 
+- Accounts against a real Firebase project. The three Firebase addresses were reachable from the build machine, but there was no project to log in to.
 - Real children. Reading level, lesson length and whether tapping small bones is comfortable for a 7 year old are untried.
 - The jsDelivr and Google Fonts links were not reachable from the build machine. three.js was served locally under the same URLs, and the page was tested with its fallback fonts.
 - No real phone, tablet or GPU, and no browser other than Chromium.

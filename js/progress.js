@@ -29,17 +29,34 @@ export const fresh = () => ({
   items: {},               // item id -> { box, due, seen, tricky, right, wrong }
 });
 
-export function load(storage) {
+// Turn stored text back into progress. Returns null when it is not usable.
+export function parse(text) {
   try {
-    const p = JSON.parse(storage.getItem(KEY));
+    const p = JSON.parse(text);
     if (p && p.v === 1 && p.items) return { ...fresh(), ...p };
-  } catch { /* unreadable or blocked storage: start fresh */ }
-  return fresh();
+  } catch { /* unreadable */ }
+  return null;
 }
 
-export function save(storage, p) {
-  try { storage.setItem(KEY, JSON.stringify(p)); return true; } catch { return false; }
+export function load(storage, key = KEY) {
+  try { return parse(storage.getItem(key)) ?? fresh(); } catch { return fresh(); }   // blocked storage
 }
+
+export function save(storage, p, key = KEY) {
+  try { storage.setItem(key, JSON.stringify(p)); return true; } catch { return false; }
+}
+
+// Has anything been learned at all?
+export const hasProgress = (p) => p.lessonsDone > 0 || Object.keys(p.items).length > 0 || p.stars > 0;
+
+// Which of two progress records is further along? Positive: a. Negative: b. Used when the same
+// account was used on two devices that could not sync in between, and when a device's own
+// progress is moved into an account.
+export const compare = (a, b) =>
+  a.lessonsDone - b.lessonsDone
+  || Object.keys(a.items).length - Object.keys(b.items).length
+  || a.stars - b.stars
+  || a.streak - b.streak;
 
 // Call when the app opens. Days missed since the streak was last covered either use up freezes
 // (one per missed day) or, when there are not enough, end the streak.

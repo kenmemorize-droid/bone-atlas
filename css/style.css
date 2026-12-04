@@ -98,7 +98,7 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
 @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .9; } }
 
 /* ---------- home */
-#home { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: var(--bg); }
+#home, #login { position: fixed; inset: 0; z-index: 10; overflow-y: auto; background: var(--bg); }
 .wrap { max-width: 40rem; margin: 0 auto; padding-block: calc(1rem + var(--inset-t)) calc(2rem + var(--inset-b)); padding-left: var(--gutter-l); padding-right: var(--gutter-r); display: grid; gap: 1.1rem; }
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
 .top h1 { font-size: 1.7rem; }
@@ -143,6 +143,20 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
 #grownups .body { display: grid; gap: .7rem; padding-top: .7rem; }
 #grownups input { width: 5rem; min-height: 40px; padding: 0 .6rem; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); }
 .home-credit { color: var(--muted); font-size: .75rem; }
+
+/* ---------- login and account */
+.login { max-width: 26rem; padding-top: calc(12vh + var(--inset-t)); }
+.login h1 { font-size: 2.2rem; }
+.login label, .account label { display: grid; gap: .3rem; font-weight: 700; }
+.login input, .account input { min-height: 52px; padding: 0 1rem; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); font-size: 1.1rem; }
+.login .primary { justify-self: start; }
+.login button.link { justify-self: start; }
+.login .feedback:empty { display: none; }
+.who { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; font-weight: 700; }
+.who .meta.warn { color: var(--star); }
+.notice button { margin-left: .5rem; }
+.account { display: grid; gap: .6rem; padding: .8rem; border-radius: 14px; border: 2px solid var(--line); }
+#grownups .account input { width: auto; }
 
 @media (min-width: 900px) {
   /* Wide screens: the lesson card sits at the side, so the bones get the full height. */
