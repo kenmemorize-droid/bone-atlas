@@ -30,7 +30,19 @@ export class CloudError extends Error {
 // "Emma Tan " -> "emma.tan". Only letters, digits, dot, dash and underscore survive.
 export const usernameOf = (name) =>
   String(name).trim().toLowerCase().replace(/\s+/g, '.').replace(/[^a-z0-9._-]/g, '').replace(/^\.+|\.+$/g, '');
-export const emailFor = (name, domain) => `${usernameOf(name)}@${domain}`;
+// What someone types to log in is either an email address, used as it is, or a name, which
+// becomes an address at the made-up domain: "Emma" -> emma@bone-atlas.example.com.
+export const emailFor = (typed, domain) => {
+  const text = String(typed).trim().toLowerCase();
+  if (text.includes('@')) return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(text) ? text : '';
+  return usernameOf(text) ? `${usernameOf(text)}@${domain}` : '';
+};
+// What to call them on screen: the name as typed, or the part of the email before the @.
+export const displayName = (typed) => {
+  const text = String(typed).trim().replace(/\s+/g, ' ');
+  const name = (text.includes('@') ? text.slice(0, text.indexOf('@')) : text).slice(0, 40);
+  return name.charAt(0).toUpperCase() + name.slice(1);
+};
 
 const signInErrors = [
   [/^(INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_EMAIL|MISSING_PASSWORD)/, 'wrong-login'],
@@ -75,14 +87,13 @@ export function createCloud(config, fetchFn = (...args) => fetch(...args)) {
   });
 
   async function signIn(name, password) {
-    const username = usernameOf(name);
-    if (!username || !password) throw new CloudError('wrong-login', 'empty name or password');
-    const email = `${username}@${config.userDomain}`;
+    const email = emailFor(name, config.userDomain);
+    if (!email || !password) throw new CloudError('wrong-login', 'empty or malformed name, or no password');
     const res = await post(accounts('signInWithPassword'), { email, password, returnSecureToken: true });
     if (!res.ok) throw fail(res);
     return {
       uid: res.body.localId,
-      name: String(name).trim().replace(/\s+/g, ' ').slice(0, 40),
+      name: displayName(name),
       email,
       idToken: res.body.idToken,
       refreshToken: res.body.refreshToken,
@@ -148,7 +159,7 @@ export function createCloud(config, fetchFn = (...args) => fetch(...args)) {
   // were logged in to this account have to log in again afterwards.
   async function changePassword(session, currentPassword, newPassword) {
     if (String(newPassword).length < 6) throw new CloudError('weak-password', 'shorter than 6 characters');
-    const again = await signIn(session.name, currentPassword);
+    const again = await signIn(session.email, currentPassword);
     const res = await post(accounts('update'), { idToken: again.idToken, password: newPassword, returnSecureToken: true });
     if (!res.ok) throw fail(res);
     session.idToken = res.body.idToken ?? again.idToken;

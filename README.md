@@ -55,7 +55,7 @@ Accounts are off until `js/firebase-config.js` is filled in. Once it is, the sit
 
 | Part | What happens |
 |---|---|
-| Logging in | The name is not case-sensitive and spaces become dots: "Emma Tan" is the account `emma.tan`. The device stays logged in until someone logs out |
+| Logging in | With the email address the account was made with, or with just a name if it was made at the made-up domain (see "Add a learner"). Neither is case-sensitive. The device stays logged in until someone logs out |
 | First login on a device that already has progress | If the device's progress is further along than the account's, the learner is asked "Was that you?". **Yes** moves it into the account. **No** leaves it on the device and opens the account as it is |
 | Saving | Every change is saved in the browser first, then sent to the account about a second later. The home screen says "Saved to your account", "Saving…" or "Not saved online yet" |
 | No internet | The site keeps working from the browser's copy and sends the changes when the connection is back |
@@ -92,14 +92,14 @@ These values are not secrets: every Firebase web app sends them to the browser. 
 
 ### Add a learner
 
-**Authentication → Users → Add user.** The email is the learner's name in lower case at the made-up domain in `js/firebase-config.js`, and the password is whatever you choose (6 characters or more):
+**Authentication → Users → Add user**, with a password of 6 characters or more. There are two ways to choose the email:
 
-| Learner | Email to type | They log in with |
+| You type as the email | They log in with | Notes |
 |---|---|---|
-| Emma | `emma@bone-atlas.example.com` | Emma |
-| Emma Tan | `emma.tan@bone-atlas.example.com` | Emma Tan |
+| A real address, e.g. `emma.tan@gmail.com` | `emma.tan@gmail.com` | The console's "Reset password" email works. The password is for this site only; it has nothing to do with the password of the email account itself |
+| A made-up one, e.g. `emma@bone-atlas.example.com` | `Emma` | Easier for a young child to type. No mail is ever sent to it, so a forgotten password cannot be reset by email |
 
-No mail is ever sent to these addresses. That also means the console's "Reset password" email goes nowhere: to change a password, log in as the learner and use **For grown-ups → Change password**. If a password is forgotten, delete the user and add them again; their progress starts over unless a device still holds a copy.
+Either kind of learner can change their own password under **For grown-ups → Change password**. If a made-up-address password is forgotten, delete the user and add them again; their progress starts over unless a device still holds a copy.
 
 To see where everyone is, open **Realtime Database → Data → progress**. Each learner's record shows `name`, `lessonsDone`, `streak` and `updatedAt`.
 
@@ -186,9 +186,11 @@ Browser tests in headless Chromium (software WebGL) against the real model, at 1
 - Free play: Explore with everyday and real names, Find a bone, the quiz with pairs lit together.
 - Accounts, against a stand-in for Firebase that behaves like its sign-in and Realtime Database web interfaces, with three browsers as three devices: wrong password; "Was that you?" answered yes and no; a second device showing the same days; a lesson on one device appearing on the other; changes made offline being sent later; two devices changed apart; password change logging the other device out; log out; play without logging in.
 
+Against the real Firebase project (`bone-atlas-a4e29`), with one of its accounts: the database rules (own record readable, another learner's refused, no login refused); a wrong password; login; a record being created; a change on one device appearing on a second; staying logged in after a reload; log out. The test record was deleted afterwards. The browser's requests were relayed through `curl` on the build machine, so they carried the real services' answers but did not exercise the browser's own cross-site checks; those were checked separately by asking each service whether it accepts requests from the site's address, and all three do.
+
 Not tested:
 
-- Accounts against a real Firebase project. There was no project to log in to, and the Realtime Database address was not reachable from the build machine.
+- Changing a password, and the "Was that you?" step, against the real Firebase project. Those ran only against the stand-in, to leave the real accounts untouched.
 - Real children. Reading level, lesson length and whether tapping small bones is comfortable for a 7 year old are untried.
 - The jsDelivr and Google Fonts links were not reachable from the build machine. three.js was served locally under the same URLs, and the page was tested with its fallback fonts.
 - No real phone, tablet or GPU, and no browser other than Chromium.

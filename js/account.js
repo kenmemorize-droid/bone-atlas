@@ -22,7 +22,7 @@ const cacheKey = (uid) => `${Progress.KEY}:${uid}`;
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const MESSAGES = {
-  'wrong-login': 'That name and password do not match. Check the spelling and try again.',
+  'wrong-login': 'That name or email and password do not match. Check the spelling and try again.',
   'too-many': 'Too many tries. Wait a few minutes, then try again.',
   disabled: 'This account has been switched off. Ask your teacher.',
   offline: 'There is no internet right now. Check the connection and try again.',
@@ -158,7 +158,7 @@ export function initAccount(app, { storage, config }) {
       <form class="wrap login" id="login-form" autocomplete="on">
         <h1>Bone Atlas</h1>
         <p>Log in to keep your streak and your bones on every phone, tablet and computer.</p>
-        <label>Your name<input id="login-name" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <label>Your name or email<input id="login-name" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
         <label>Password<input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
         <p id="login-error" class="feedback bad" role="alert">${esc(message)}</p>
         <button class="primary" id="login-go">Log in</button>

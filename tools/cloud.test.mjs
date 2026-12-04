@@ -2,7 +2,7 @@
 // The Firebase client against a scripted `fetch`: request shapes, error mapping, token renewal.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCloud, CloudError, usernameOf, emailFor } from '../js/cloud.js';
+import { createCloud, CloudError, usernameOf, emailFor, displayName } from '../js/cloud.js';
 import * as P from '../js/progress.js';
 
 const config = { apiKey: 'KEY', databaseURL: 'https://proj-default-rtdb.asia-southeast1.firebasedatabase.app/', userDomain: 'bone-atlas.example.com' };
@@ -27,6 +27,17 @@ test('names become sign-in emails', () => {
   assert.equal(usernameOf('Emma Tan'), 'emma.tan');
   assert.equal(usernameOf('Zoë O\'Neil!'), 'zo.oneil');
   assert.equal(emailFor('EMMA', 'bone-atlas.example.com'), 'emma@bone-atlas.example.com');
+});
+
+test('an email address is used as it is', async () => {
+  assert.equal(emailFor(' Emma.Tan@Gmail.com ', 'bone-atlas.example.com'), 'emma.tan@gmail.com');
+  assert.equal(emailFor('emma@', 'bone-atlas.example.com'), '');
+  assert.equal(displayName(' emma.tan@Gmail.com '), 'Emma.tan');
+  assert.equal(displayName('  Emma   Tan '), 'Emma Tan');
+  const { fetchFn, calls } = scripted([[(u) => u.includes(':signInWithPassword'), reply(200, { localId: 'u1', idToken: 'ID', refreshToken: 'RF', expiresIn: '3600' })]]);
+  const s = await createCloud(config, fetchFn).signIn('Emma.Tan@Gmail.com', 'password');
+  assert.equal(JSON.parse(calls[0].options.body).email, 'emma.tan@gmail.com');
+  assert.deepEqual([s.email, s.name], ['emma.tan@gmail.com', 'Emma.Tan']);
 });
 
 test('signIn posts the email and password and returns a session', async () => {
