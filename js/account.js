@@ -8,7 +8,7 @@
 // What is kept in this browser:
 //   bone-atlas-progress-v1          progress made on this device without logging in
 //   bone-atlas-progress-v1:<uid>    the copy of an account's progress
-//   bone-atlas-sync-v1:<uid>        { updateTime, dirty } for that copy
+//   bone-atlas-sync-v1:<uid>        { rev, dirty } for that copy
 //   bone-atlas-session-v1           who is logged in
 //   bone-atlas-guest                "1" once someone chose to play without logging in
 import * as Progress from './progress.js';
@@ -36,7 +36,7 @@ const messageFor = (err) => MESSAGES[err instanceof CloudError ? err.code : ''] 
 export function initAccount(app, { storage, config }) {
   const { $ } = app;
   const el = $('#login');
-  const enabled = Boolean(config.apiKey && config.projectId);
+  const enabled = Boolean(config.apiKey && config.databaseURL);
   const cloud = enabled ? createCloud(config) : null;
 
   const read = (key) => { try { return JSON.parse(storage.getItem(key)); } catch { return null; } };
@@ -50,7 +50,7 @@ export function initAccount(app, { storage, config }) {
   let pushing = null;
   let lastPull = 0;
 
-  const meta = () => read(metaKey(session.uid)) ?? { updateTime: null, dirty: false };
+  const meta = () => read(metaKey(session.uid)) ?? { rev: null, dirty: false };
   const setMeta = (m) => write(metaKey(session.uid), m);
   const progressKey = () => (session ? cacheKey(session.uid) : Progress.KEY);
 
@@ -86,12 +86,12 @@ export function initAccount(app, { storage, config }) {
     pushing = (async () => {
       try {
         const sent = JSON.stringify(app.progress);
-        const { updateTime } = await cloud.save(who, app.progress);
+        const { rev } = await cloud.save(who, app.progress);
         write(SESSION_KEY, who);                                  // tokens may have been renewed
         if (session !== who) return;
         // Changes made while the request was on its way still need sending.
         const changed = JSON.stringify(app.progress) !== sent;
-        setMeta({ updateTime, dirty: changed });
+        setMeta({ rev, dirty: changed });
         if (changed) schedule(); else setStatus('saved');
       } catch (err) {
         if (session === who) fault(err);
@@ -127,12 +127,12 @@ export function initAccount(app, { storage, config }) {
       const m = meta();
       const theirs = remote && Progress.parse(remote.json);
       if (!theirs) { await push(); return false; }               // nothing stored yet
-      if (remote.updateTime === m.updateTime) {
+      if (remote.rev === m.rev) {
         if (m.dirty) await push(); else setStatus('saved');
         return false;
       }
       if (m.dirty && Progress.compare(app.progress, theirs) >= 0) { await push(); return false; }
-      setMeta({ updateTime: remote.updateTime, dirty: false });
+      setMeta({ rev: remote.rev, dirty: false });
       adopt(theirs);                                            // may mark it dirty again (a streak rollover)
       setStatus('saved');
       return true;
@@ -196,7 +196,7 @@ export function initAccount(app, { storage, config }) {
       let mine = theirs ?? cached ?? Progress.fresh();
       let dirty = !theirs;
       if (theirs && cached && Progress.compare(cached, theirs) > 0) { mine = cached; dirty = true; }
-      setMeta({ updateTime: remote?.updateTime ?? null, dirty });
+      setMeta({ rev: remote?.rev ?? null, dirty });
 
       // Progress made on this device before anyone logged in: ask whose it is.
       const device = Progress.load(storage);

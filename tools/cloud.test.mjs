@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { createCloud, CloudError, usernameOf, emailFor } from '../js/cloud.js';
 import * as P from '../js/progress.js';
 
-const config = { apiKey: 'KEY', projectId: 'proj', userDomain: 'bone-atlas.example.com' };
+const config = { apiKey: 'KEY', databaseURL: 'https://proj-default-rtdb.asia-southeast1.firebasedatabase.app/', userDomain: 'bone-atlas.example.com' };
+const DB = 'https://proj-default-rtdb.asia-southeast1.firebasedatabase.app';
 const reply = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 // answers: [ [test(url, options), response] ... ]; every call is recorded.
 function scripted(answers) {
@@ -54,49 +55,60 @@ test('sign-in problems are named', async () => {
 test('load reads the stored progress; a learner with none gives null', async () => {
   const p = P.fresh();
   p.lessonsDone = 7;
-  const doc = { fields: { json: { stringValue: JSON.stringify(p) } }, updateTime: 'T1' };
-  const { fetchFn, calls } = scripted([[(u) => u.endsWith('/progress/u1'), reply(200, doc)], [(u) => u.endsWith('/progress/u2'), reply(404, { error: { code: 404, status: 'NOT_FOUND' } })]]);
+  const { fetchFn, calls } = scripted([
+    [(u) => u.includes('/progress/u1.json'), reply(200, { json: JSON.stringify(p), rev: 'r1', name: 'Emma' })],
+    [(u) => u.includes('/progress/u2.json'), reply(200, null)],
+  ]);
   const cloud = createCloud(config, fetchFn);
   const got = await cloud.load(signedIn());
-  assert.equal(calls[0].url, 'https://firestore.googleapis.com/v1/projects/proj/databases/(default)/documents/progress/u1');
-  assert.equal(calls[0].options.headers.Authorization, 'Bearer ID');
+  assert.equal(calls[0].url, `${DB}/progress/u1.json?auth=ID`);
+  assert.equal(calls[0].options.headers, undefined);            // a plain request: no preflight
   assert.equal(P.parse(got.json).lessonsDone, 7);
-  assert.equal(got.updateTime, 'T1');
+  assert.equal(got.rev, 'r1');
   assert.equal(await cloud.load(signedIn({ uid: 'u2' })), null);
 });
 
-test('save writes the progress with a readable summary', async () => {
-  const { fetchFn, calls } = scripted([[(u, o) => o.method === 'PATCH', reply(200, { updateTime: 'T2' })]]);
+test('save writes the progress with a readable summary and a new rev each time', async () => {
+  const { fetchFn, calls } = scripted([[(u, o) => o.method === 'PUT', (u, o) => reply(200, JSON.parse(o.body))]]);
   const p = P.fresh();
   p.lessonsDone = 3;
   p.streak = 2;
-  const out = await createCloud(config, fetchFn).save(signedIn(), p);
-  const { fields } = JSON.parse(calls[0].options.body);
-  assert.equal(out.updateTime, 'T2');
-  assert.deepEqual(JSON.parse(fields.json.stringValue), p);
-  assert.deepEqual([fields.name.stringValue, fields.lessonsDone.integerValue, fields.streak.integerValue], ['Emma', '3', '2']);
+  const cloud = createCloud(config, fetchFn);
+  const first = await cloud.save(signedIn(), p);
+  const second = await cloud.save(signedIn(), p);
+  const sent = JSON.parse(calls[0].options.body);
+  assert.equal(calls[0].url, `${DB}/progress/u1.json?auth=ID`);
+  assert.equal(calls[0].options.headers, undefined);
+  assert.deepEqual(JSON.parse(sent.json), p);
+  assert.deepEqual([sent.name, sent.lessonsDone, sent.streak, sent.rev], ['Emma', 3, 2, first.rev]);
+  assert.notEqual(first.rev, second.rev);
 });
 
 test('an expiring token is renewed before use, and a rejected one is renewed once', async () => {
   const renew = [(u) => u.startsWith('https://securetoken.googleapis.com/v1/token?key=KEY'), reply(200, { id_token: 'ID2', refresh_token: 'RF2', expires_in: '3600' })];
-  let a = scripted([renew, [(u) => u.includes('/progress/'), reply(200, { fields: {}, updateTime: 'T' })]]);
+  let a = scripted([renew, [(u) => u.includes('/progress/'), reply(200, { json: '', rev: 'r' })]]);
   const old = signedIn({ expiresAt: Date.now() + 1000 });
   await createCloud(config, a.fetchFn).load(old);
   assert.equal(a.calls[0].options.body, 'grant_type=refresh_token&refresh_token=RF');
-  assert.equal(a.calls[1].options.headers.Authorization, 'Bearer ID2');
+  assert.ok(a.calls[1].url.endsWith('?auth=ID2'));
   assert.equal(old.refreshToken, 'RF2');
 
   let n = 0;
-  a = scripted([renew, [(u) => u.includes('/progress/'), () => (n++ === 0 ? reply(401, { error: { code: 401, status: 'UNAUTHENTICATED' } }) : reply(200, { fields: {}, updateTime: 'T' }))]]);
+  a = scripted([renew, [(u) => u.includes('/progress/'), () => (n++ === 0 ? reply(401, { error: 'Auth token is expired' }) : reply(200, { json: '', rev: 'r' }))]]);
   await createCloud(config, a.fetchFn).load(signedIn());
-  assert.deepEqual(a.calls.map((c) => new URL(c.url).hostname), ['firestore.googleapis.com', 'securetoken.googleapis.com', 'firestore.googleapis.com']);
+  assert.deepEqual(a.calls.map((c) => new URL(c.url).hostname.split('.').slice(-2).join('.')), ['firebasedatabase.app', 'googleapis.com', 'firebasedatabase.app']);
 });
 
-test('a session that can no longer be renewed is reported as signed out; refused rules as denied', async () => {
+test('a session that cannot be renewed is signed out; rules that refuse are "denied"; a wrong address is "setup"', async () => {
   const dead = scripted([[(u) => u.includes('securetoken'), reply(400, { error: { code: 400, message: 'TOKEN_EXPIRED' } })]]);
   assert.equal(await code(createCloud(config, dead.fetchFn).load(signedIn({ expiresAt: 0 }))), 'signed-out');
-  const rules = scripted([[() => true, reply(403, { error: { code: 403, message: 'Missing or insufficient permissions.', status: 'PERMISSION_DENIED' } })]]);
+  const renew = [(u) => u.includes('securetoken'), reply(200, { id_token: 'ID2', refresh_token: 'RF2', expires_in: '3600' })];
+  const rules = scripted([renew, [() => true, reply(401, { error: 'Permission denied' })]]);
   assert.equal(await code(createCloud(config, rules.fetchFn).save(signedIn(), P.fresh())), 'denied');
+  const expired = scripted([renew, [() => true, reply(401, { error: 'Auth token is expired' })]]);
+  assert.equal(await code(createCloud(config, expired.fetchFn).load(signedIn())), 'signed-out');
+  const wrong = scripted([[() => true, reply(404, { error: '404 Not Found' })]]);
+  assert.equal(await code(createCloud(config, wrong.fetchFn).load(signedIn())), 'setup');
 });
 
 test('changePassword checks the current password first and refuses short ones', async () => {

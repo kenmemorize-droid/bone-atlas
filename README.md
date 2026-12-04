@@ -66,27 +66,29 @@ Accounts are off until `js/firebase-config.js` is filled in. Once it is, the sit
 
 ### Set up Firebase (once, about 10 minutes)
 
-1. Go to <https://console.firebase.google.com>, sign in with a Google account and **Create a project**. Analytics can be left off.
-2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable → Save.** Leave "Email link" off.
+1. Go to <https://console.firebase.google.com>, sign in with a Google account and **Create a new Firebase project**. Analytics can be left off. The left-hand menu used below appears once you are inside the project.
+2. **Authentication → Get started → Sign-in method → Email/Password → Enable → Save.** Leave "Email link" off.
 3. **Authentication → Settings → User actions**: untick **Enable create (sign-up)** and save, so that only you can make accounts.
-4. **Build → Firestore Database → Create database.** Pick a location near you (for Singapore, `asia-southeast1`) and **Start in production mode**.
-5. In Firestore, open the **Rules** tab, replace everything with the rules below and **Publish**:
+4. **Realtime Database → Create database.** Pick a location near you (for Singapore, `asia-southeast1`) and **Start in locked mode**. This is Realtime Database, not Firestore Database: they are two different products.
+5. In Realtime Database, open the **Rules** tab, replace everything with the rules below and **Publish**:
 
-   ```
-   rules_version = '2';
-   service cloud.firestore {
-     match /databases/{database}/documents {
-       match /progress/{uid} {
-         allow read, write: if request.auth != null && request.auth.uid == uid;
+   ```json
+   {
+     "rules": {
+       "progress": {
+         "$uid": {
+           ".read": "auth != null && auth.uid === $uid",
+           ".write": "auth != null && auth.uid === $uid"
+         }
        }
      }
    }
    ```
 
    They let each logged-in learner read and write their own progress and nothing else.
-6. **Project settings (the gear) → General → Your apps → the `</>` web icon → Register app.** Copy `apiKey` and `projectId` from the code it shows into `js/firebase-config.js`.
+6. **Project settings (the gear) → General → Your apps → the `</>` web icon → Register app.** Copy `apiKey` and `databaseURL` from the code it shows into `js/firebase-config.js`. The database address is also shown at the top of the Realtime Database **Data** tab; it looks like `https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app`.
 
-These two values are not secrets: every Firebase web app sends them to the browser. The sign-in and the rules in step 5 are what protect the data.
+These values are not secrets: every Firebase web app sends them to the browser. The sign-in and the rules in step 5 are what protect the data.
 
 ### Add a learner
 
@@ -99,7 +101,7 @@ These two values are not secrets: every Firebase web app sends them to the brows
 
 No mail is ever sent to these addresses. That also means the console's "Reset password" email goes nowhere: to change a password, log in as the learner and use **For grown-ups → Change password**. If a password is forgotten, delete the user and add them again; their progress starts over unless a device still holds a copy.
 
-To see where everyone is, open **Firestore Database → Data → progress**. Each document shows `name`, `lessonsDone`, `streak` and `updatedAt`.
+To see where everyone is, open **Realtime Database → Data → progress**. Each learner's record shows `name`, `lessonsDone`, `streak` and `updatedAt`.
 
 ### What is stored, and how safe it is
 
@@ -115,7 +117,7 @@ css/style.css
 js/main.js       boot, shared state, screen switching
 js/account.js    login screen, and keeping the browser's copy and the account in step
 js/cloud.js      Firebase sign-in and database calls (no DOM)
-js/firebase-config.js   the two settings of your Firebase project
+js/firebase-config.js   the settings of your Firebase project
 js/home.js       home screen and the 60-day map
 js/lesson.js     a lesson session: meet a bone, questions, finish
 js/play.js       free play: Explore and Quiz
@@ -182,11 +184,11 @@ Browser tests in headless Chromium (software WebGL) against the real model, at 1
 - Grown-ups: a preview saves nothing; reset clears progress.
 - Body areas: the head lesson shows 29 bones and the foot lesson 28 (checked by count); ear, arm, hand, chest, back, hips and leg were checked by screenshot.
 - Free play: Explore with everyday and real names, Find a bone, the quiz with pairs lit together.
-- Accounts, against a stand-in for Firebase that behaves like its sign-in and database web interfaces, with three browsers as three devices: wrong password; "Was that you?" answered yes and no; a second device showing the same days; a lesson on one device appearing on the other; changes made offline being sent later; two devices changed apart; password change logging the other device out; log out; play without logging in.
+- Accounts, against a stand-in for Firebase that behaves like its sign-in and Realtime Database web interfaces, with three browsers as three devices: wrong password; "Was that you?" answered yes and no; a second device showing the same days; a lesson on one device appearing on the other; changes made offline being sent later; two devices changed apart; password change logging the other device out; log out; play without logging in.
 
 Not tested:
 
-- Accounts against a real Firebase project. The three Firebase addresses were reachable from the build machine, but there was no project to log in to.
+- Accounts against a real Firebase project. There was no project to log in to, and the Realtime Database address was not reachable from the build machine.
 - Real children. Reading level, lesson length and whether tapping small bones is comfortable for a 7 year old are untried.
 - The jsDelivr and Google Fonts links were not reachable from the build machine. three.js was served locally under the same URLs, and the page was tested with its fallback fonts.
 - No real phone, tablet or GPU, and no browser other than Chromium.

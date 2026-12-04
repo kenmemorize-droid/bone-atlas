@@ -1,13 +1,14 @@
 // js/cloud.js
 // Talks to Firebase over its plain web (REST) interface: sign in with a name and password, and
-// read and write one document per learner. No DOM, no storage, and `fetch` is passed in, so it
+// read and write one record per learner in the Realtime Database. No DOM, no storage, and `fetch` is passed in, so it
 // can be tested in Node.
 //
 // A session is { uid, name, email, idToken, refreshToken, expiresAt }.
-// Each learner's progress is the document  progress/<uid>  in Firestore:
+// Each learner's progress is the record  progress/<uid>  in the Realtime Database:
 //   json         the progress record, as text
+//   rev          a new random id at every save, so a device can tell whether the record changed
 //   name         the name they log in with
-//   lessonsDone, streak, updatedAt   a summary, so a teacher can read the table in the console
+//   lessonsDone, streak, updatedAt   a summary, so a teacher can read the records in the console
 
 // What went wrong, in terms the screens can explain to a child or a teacher.
 //   offline       no connection, or the service did not answer
@@ -43,8 +44,8 @@ export function createCloud(config, fetchFn = (...args) => fetch(...args)) {
   const key = encodeURIComponent(config.apiKey);
   const accounts = (method) => `https://identitytoolkit.googleapis.com/v1/accounts:${method}?key=${key}`;
   const tokenUrl = `https://securetoken.googleapis.com/v1/token?key=${key}`;
-  const docUrl = (uid) =>
-    `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/(default)/documents/progress/${encodeURIComponent(uid)}`;
+  const base = String(config.databaseURL ?? '').replace(/\/+$/, '');
+  const recordUrl = (uid, idToken) => `${base}/progress/${encodeURIComponent(uid)}.json?auth=${encodeURIComponent(idToken)}`;
 
   async function call(url, options) {
     let res;
@@ -59,11 +60,13 @@ export function createCloud(config, fetchFn = (...args) => fetch(...args)) {
   }
 
   function fail({ status, body }) {
-    const message = body?.error?.message ?? `HTTP ${status}`;
+    // Sign-in answers { error: { message } }; the database answers { error: "..." }.
+    const message = body?.error?.message ?? (typeof body?.error === 'string' ? body.error : `HTTP ${status}`);
     for (const [pattern, code] of signInErrors) if (pattern.test(message)) return new CloudError(code, message);
     if (status >= 500 || status === 429) return new CloudError('offline', message);
-    if (status === 403 || body?.error?.status === 'PERMISSION_DENIED') return new CloudError('denied', message);
+    if (status === 403 || /permission denied/i.test(message)) return new CloudError('denied', message);
     if (status === 401) return new CloudError('signed-out', message);
+    if (status === 404) return new CloudError('setup', `${message} (is databaseURL right?)`);
     return new CloudError('setup', message);
   }
 
@@ -102,13 +105,13 @@ export function createCloud(config, fetchFn = (...args) => fetch(...args)) {
     return session.idToken;
   }
 
-  // One request to the learner's document; a rejected token is renewed once and tried again.
-  async function doc(session, options) {
+  // One request to the learner's record. The database answers 401 both for a token that has
+  // run out and for a refusal by the rules, so the token is renewed once and the request tried
+  // again; what is still refused after that is the rules.
+  async function record(session, options) {
     for (let attempt = 0; ; attempt++) {
       const idToken = await token(session, attempt > 0);
-      const res = await call(docUrl(session.uid), {
-        ...options, headers: { ...options.headers, Authorization: `Bearer ${idToken}` },
-      });
+      const res = await call(recordUrl(session.uid, idToken), options);
       if (res.status === 401 && attempt === 0) continue;
       return res;
     }
@@ -116,25 +119,29 @@ export function createCloud(config, fetchFn = (...args) => fetch(...args)) {
 
   // The stored progress, or null when this learner has none yet.
   async function load(session) {
-    const res = await doc(session, { method: 'GET', headers: {} });
-    if (res.status === 404) return null;
+    const res = await record(session, { method: 'GET' });
     if (!res.ok) throw fail(res);
-    return { json: res.body.fields?.json?.stringValue ?? '', updateTime: res.body.updateTime };
+    if (!res.body) return null;
+    return { json: res.body.json ?? '', rev: res.body.rev ?? '' };
   }
 
+  // No Content-Type header on purpose: the browser then sends the request straight away,
+  // without first asking the database for permission to send one.
   async function save(session, progress) {
-    const fields = {
-      json: { stringValue: JSON.stringify(progress) },
-      name: { stringValue: session.name },
-      lessonsDone: { integerValue: String(progress.lessonsDone) },
-      streak: { integerValue: String(progress.streak) },
-      updatedAt: { integerValue: String(Date.now()) },
-    };
-    const res = await doc(session, {
-      method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }),
+    const rev = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    const res = await record(session, {
+      method: 'PUT',
+      body: JSON.stringify({
+        json: JSON.stringify(progress),
+        rev,
+        name: session.name,
+        lessonsDone: progress.lessonsDone,
+        streak: progress.streak,
+        updatedAt: Date.now(),
+      }),
     });
     if (!res.ok) throw fail(res);
-    return { updateTime: res.body.updateTime };
+    return { rev };
   }
 
   // Checks the current password by signing in again, then sets the new one. Other devices that
