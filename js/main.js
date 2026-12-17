@@ -14,6 +14,7 @@ import { initHome } from './home.js';
 import { initLesson } from './lesson.js';
 import { initPlay } from './play.js';
 import { initSpread } from './spread.js';
+import { initBook } from './book.js';
 
 const $ = (sel) => document.querySelector(sel);
 const card = $('#namecard');
@@ -104,12 +105,13 @@ const app = {
     state.screen = screen;
     $('#home').hidden = screen !== 'home';
     $('#login').hidden = screen !== 'login';
+    $('#book').hidden = screen !== 'book';
     $('#lessonbar').hidden = $('#lessoncard').hidden = screen !== 'lesson';
     $('#toolbar').hidden = screen !== 'play';
     $('#credit').hidden = screen !== 'play';
     if (screen !== 'play') $('#panel').hidden = true;
     showName(null);
-    viewer.setPaused(screen === 'home' || screen === 'login');
+    viewer.setPaused(screen === 'home' || screen === 'login' || screen === 'book');
     updateInsets(true);
   },
 };
@@ -121,6 +123,7 @@ if (app.notice.frozen || app.notice.lost) app.save();
 
 app.spread = initSpread(app);
 app.home = initHome(app);
+app.book = initBook(app);
 app.lesson = initLesson(app);
 app.play = initPlay(app);
 

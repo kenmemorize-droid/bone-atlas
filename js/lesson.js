@@ -10,6 +10,7 @@
 //   preview   any day, for grown-ups. Saves nothing.
 import { pick, pickAround } from './bones.js';
 import * as Progress from './progress.js';
+import { esc } from './account.js';
 
 const shuffle = (a) => {
   for (let i = a.length - 1; i > 0; i--) {
@@ -71,6 +72,27 @@ export function initLesson(app) {
     app.updateInsets();
     s.view = viewFor(item, focus);
     viewer.flyToSphere(s.view.center, s.view.radius, s.view.dir, 800);
+  }
+
+  // --- memory stories -------------------------------------------------
+  // The learner's own story for a bone: written while meeting it, shown again after a question.
+  function storyBox(it) {
+    const note = Progress.noteOf(app.progress, it.id);
+    const sci = app.realName(it) ? lower(it.name) : lower(it.kid);
+    return `
+      <details class="story-box"${note ? ' open' : ''}>
+        <summary>${note ? 'My memory story' : 'Add a memory story'}</summary>
+        <textarea id="lesson-note" rows="2" maxlength="${Progress.NOTE_MAX}" placeholder="A story or trick that helps you remember the ${esc(sci)}">${esc(note)}</textarea>
+      </details>`;
+  }
+  function wireStory(it) {
+    const area = $('#lesson-note');
+    if (!area) return;
+    let timer = null;
+    const store = () => { clearTimeout(timer); timer = null; if (Progress.setNote(app.progress, it.id, area.value)) app.save(); };
+    area.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(store, 700); });
+    area.addEventListener('blur', () => { if (timer) store(); });
+    area.closest('details').addEventListener('toggle', () => app.updateInsets());
   }
 
   // --- spread out ---------------------------------------------------
@@ -147,7 +169,9 @@ export function initLesson(app) {
       <p class="fact"><b>Fun fact</b>${it.fact}</p>
       ${it.bones.length > 1 ? '<p class="meta">You have two of these: one on each side of your body.</p>' : ''}
       ${groupFor(it) && !app.spread.open ? `<p class="meta">Tip: tap <b>Spread out</b> at the top to pull the ${groupFor(it).label.toLowerCase()} apart and see each one.</p>` : ''}
+      ${s.save === 'none' ? '' : storyBox(it)}
       <button class="primary" id="next">Got it!</button>`;
+    wireStory(it);
     $('#next').onclick = next;
     setView(it, true);
     keepSpread(step, it);
@@ -222,6 +246,8 @@ export function initLesson(app) {
     more.hidden = false;
     more.className = ok ? 'fact' : '';
     more.innerHTML = ok ? `<b>Fun fact</b>${it.fact}` : it.where;
+    const story = Progress.noteOf(app.progress, it.id);
+    if (story) more.insertAdjacentHTML('afterend', `<p class="fact story"><b>Your memory story</b>${esc(story)}</p>`);
     const btn = $('#next');
     btn.hidden = false;
     btn.textContent = s.i === s.steps.length - 1 ? 'Finish' : 'Next';

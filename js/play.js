@@ -107,7 +107,9 @@ export function initPlay(app) {
   }
 
   // --- toolbar --------------------------------------------------------
-  $('#go-home').onclick = () => app.home.open();
+  // The home button goes back to where free play was opened from (the map, or the bone book).
+  let back = null;
+  $('#go-home').onclick = () => (back ?? app.home.open)();
 
   $('#side').addEventListener('change', (e) => {
     state.side = e.target.value;
@@ -337,7 +339,8 @@ export function initPlay(app) {
 
   return {
     onTap,
-    open(mode) {
+    open(mode, { back: returnTo = null } = {}) {
+      back = returnTo;
       state.only = null;
       state.highlight = new Set();
       state.peeled.clear();
@@ -345,6 +348,17 @@ export function initPlay(app) {
       setMode(mode);
       app.refresh();
       viewer.resetView(0);
+    },
+    // Explore with one bone picked and the camera on it (from the bone book).
+    showBone(id, { back: returnTo = null } = {}) {
+      this.open('explore', { back: returnTo });
+      ensureVisible([id]);
+      select(id);
+      // Close enough to see its shape, far enough to see the bones around it.
+      const box = byId.get(id).box;
+      const radius = box.getSize(box.min.clone()).length() / 2;
+      app.updateInsets();
+      viewer.flyToSphere(box.getCenter(box.min.clone()), Math.max(radius * 3.5, 0.04));
     },
   };
 }

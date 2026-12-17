@@ -27,7 +27,34 @@ export const fresh = () => ({
   frozenDays: [],
   stars: 0,
   items: {},               // item id -> { box, due, seen, tricky, right, wrong }
+  notes: {},               // item id -> { text, at }: the learner's own memory story
 });
+
+// --- memory stories ---------------------------------------------------
+export const NOTE_MAX = 600;
+export const noteOf = (p, id) => p.notes?.[id]?.text ?? '';
+
+// Returns true when the story changed. An emptied story is kept as an empty entry with its time,
+// so that a device which still has the old text does not bring it back when the two sync.
+export function setNote(p, id, text) {
+  const clean = String(text).slice(0, NOTE_MAX);
+  if (clean.trim() === noteOf(p, id).trim()) return false;
+  p.notes ??= {};
+  p.notes[id] = { text: clean.trim() ? clean : '', at: Date.now() };
+  return true;
+}
+
+// Bring stories written on another copy of the same account into this one; for a story written
+// in both, the later one wins. Returns true when `into` changed.
+export function mergeNotes(into, from) {
+  let changed = false;
+  into.notes ??= {};
+  for (const [id, note] of Object.entries(from?.notes ?? {})) {
+    const mine = into.notes[id];
+    if (!mine || note.at > mine.at) { into.notes[id] = note; changed = true; }
+  }
+  return changed;
+}
 
 // Turn stored text back into progress. Returns null when it is not usable.
 export function parse(text) {

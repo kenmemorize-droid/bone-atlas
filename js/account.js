@@ -131,10 +131,17 @@ export function initAccount(app, { storage, config }) {
         if (m.dirty) await push(); else setStatus('saved');
         return false;
       }
-      if (m.dirty && Progress.compare(app.progress, theirs) >= 0) { await push(); return false; }
+      if (m.dirty && Progress.compare(app.progress, theirs) >= 0) {
+        // Keep this device's copy, with any stories written on the other device.
+        if (Progress.mergeNotes(app.progress, theirs)) Progress.save(storage, app.progress, progressKey());
+        await push();
+        return false;
+      }
+      const keptStories = m.dirty && Progress.mergeNotes(theirs, app.progress);
       setMeta({ rev: remote.rev, dirty: false });
       adopt(theirs);                                            // may mark it dirty again (a streak rollover)
-      setStatus('saved');
+      if (keptStories) changed();                               // stories written here still need sending
+      else setStatus('saved');
       return true;
     } catch (err) {
       if (session === who) fault(err);
@@ -196,6 +203,8 @@ export function initAccount(app, { storage, config }) {
       let mine = theirs ?? cached ?? Progress.fresh();
       let dirty = !theirs;
       if (theirs && cached && Progress.compare(cached, theirs) > 0) { mine = cached; dirty = true; }
+      // Memory stories from both copies are kept, the later one where both have one.
+      if (theirs && cached && Progress.mergeNotes(mine, mine === cached ? theirs : cached)) dirty = true;
       setMeta({ rev: remote?.rev ?? null, dirty });
 
       // Progress made on this device before anyone logged in: ask whose it is.
@@ -226,6 +235,7 @@ export function initAccount(app, { storage, config }) {
     $('#whose-yes').onclick = () => {
       remove(Progress.KEY);                         // it now lives in the account
       setMeta({ ...meta(), dirty: true });
+      Progress.mergeNotes(device, mine);
       enter(device);
     };
     $('#whose-no').onclick = () => enter(mine);

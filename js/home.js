@@ -146,6 +146,7 @@ export function initHome(app) {
           <button id="tricky" ${tricky ? '' : 'disabled'}>${tricky ? `Practise ${plural(tricky, 'tricky bone')}` : 'No tricky bones'}</button>
           <button id="explore">Explore the skeleton</button>
           <button id="freequiz">Free quiz</button>
+          <button id="open-book">My bone book</button>
         </div>
         <h2>Your 60-day map</h2>
         <div id="daydetail">${dayDetail(p, today)}</div>
@@ -193,6 +194,7 @@ export function initHome(app) {
     }
     on('#explore', () => app.play.open('explore'));
     on('#freequiz', () => app.play.open('test'));
+    on('#open-book', () => app.book.open());
     on('#preview', () => {
       const n = Math.round(Number(el.querySelector('#preview-day').value));
       if (n >= 1 && n <= total) app.lesson.startPreview(n - 1);

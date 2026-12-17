@@ -28,6 +28,8 @@ Then open <http://localhost:8000>.
 | Recap timing | A bone answered right comes back after 1, 2, 4, 8, then 16 days. A wrong answer brings it back the next day |
 | After day 60 | A daily practice of 5 bones keeps the streak going |
 | Spread out | For the crowded groups (the wrist, the ankle, the ear bones, the bones inside the nose): a **Spread out** button zooms in, pulls the group's bones apart, fades everything else and puts a short name tag on each ("Moon", "Pea", "Hook"). In a lesson the tags are hidden while a question is open and come back once it is answered. In Explore, tap a bone of the group first. Tapping only reaches the spread-out bones |
+| My bone book | From the home screen: every bone name in the order of the map, with a picture of the bone on its own, the scientific name first, the everyday name, a one-line description, whether it is learned, tricky or still to come, and a **My memory story** box. Filter by learned, tricky or all; search names and stories. **Test myself** hides the names and stories so the learner names each bone from its shape, then taps **Show the name**. Tapping a picture shows the bone in 3D among its neighbours |
+| Memory stories | Written in the bone book or while meeting a bone in a lesson ("Add a memory story"), and shown again after a question about that bone. Saved with the learner's progress, so they follow a logged-in learner to every device. When two devices each changed stories while out of touch, every story is kept, and for the same bone the later one wins |
 | Free play | **Explore the skeleton** (tap, X-ray, Peel, Find a bone) and **Free quiz** (Find it, Name it) on the whole skeleton, any time. Neither affects the streak |
 | For grown-ups | At the bottom of the home screen: preview any day without changing progress, and reset progress |
 
@@ -123,6 +125,7 @@ js/home.js       home screen and the 60-day map
 js/lesson.js     a lesson session: meet a bone, questions, finish
 js/play.js       free play: Explore and Quiz
 js/spread.js     Spread out: pull a crowded group apart, with name tags
+js/book.js       My bone book: pictures, names and memory stories
 js/progress.js   streak, freezes, recap schedule, lesson steps (no DOM, no three.js)
 js/quiz.js       free-quiz logic (no DOM, no three.js)
 js/viewer.js     three.js scene, camera, camera flights

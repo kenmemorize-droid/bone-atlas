@@ -174,3 +174,32 @@ test('spread-out groups: real bones, each in one group, with tags, inside one le
   }
   assert.deepEqual(m.groups.map((g) => g.id), ['wrist-l', 'wrist-r', 'ankle-l', 'ankle-r', 'ear-l', 'ear-r', 'nose']);
 });
+
+test('memory stories: set, clear, and keep the later one when two copies meet', () => {
+  const a = P.fresh();
+  assert.equal(P.noteOf(a, 'lunate'), '');
+  assert.equal(P.setNote(a, 'lunate', 'LUNA = moon'), true);
+  assert.equal(P.setNote(a, 'lunate', 'LUNA = moon  '), false);        // only spaces changed
+  assert.equal(P.noteOf(a, 'lunate'), 'LUNA = moon');
+  assert.equal(P.setNote(a, 'x', 'y'.repeat(P.NOTE_MAX + 50)), true);
+  assert.equal(P.noteOf(a, 'x').length, P.NOTE_MAX);
+
+  const b = P.fresh();
+  b.notes.lunate = { text: 'older story', at: a.notes.lunate.at - 1000 };
+  b.notes.hamate = { text: 'HAMate has a hook', at: 5 };
+  assert.equal(P.mergeNotes(a, b), true);
+  assert.equal(P.noteOf(a, 'lunate'), 'LUNA = moon');                  // a's is later
+  assert.equal(P.noteOf(a, 'hamate'), 'HAMate has a hook');            // only b had it
+  assert.equal(P.mergeNotes(a, b), false);
+
+  // A cleared story stays cleared when an older copy still has the text.
+  P.setNote(a, 'hamate', '');
+  assert.equal(P.noteOf(a, 'hamate'), '');
+  assert.equal(P.mergeNotes(a, b), false);
+  assert.equal(P.noteOf(a, 'hamate'), '');
+
+  // Records saved before stories existed still load, with no stories.
+  const old = { ...P.fresh() };
+  delete old.notes;
+  assert.deepEqual(P.parse(JSON.stringify(old)).notes, {});
+});
