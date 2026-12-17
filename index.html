@@ -19,6 +19,7 @@
 </head>
 <body>
   <div id="stage"></div>
+  <div id="tags" aria-hidden="true"></div>
   <div id="loading">Getting your skeleton ready…</div>
 
   <!-- Login: only shown when accounts are set up (js/firebase-config.js) -->
@@ -31,6 +32,7 @@
   <header id="lessonbar" hidden>
     <button id="quit" class="round" aria-label="Back to my map"></button>
     <div id="dots" aria-hidden="true"></div>
+    <button id="lesson-spread" class="small spread" aria-pressed="false" hidden>Spread out</button>
     <button id="lesson-view" class="small">Turn back</button>
   </header>
   <section id="lessoncard" hidden aria-live="polite"></section>
@@ -51,6 +53,7 @@
     <button id="xray" aria-pressed="false" title="See through the bones. Tap the same spot again to reach the bone behind.">X-ray</button>
     <button id="peel" aria-pressed="false" title="Tap a bone to take it away and see what is behind it.">Peel</button>
     <button id="restore" title="Put back the bones you peeled away.">Put back</button>
+    <button id="spread" class="spread" aria-pressed="false" disabled title="Tap a wrist, ankle, ear or nose bone first, then pull its group apart.">Spread out</button>
     <button id="reset">Whole skeleton</button>
     <input id="find" list="bone-names" placeholder="Find a bone" autocomplete="off" aria-label="Find a bone">
     <datalist id="bone-names"></datalist>

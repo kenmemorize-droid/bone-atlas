@@ -414,6 +414,53 @@ const areas = [
 ];
 for (const a of areas) a.frame ??= a.show;
 
+// ---------------------------------------------------------------- spread-out groups
+// Crowded groups of small bones that the "Spread out" button pulls apart, each with a short
+// name tag per bone. `factor` is how far apart they move (1 = the gaps between their centres
+// double); `dir` is where the camera looks from, for the left side (x is mirrored for the right).
+// `nudge` moves a bone a little further, in metres, where spreading alone leaves it hidden
+// behind a neighbour (the pea bone sits on top of the three-cornered bone). `oneTag`: a pair
+// that is shown side by side gets one tag, on its left bone.
+const groupDefs = [
+  { id: 'wrist', label: 'Wrist bones', factor: 1.4, dir: [0.15, 0.05, 1], perSide: true,
+    nudge: { pisiform: [-0.016, -0.006, 0.008] },
+    tags: { scaphoid: 'Boat', lunate: 'Moon', triquetrum: 'Three-corner', pisiform: 'Pea',
+      trapezium: 'Thumb-base', trapezoid: 'Wedge', capitate: 'Biggest', hamate: 'Hook' } },
+  { id: 'ankle', label: 'Ankle and foot bones', factor: 1.6, dir: [0.35, 1, 0.55], perSide: true,
+    tags: { talus: 'Ankle', calcaneus: 'Heel', navicular: 'Boat', cuboid: 'Cube',
+      'medial-cuneiform': 'Inner wedge', 'intermediate-cuneiform': 'Middle wedge', 'lateral-cuneiform': 'Outer wedge' } },
+  { id: 'ear', label: 'Ear bones', factor: 1.9, dir: [1, 0.15, 0.4], perSide: true,
+    tags: { malleus: 'Hammer', incus: 'Anvil', stapes: 'Stirrup' } },
+  { id: 'nose', label: 'Bones inside your nose', factor: 1.5, dir: [0.75, 0.2, 0.65], perSide: false, oneTag: true,
+    tags: { 'ethmoid-bone': 'Sieve', vomer: 'Nose wall', 'inferior-nasal-concha': 'Nose shell',
+      'palatine-bone': 'Palate', 'lacrimal-bone': 'Tear', 'nasal-bone': 'Nose bridge' } },
+];
+const groups = [];
+for (const g of groupDefs) {
+  const sides = g.perSide ? [['l', 1], ['r', -1]] : [[null, 1]];
+  for (const [side, mirror] of sides) {
+    const members = [];
+    const tags = {};
+    const nudge = {};
+    for (const [itemId, tag] of Object.entries(g.tags)) {
+      const item = items.find((it) => it.id === itemId);
+      if (!item) throw new Error(`group ${g.id}: unknown item ${itemId}`);
+      for (const boneId of item.bones) {
+        if (side && !boneId.endsWith(`-${side}`)) continue;
+        members.push(boneId);
+        if (!g.oneTag || item.bones.length === 1 || boneId.endsWith('-l')) tags[boneId] = tag;
+        const n = g.nudge?.[itemId];
+        // Mirror the nudge for the right side of the body.
+        if (n) nudge[boneId] = boneId.endsWith('-r') ? [-n[0], n[1], n[2]] : n;
+      }
+    }
+    groups.push({
+      id: side ? `${g.id}-${side}` : g.id, label: g.label, factor: g.factor,
+      dir: [g.dir[0] * mirror, g.dir[1], g.dir[2]], bones: members, tags, nudge,
+    });
+  }
+}
+
 // ---------------------------------------------------------------- viewing directions
 // Some bones cannot be seen from their area's usual side (the back-of-head bone from the front,
 // for one). tools/view-overrides.json lists a better direction for those. It is measured in a
@@ -471,7 +518,7 @@ chapters.forEach((c, i) => {
 });
 
 writeFileSync(new URL('../data/bones.json', import.meta.url),
-  JSON.stringify({ regions, areas, chapters, lessons, items, bones }, null, 1) + '\n');
+  JSON.stringify({ regions, areas, groups, chapters, lessons, items, bones }, null, 1) + '\n');
 writeFileSync(new URL('./mesh-sources.json', import.meta.url), JSON.stringify(sources, null, 1) + '\n');
 console.log(`${bones.length} bones, ${items.length} items, ${lessons.length} lessons, ${sources.length} meshes, ` +
   `core: ${items.filter((it) => it.core).length} items`);

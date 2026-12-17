@@ -70,6 +70,12 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
 .row { display: flex; flex-wrap: wrap; gap: .5rem; }
 #credit { position: fixed; left: var(--gutter-l); right: var(--gutter-r); bottom: calc(.25rem + var(--inset-b)); font-size: 11px; line-height: 1.2; color: var(--muted); pointer-events: none; }
 
+/* ---------- spread out */
+#tags { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#tags span { position: absolute; left: 0; top: 0; padding: .1rem .55rem; border-radius: 999px; background: var(--surface-veil); border: 1.5px solid var(--line); font-weight: 800; font-size: .85rem; white-space: nowrap; }
+#tags span.lit { background: var(--glow); border-color: var(--glow); color: #04203f; }
+button.spread:not(:disabled):not([aria-pressed="true"]) { border-color: var(--go); }
+
 /* ---------- lesson */
 #lessonbar { flex-wrap: nowrap; }
 #dots { flex: 1; display: flex; gap: 4px; min-width: 0; }

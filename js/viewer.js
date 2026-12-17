@@ -129,6 +129,7 @@ export function createViewer(container) {
   controls.addEventListener('start', () => { tween = null; });
 
   let paused = false;
+  const frameFns = [];
   renderer.setAnimationLoop(() => {
     if (paused) return;
     stepTween();
@@ -137,6 +138,8 @@ export function createViewer(container) {
     camera.near = Math.max(d / 100, 0.0005);     // keeps tiny bones from being clipped
     camera.updateProjectionMatrix();
     controls.update();
+    camera.updateMatrixWorld();
+    for (const fn of frameFns) fn();
     renderer.render(scene, camera);
   });
 
@@ -144,6 +147,8 @@ export function createViewer(container) {
   const api = {
     scene, camera, renderer, controls, homeBox: null,
     flyTo, flyToSphere,
+    // Run fn on every drawn frame, after the camera has moved.
+    onFrame(fn) { frameFns.push(fn); },
     // Stop drawing while the 3D view is covered by another screen.
     setPaused(value) { paused = value; },
     // snap = true applies the shift at once (used when a screen first appears).

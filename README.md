@@ -27,6 +27,7 @@ Then open <http://localhost:8000>.
 | Tricky bones | A wrong answer puts the bone on the tricky list, brings it back in the next day's recap and asks it once more at the end of the lesson. Two right answers in a row take it off the list. **Practise tricky bones** on the home screen runs just those |
 | Recap timing | A bone answered right comes back after 1, 2, 4, 8, then 16 days. A wrong answer brings it back the next day |
 | After day 60 | A daily practice of 5 bones keeps the streak going |
+| Spread out | For the crowded groups (the wrist, the ankle, the ear bones, the bones inside the nose): a **Spread out** button zooms in, pulls the group's bones apart, fades everything else and puts a short name tag on each ("Moon", "Pea", "Hook"). In a lesson the tags are hidden while a question is open and come back once it is answered. In Explore, tap a bone of the group first. Tapping only reaches the spread-out bones |
 | Free play | **Explore the skeleton** (tap, X-ray, Peel, Find a bone) and **Free quiz** (Find it, Name it) on the whole skeleton, any time. Neither affects the streak |
 | For grown-ups | At the bottom of the home screen: preview any day without changing progress, and reset progress |
 
@@ -121,6 +122,7 @@ js/firebase-config.js   the settings of your Firebase project
 js/home.js       home screen and the 60-day map
 js/lesson.js     a lesson session: meet a bone, questions, finish
 js/play.js       free play: Explore and Quiz
+js/spread.js     Spread out: pull a crowded group apart, with name tags
 js/progress.js   streak, freezes, recap schedule, lesson steps (no DOM, no three.js)
 js/quiz.js       free-quiz logic (no DOM, no three.js)
 js/viewer.js     three.js scene, camera, camera flights

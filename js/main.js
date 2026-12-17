@@ -13,6 +13,7 @@ import { initAccount } from './account.js';
 import { initHome } from './home.js';
 import { initLesson } from './lesson.js';
 import { initPlay } from './play.js';
+import { initSpread } from './spread.js';
 
 const $ = (sel) => document.querySelector(sel);
 const card = $('#namecard');
@@ -24,6 +25,7 @@ const state = {
   only: null,                // Set of bone ids a lesson keeps visible, or null for all
   selected: null,            // one bone picked in Explore
   highlight: new Set(),      // bones lit up by a lesson or a quiz
+  spread: null,              // Set of bone ids spread out (spread.js), or null
   quiz: null,
 };
 
@@ -78,7 +80,7 @@ function refresh() {
   const lit = new Set(state.highlight);
   if (state.selected) lit.add(state.selected);
   const deep = [...lit].some((id) => byId.get(id)?.deep);
-  paint(bones, { xray: state.xray || deep, highlight: lit });
+  paint(bones, { xray: state.xray || deep || Boolean(state.spread), highlight: lit, keep: state.spread ?? undefined });
 }
 
 // The name card: everyday name on top, the real name (and side) below.
@@ -95,7 +97,10 @@ const app = {
   today: () => Progress.dayNumber(),
   save() { app.account.changed(); },    // keeps the copy in this browser and sends it to the account
   refresh, showName, realName, updateInsets,
+  // The bones a tap can reach: only the spread-out group while one is open.
+  pickable() { return state.spread ? bones.filter((b) => state.spread.has(b.id)) : bones; },
   show(screen) {
+    app.spread?.hide({ instant: true });
     state.screen = screen;
     $('#home').hidden = screen !== 'home';
     $('#login').hidden = screen !== 'login';
@@ -114,6 +119,7 @@ app.progress = start.progress;
 app.notice = Progress.rollover(app.progress, app.today());
 if (app.notice.frozen || app.notice.lost) app.save();
 
+app.spread = initSpread(app);
 app.home = initHome(app);
 app.lesson = initLesson(app);
 app.play = initPlay(app);

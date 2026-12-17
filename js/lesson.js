@@ -21,7 +21,7 @@ const shuffle = (a) => {
 const lower = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 
 export function initLesson(app) {
-  const { $, icons, viewer, bones, byId, items, itemById, areaById, manifest, state } = app;
+  const { $, icons, viewer, byId, items, itemById, areaById, manifest, state } = app;
   const cardEl = $('#lessoncard');
   const dots = $('#dots');
   let s = null;               // the running session
@@ -73,6 +73,39 @@ export function initLesson(app) {
     viewer.flyToSphere(s.view.center, s.view.radius, s.view.dir, 800);
   }
 
+  // --- spread out ---------------------------------------------------
+  // The crowded group (wrist, ankle, ear, inside the nose) a lesson bone belongs to, if any.
+  const spreadBtn = $('#lesson-spread');
+  function groupFor(item) {
+    const id = shownBones(item).find((b) => app.spread.groupOf(b));
+    return id ? app.spread.groupOf(id) : null;
+  }
+  const labelsNow = (step) => step.type === 'learn' || step.done;
+  function drawSpreadButton() {
+    const on = Boolean(app.spread.open);
+    spreadBtn.textContent = on ? 'Put together' : 'Spread out';
+    spreadBtn.setAttribute('aria-pressed', String(on));
+  }
+  // After a step has set up its view: keep the group spread out if it already was.
+  function keepSpread(step, item) {
+    const g = groupFor(item);
+    if (g && app.spread.open === g) app.spread.show(g.id, { withLabels: labelsNow(step) });
+    drawSpreadButton();
+  }
+  spreadBtn.onclick = () => {
+    if (!s) return;
+    const step = s.steps[s.i];
+    const g = groupFor(itemById.get(step.id));
+    if (!g) return;
+    if (app.spread.open) {
+      app.spread.hide();
+      if (s.view) viewer.flyToSphere(s.view.center, s.view.radius, s.view.dir, 600);
+    } else {
+      app.spread.show(g.id, { withLabels: labelsNow(step) });
+    }
+    drawSpreadButton();
+  };
+
   function reveal(item) {
     state.highlight = new Set(shownBones(item));
     app.refresh();
@@ -94,6 +127,9 @@ export function initLesson(app) {
     const step = s.steps[s.i];
     const it = itemById.get(step.id);
     drawDots();
+    const g = groupFor(it);
+    spreadBtn.hidden = !g;
+    if (app.spread.open && app.spread.open !== g) app.spread.hide({ instant: true });
     if (step.type === 'learn') return showLearn(step, it);
     step.tries = 0;
     step.done = false;
@@ -110,9 +146,11 @@ export function initLesson(app) {
       <p>${it.where}</p>
       <p class="fact"><b>Fun fact</b>${it.fact}</p>
       ${it.bones.length > 1 ? '<p class="meta">You have two of these: one on each side of your body.</p>' : ''}
+      ${groupFor(it) && !app.spread.open ? `<p class="meta">Tip: tap <b>Spread out</b> at the top to pull the ${groupFor(it).label.toLowerCase()} apart and see each one.</p>` : ''}
       <button class="primary" id="next">Got it!</button>`;
     $('#next').onclick = next;
     setView(it, true);
+    keepSpread(step, it);
   }
 
   function showFind(step, it) {
@@ -125,6 +163,7 @@ export function initLesson(app) {
       <button class="primary" id="next" hidden>Next</button>`;
     $('#next').onclick = next;
     setView(it, false);
+    keepSpread(step, it);
   }
 
   function showName(step, it) {
@@ -156,6 +195,7 @@ export function initLesson(app) {
     });
     $('#next').onclick = next;
     setView(it, true);
+    keepSpread(step, it);
   }
 
   // The answer to a question is final: record it, show the bone, offer Next.
@@ -172,6 +212,7 @@ export function initLesson(app) {
       drawDots();
     }
     reveal(it);
+    if (app.spread.open) app.spread.setLabels(true);     // the answer is out: name tags back on
     const fb = $('#fb');
     fb.className = `feedback ${ok ? 'good' : 'bad'}`;
     fb.innerHTML = ok
@@ -192,11 +233,11 @@ export function initLesson(app) {
     if (!s) return;
     const step = s.steps[s.i];
     if (step?.type !== 'ask' || step.q !== 'find' || step.done) return;
-    const hit = pick(e, viewer, bones)[0];
+    const hit = pick(e, viewer, app.pickable())[0];
     if (!hit) return;                                   // a tap on empty space is not an answer
     const it = itemById.get(step.id);
     // Forgive a near miss: a finger is wider than a small bone.
-    const ok = byId.get(hit).item === it.id || [...pickAround(e, viewer, bones)].some((id) => byId.get(id).item === it.id);
+    const ok = byId.get(hit).item === it.id || [...pickAround(e, viewer, app.pickable())].some((id) => byId.get(id).item === it.id);
     if (ok) return settle(step, it, step.tries === 0);
     step.tries += 1;
     if (step.tries >= 2) return settle(step, it, false);
@@ -257,6 +298,8 @@ export function initLesson(app) {
       ${s.kind === 'preview' ? '<p class="meta">This was a preview. Nothing was saved.</p>' : ''}
       <button class="primary" id="next">Back to my map</button>`;
     $('#next').onclick = close;
+    app.spread.hide({ instant: true });
+    spreadBtn.hidden = true;
     // Leave the session's last body area on show, with today's new bones lit.
     const lastItem = itemById.get(s.steps[s.steps.length - 1].id);
     const area = areaById.get(lastItem.area);
@@ -285,7 +328,10 @@ export function initLesson(app) {
   }
 
   $('#quit').onclick = close;
-  $('#lesson-view').onclick = () => { if (s?.view) viewer.flyToSphere(s.view.center, s.view.radius, s.view.dir, 500); };
+  $('#lesson-view').onclick = () => {
+    if (app.spread.look()) return;
+    if (s?.view) viewer.flyToSphere(s.view.center, s.view.radius, s.view.dir, 500);
+  };
 
   return {
     onTap, viewFor,

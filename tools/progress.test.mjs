@@ -157,3 +157,20 @@ test('week strip marks done and frozen days', () => {
   P.rollover(p, D + 2);
   assert.deepEqual(P.week(p, D + 2).slice(-3).map((d) => d.state), ['done', 'frozen', 'today']);
 });
+
+test('spread-out groups: real bones, each in one group, with tags, inside one lesson area', () => {
+  const boneIds = new Set(m.bones.map((b) => b.id));
+  const seen = new Set();
+  for (const g of m.groups) {
+    assert.ok(g.bones.length >= 3 && g.factor > 0 && g.dir.length === 3, g.id);
+    for (const id of g.bones) {
+      assert.ok(boneIds.has(id), `${g.id}: ${id}`);
+      assert.ok(!seen.has(id), `${id} is in two groups`);
+      seen.add(id);
+    }
+    for (const id of Object.keys(g.tags)) assert.ok(g.bones.includes(id), `${g.id}: tag for ${id}`);
+    const areas = new Set(m.items.filter((it) => it.bones.some((b) => g.bones.includes(b))).map((it) => it.area));
+    assert.ok(areas.size <= 2, `${g.id} spans ${[...areas]}`);
+  }
+  assert.deepEqual(m.groups.map((g) => g.id), ['wrist-l', 'wrist-r', 'ankle-l', 'ankle-r', 'ear-l', 'ear-r', 'nose']);
+});

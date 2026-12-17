@@ -65,10 +65,11 @@ export function applyVisibility(bones, { side, peeled, only = null }) {
 }
 
 // Appearance is derived from state: highlighted bones glow, others go translucent in X-ray.
-export function paint(bones, { xray, highlight }) {
+// Bones in `keep` stay solid even in X-ray (the group that is spread out).
+export function paint(bones, { xray, highlight, keep = new Set() }) {
   for (const b of bones) {
     const hl = highlight.has(b.id);
-    const ghost = xray && !hl;
+    const ghost = xray && !hl && !keep.has(b.id);
     for (const glow of b.glows) glow.visible = hl;
     for (const m of b.meshes3d) {
       m.material.color.setHex(hl ? HIGHLIGHT : m.userData.baseColor);

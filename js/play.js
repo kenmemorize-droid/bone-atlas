@@ -17,13 +17,41 @@ export function initPlay(app) {
 
   // --- selecting ------------------------------------------------------
   // One bone, as tapped in Explore.
+  // --- spread out ---------------------------------------------------
+  // In Explore: tap a wrist, ankle, ear or nose bone, then Spread out pulls its group apart.
+  const spreadBtn = $('#spread');
+  function drawSpreadButton() {
+    const on = Boolean(app.spread.open);
+    const can = state.mode === 'explore' && (on || Boolean(state.selected && app.spread.groupOf(state.selected)));
+    spreadBtn.disabled = !can;
+    spreadBtn.textContent = on ? 'Put together' : 'Spread out';
+    spreadBtn.setAttribute('aria-pressed', String(on));
+  }
+  function closeSpread() {
+    app.spread.hide({ instant: true });
+    drawSpreadButton();
+  }
+  spreadBtn.onclick = () => {
+    if (app.spread.open) {
+      app.spread.hide();
+      const b = byId.get(state.selected);
+      if (b) { app.updateInsets(); viewer.flyTo(b.box); }
+    } else {
+      const g = state.selected && app.spread.groupOf(state.selected);
+      if (g) { ensureVisible(g.bones); app.refresh(); app.spread.show(g.id, { withLabels: true }); }
+    }
+    drawSpreadButton();
+  };
+
   function select(id, { fly = false } = {}) {
+    if (state.spread && id && !state.spread.has(id)) app.spread.hide({ instant: true });
     state.selected = id;
     state.highlight = new Set();
     const b = byId.get(id);
     if (b) app.showName(b.kid, [app.realName(b), b.side === 'midline' ? '' : `${b.side} side`].filter(Boolean).join(' · '));
     else app.showName(null);
     app.refresh();
+    drawSpreadButton();
     if (b && fly) { app.updateInsets(); viewer.flyTo(b.box); }
   }
 
@@ -57,7 +85,7 @@ export function initPlay(app) {
   const sameList = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 
   function onTap(e) {
-    const ids = pick(e, viewer, bones);          // nearest first
+    const ids = pick(e, viewer, app.pickable());  // nearest first
     if (!ids.length) {
       if (state.mode === 'explore') select(null);  // the quiz keeps its current bone
       return;
@@ -88,6 +116,7 @@ export function initPlay(app) {
 
   $('#region').addEventListener('change', (e) => {
     state.region = e.target.value;
+    closeSpread();
     app.updateInsets();
     if (state.region === 'all') viewer.resetView();
     else viewer.flyTo(regionBox(bones, state.region));
@@ -96,6 +125,7 @@ export function initPlay(app) {
   $('#reset').addEventListener('click', () => {
     state.region = 'all';
     $('#region').value = 'all';
+    closeSpread();
     if (state.mode === 'explore') select(null);
     app.updateInsets();
     viewer.resetView();
@@ -147,6 +177,7 @@ export function initPlay(app) {
     btn.addEventListener('click', () => setMode(btn.dataset.mode)));
 
   function setMode(mode) {
+    app.spread.hide({ instant: true });
     state.mode = mode;
     state.quiz = null;
     document.querySelectorAll('#modes button').forEach((b) =>

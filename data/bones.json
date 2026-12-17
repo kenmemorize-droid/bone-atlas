@@ -618,6 +618,213 @@
    ]
   }
  ],
+ "groups": [
+  {
+   "id": "wrist-l",
+   "label": "Wrist bones",
+   "factor": 1.4,
+   "dir": [
+    0.15,
+    0.05,
+    1
+   ],
+   "bones": [
+    "scaphoid-l",
+    "lunate-l",
+    "triquetrum-l",
+    "pisiform-l",
+    "trapezium-l",
+    "trapezoid-l",
+    "capitate-l",
+    "hamate-l"
+   ],
+   "tags": {
+    "scaphoid-l": "Boat",
+    "lunate-l": "Moon",
+    "triquetrum-l": "Three-corner",
+    "pisiform-l": "Pea",
+    "trapezium-l": "Thumb-base",
+    "trapezoid-l": "Wedge",
+    "capitate-l": "Biggest",
+    "hamate-l": "Hook"
+   },
+   "nudge": {
+    "pisiform-l": [
+     -0.016,
+     -0.006,
+     0.008
+    ]
+   }
+  },
+  {
+   "id": "wrist-r",
+   "label": "Wrist bones",
+   "factor": 1.4,
+   "dir": [
+    -0.15,
+    0.05,
+    1
+   ],
+   "bones": [
+    "scaphoid-r",
+    "lunate-r",
+    "triquetrum-r",
+    "pisiform-r",
+    "trapezium-r",
+    "trapezoid-r",
+    "capitate-r",
+    "hamate-r"
+   ],
+   "tags": {
+    "scaphoid-r": "Boat",
+    "lunate-r": "Moon",
+    "triquetrum-r": "Three-corner",
+    "pisiform-r": "Pea",
+    "trapezium-r": "Thumb-base",
+    "trapezoid-r": "Wedge",
+    "capitate-r": "Biggest",
+    "hamate-r": "Hook"
+   },
+   "nudge": {
+    "pisiform-r": [
+     0.016,
+     -0.006,
+     0.008
+    ]
+   }
+  },
+  {
+   "id": "ankle-l",
+   "label": "Ankle and foot bones",
+   "factor": 1.6,
+   "dir": [
+    0.35,
+    1,
+    0.55
+   ],
+   "bones": [
+    "talus-l",
+    "calcaneus-l",
+    "navicular-l",
+    "cuboid-l",
+    "medial-cuneiform-l",
+    "intermediate-cuneiform-l",
+    "lateral-cuneiform-l"
+   ],
+   "tags": {
+    "talus-l": "Ankle",
+    "calcaneus-l": "Heel",
+    "navicular-l": "Boat",
+    "cuboid-l": "Cube",
+    "medial-cuneiform-l": "Inner wedge",
+    "intermediate-cuneiform-l": "Middle wedge",
+    "lateral-cuneiform-l": "Outer wedge"
+   },
+   "nudge": {}
+  },
+  {
+   "id": "ankle-r",
+   "label": "Ankle and foot bones",
+   "factor": 1.6,
+   "dir": [
+    -0.35,
+    1,
+    0.55
+   ],
+   "bones": [
+    "talus-r",
+    "calcaneus-r",
+    "navicular-r",
+    "cuboid-r",
+    "medial-cuneiform-r",
+    "intermediate-cuneiform-r",
+    "lateral-cuneiform-r"
+   ],
+   "tags": {
+    "talus-r": "Ankle",
+    "calcaneus-r": "Heel",
+    "navicular-r": "Boat",
+    "cuboid-r": "Cube",
+    "medial-cuneiform-r": "Inner wedge",
+    "intermediate-cuneiform-r": "Middle wedge",
+    "lateral-cuneiform-r": "Outer wedge"
+   },
+   "nudge": {}
+  },
+  {
+   "id": "ear-l",
+   "label": "Ear bones",
+   "factor": 1.9,
+   "dir": [
+    1,
+    0.15,
+    0.4
+   ],
+   "bones": [
+    "malleus-l",
+    "incus-l",
+    "stapes-l"
+   ],
+   "tags": {
+    "malleus-l": "Hammer",
+    "incus-l": "Anvil",
+    "stapes-l": "Stirrup"
+   },
+   "nudge": {}
+  },
+  {
+   "id": "ear-r",
+   "label": "Ear bones",
+   "factor": 1.9,
+   "dir": [
+    -1,
+    0.15,
+    0.4
+   ],
+   "bones": [
+    "malleus-r",
+    "incus-r",
+    "stapes-r"
+   ],
+   "tags": {
+    "malleus-r": "Hammer",
+    "incus-r": "Anvil",
+    "stapes-r": "Stirrup"
+   },
+   "nudge": {}
+  },
+  {
+   "id": "nose",
+   "label": "Bones inside your nose",
+   "factor": 1.5,
+   "dir": [
+    0.75,
+    0.2,
+    0.65
+   ],
+   "bones": [
+    "ethmoid-bone",
+    "vomer",
+    "inferior-nasal-concha-l",
+    "inferior-nasal-concha-r",
+    "palatine-bone-l",
+    "palatine-bone-r",
+    "lacrimal-bone-l",
+    "lacrimal-bone-r",
+    "nasal-bone-l",
+    "nasal-bone-r"
+   ],
+   "tags": {
+    "ethmoid-bone": "Sieve",
+    "vomer": "Nose wall",
+    "inferior-nasal-concha-l": "Nose shell",
+    "palatine-bone-l": "Palate",
+    "lacrimal-bone-l": "Tear",
+    "nasal-bone-l": "Nose bridge"
+   },
+   "nudge": {}
+  }
+ ],
  "chapters": [
   {
    "id": "head",
